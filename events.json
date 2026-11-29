@@ -1,100 +1,37 @@
 {
-  "last_updated": "2026-11-28T14:11:53.522953+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-11-29T11:02:34.905179+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "scrl-10004899-1795860000-1795867200@scrl.mb.libraries.coop",
-      "title": "MANITOU - Kid's Christmas Market Nov 28, 2026",
-      "time": "10:00 AM · Manitou Branch",
-      "date": "2026-11-28",
-      "link": "https://scrl.mb.libraries.coop/event/manitou-kids-christmas-market-nov-28-2026/",
-      "source": "South Central Regional Library",
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": "Come and shop for some unique Christmas gifts from our young, local creators at the Manitou Branch’s Kid’s Christmas Market on Saturday, November 28 from 10 AM to Noon. We still have a few spots available for vendors – email manitoucirc@gmail.com to secure your spot."
-    },
-    {
-      "id": "scrl-10004889-1795860000-1795879800@scrl.mb.libraries.coop",
-      "title": "MORDEN - Book Sale",
-      "time": "10:00 AM · Morden Branch",
-      "date": "2026-11-28",
-      "link": "https://scrl.mb.libraries.coop/event/morden-book-sale/2026-11-28/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Find your next cozy read or the perfect holiday gift at the Morden Branch Book Sale, November 17–28, during regular operating hours! Tuesday & Thursday 10-8 Wednesday & Friday 10-5 Saturday 10-3:30"
-    },
-    {
-      "id": "/events/236545",
-      "title": "Comfort and Joy Christmas Market",
-      "time": "11:00 AM · Buttercup Cafe & Celebration Hall, 21067 Rd 14 N, Stanley, Manitoba",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/236545",
-      "source": "pembinavalleyonline.com",
-      "description": "Celebrate the warmth and magic of the season at Buttercup Celebration Hall! Join us accross three weekends of holiday cheer, local shopping and festive community connection: November 21 &amp; 22 | November 28 &amp; 29 | December 5 &amp; 6 What to expect: Free admission: Explore a beautifully decorated Holiday market showcasing talented local makers and unique gifts. - Cafe &amp; Bar: Enjoy delicious bites and festive drinks from our open Cafe and Hall Bar while you stroll. - A cozy atmosphere: The perfect place for meaningful visits with family and friends. Vendor Opportunities: We offer hospitality focused vendor care. Including free coffee, water snacks and relief breaks. Apply now at Buttercupcafe.ca"
-    },
-    {
-      "id": "/events/239728",
-      "title": "Combat Experience [Age 14+] FREE",
-      "time": "12:30 PM · RISE Athletics, 245 Kimberly Road, Winkler, MB",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/239728",
-      "source": "pembinavalleyonline.com",
-      "description": "Curious about combat sports but never knew where to start? The RISE Combat Experience is your chance to try MMA Striking AND Jiu-Jitsu Grappling — completely FREE! 👊 Beginner-friendly | Ages 14+ 🎁 Over $500 in prizes 📅 November 28 | 12:30 PM Pre-register to secure your spot!"
-    },
-    {
-      "id": "/events/240985",
-      "title": "Manitou Christmas Market",
-      "time": "1:00 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/240985",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us at the Manitou Opera House for a fun filled afternoon! Mark those items of your lists and shop from 24 vendors, enjoy the local hospitality that Manitou has to offer! Free admission, rainbow auction (ends at 5:00pm)! Santa also arrives at 2:00pm! Make sure to stop by!"
-    },
-    {
-      "id": "/events/241010",
-      "title": "Christmas at CMU",
-      "time": "2:00 PM · Canadian Mennonite University, 500 Shaftesbury Blvd., Winnipeg, MB",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/241010",
-      "source": "pembinavalleyonline.com",
-      "description": "Create your own concert by wandering CMU&#39;s heritage building with family, friends, and neighbours while enjoying music, festive decor, cookies, and hot apple cider. Featuring CMU&#39;s spectacular choirs. Showtimes at 2:00 and 7:00 PM. From 3:00–7:00 PM, we invite you to the Christmas at CMU Christmas Market at Marpeck Commons (2299 Grant Ave.). Browse a thoughtfully curated selection of gifts and handmade items featuring local makers, CommonWord’s Christmas sale, and live music. Plus, folio café will be open late for all your hot (or cold) drink needs!"
-    },
-    {
-      "id": "/events/233544",
-      "title": "Morden Legion Branch #11 Centenary",
-      "time": "6:00 PM · Morden Legion, 285 North Railway St, Morden, Manitoba",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/233544",
-      "source": "pembinavalleyonline.com",
-      "description": "Help the Morden Legion celebrate their Centenary with great food and music all in the company of old and new friends. Tickets are available from the Morden Legion Clubroom until November 14th. For more information, call 822-4122."
-    },
-    {
-      "id": "/events/236578",
-      "title": "Christmas Concert and Carol Sing - In Support of One Hope Canada",
-      "time": "6:30 PM · Steinbach Christian Mennonite Church, 479 Hanover Street, Steinbach, Manitoba",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/236578",
-      "source": "pembinavalleyonline.com",
-      "description": "Celebrate the season with One Hope Canada&#39;s fourth annual Christmas Concert &amp; Carol Sing! This special event features the One Hope Canada Christmas Choir (director Howard Bredin) and The Chapel Brass &amp; Male Chorus (director Ralph Wegner). The evening also includes stories of God&#39;s work through One Hope Canada&#39;s Bible camps and community ministries in Manitoba and across the country. Join us Saturday, November 28 at Steinbach Christian Mennonite Church (479 Hanover Street, Steinbach). Doors open at 5:30 pm, concert begins at 6:30 pm. Admission is free; a free-will offering will be collected in support of the ministry of One Hope Canada. Come early; seats fill up fast!"
-    },
-    {
-      "id": "/events/239442",
-      "title": "Family Movie Night",
-      "time": "6:37 PM · Altona Evangelical Mennonite Mission Church, 158 2nd St NE, Altona, MB Canada, Manitoba",
-      "date": "2026-11-28",
-      "link": "https://www.pembinavalleyonline.com/events/239442",
-      "source": "pembinavalleyonline.com",
-      "description": "✨ Family Movie Night at Altona EMMC Church Discover the greatest story ever told—from a completely new perspective! Gather the whole family and join your community at the Altona Evangelical Mennonite Mission Church for a special presentation of Sony Pictures Animation&#39;s holiday favourite, The Star. Follow Bo, a small but brave donkey who dreams of adventure beyond the village mill. When he finally finds the courage to break free, he teams up with Dave, a funny dove with lofty aspirations, and Ruth, a lovable sheep who lost her flock. Along with three wise-cracking camels and an eccentric pack of stable animals, these unlikely heroes follow the ultimate light in the sky and become part of the very first Christmas. Packed with big laughs, heart, and an all-star voice cast—including Steven Yeun, Gina Rodriguez, Zachary Levi, and Oprah Winfrey—this is the perfect way to kick off your holiday traditions together. 📅 Event Details Date: Saturday, November 28, 2026 Location: Altona EMMC Church (158 2nd St NE, Altona) Doors Open: 6:45 PM Movie Starts: 7:00 PM Mark your calendars, bring the kids, and come enjoy the magic, the music, and the laughter. We can&#39;t wait to see you there!"
-    },
-    {
-      "id": "flyers-7449",
-      "title": "Winkler Flyers vs WPG Blues",
-      "time": "7:00 pm CDT · Winkler Centennial Arena",
-      "date": "2026-11-28",
-      "link": "https://www.winklerflyers.com/game-center/?game_id=7449",
-      "source": "Winkler Flyers",
-      "category": "community",
-      "description": "Winkler Centennial Arena"
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
     },
     {
       "id": "/events/239637",
@@ -182,15 +119,6 @@
       "description": "Members $4.00 Non-Members $7.00"
     },
     {
-      "id": "/events/231059",
-      "title": "LUNGtivity",
-      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/231059",
-      "source": "pembinavalleyonline.com",
-      "description": "LUNGtivity is returning Oct 19, 2026 (6 weeks) - Mondays at 1:30 - 3:00 PM LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. To register, please contact: 204-822-4474 ext. 4410 kmcelroy@menziesmedical.ca"
-    },
-    {
       "id": "/events/236880",
       "title": "BTHC Grief Session",
       "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
@@ -198,6 +126,15 @@
       "link": "https://www.pembinavalleyonline.com/events/236880",
       "source": "pembinavalleyonline.com",
       "description": "Join us at 1:30 PM for a FREE grief and bereavement session presented by Boundary Trails Health Centre Palliative Care Program. For anyone experiencing a loss. Registration is not required. Refreshments will be provided. For more information call Jerri-Anne Froese at 204-331-8815."
+    },
+    {
+      "id": "/events/231059",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2026-11-30",
+      "link": "https://www.pembinavalleyonline.com/events/231059",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning Oct 19, 2026 (6 weeks) - Mondays at 1:30 - 3:00 PM LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. To register, please contact: 204-822-4474 ext. 4410 kmcelroy@menziesmedical.ca"
     },
     {
       "id": "/events/237192",
@@ -327,6 +264,15 @@
       "link": "https://www.pembinavalleyonline.com/events/235678",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/234652",
+      "title": "Floor Curling",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2026-12-01",
+      "link": "https://www.pembinavalleyonline.com/events/234652",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00"
     },
     {
       "id": "/events/231238",
@@ -601,13 +547,13 @@
       "description": "Join us for Why Not Try Kinusaiga on December 3rd at 7:00 PM at the Winkler Library. We will work on an ornament project, and you will get a take home kit to continue the practice at home. The cost is $5.00 and registration is required, so visit us in person, call us at 204-325-7174 or email us at winklercirculation@gmail.com to sign up! Why Not Try workshops are for ages 13+"
     },
     {
-      "id": "/events/241135",
-      "title": "Morris International SuperSpiel - Welcoming the World!",
+      "id": "/events/241133",
+      "title": "Morris International SuperSpiel - Welcoming the World",
       "time": "8:30 AM · Morris Curling Club, 380 Stampede Grounds, Morris, MB",
       "date": "2026-12-03",
-      "link": "https://www.pembinavalleyonline.com/events/241135",
+      "link": "https://www.pembinavalleyonline.com/events/241133",
       "source": "pembinavalleyonline.com",
-      "description": "Exciting International World Class Curling Teams converge in Morris from November 26 to 29, 2026. The 19th Annual International SuperSpiel (formerly the DEKALB SuperSpiel) features 40 Women and Men&#39;s teams competing for a $60,000 prize purse! Many teams featured on the televised Grand Slams of Curling such as Teams Epping, McEwen, Calvert, Yamaguchi, Tuma, McDonald, Green Machines, Jeong, Zang, Yue Ma, Kapp, Lott Teams Kim, Gim, Gray-Withers, Njegovan, Cameron, MacMillan, Cakvert, O&#39;Hara, Sturmay, Ueno, Wang and more. ADMISSION: $15/day; $40/wknd pass"
+      "description": "Exciting International World Class Curling Teams converge in Morris from November 26 to 29, 2026. The 19th Annual International SuperSpiel (formerly the DEKALB SuperSpiel) features 40 Women and Men&#39;s teams competing for a $60,000 prize purse! Many teams featured on the televised Grand Slams of Curling such as Teams Epping, McEwen, Calvert, Yamaguchi, Tuma, McDonald, Green Machines, Jeong, Zang, Yue Ma, Kapp, Lott Teams Kim, Gim, Gray-Withers, Njegovan, Cameron, MacMillan, Cakvert, O&#39;Hara, Sturmay, Ueno, Wang and more."
     },
     {
       "id": "/events/235755",
@@ -874,15 +820,6 @@
       "description": "Pfahl&#39;s Health Talk with Pharmacist Sig Pfahl TOPIC: S.A.D. Seasonal Affective Disorder Monday DECEMBER 7th 10:00AM Winkler Senior Centre 650 S. Railway Ave."
     },
     {
-      "id": "/events/233625",
-      "title": "Ladies Bible Study",
-      "time": "1:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/233625",
-      "source": "pembinavalleyonline.com",
-      "description": "Come join us as we read through a book of the Bible and discuss it. Free coffee, tea and snacks."
-    },
-    {
       "id": "/events/232172",
       "title": "Cribbage Tournament",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
@@ -899,6 +836,15 @@
       "link": "https://www.pembinavalleyonline.com/events/236904",
       "source": "pembinavalleyonline.com",
       "description": "Join us at 1:30 PM for a FREE grief and bereavement session presented by Boundary Trails Health Centre Palliative Care Program. For anyone experiencing a loss. Registration is not required. Refreshments will be provided. For more information call Jerri-Anne Froese at 204-331-8815."
+    },
+    {
+      "id": "/events/235618",
+      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
+      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2026-12-07",
+      "link": "https://www.pembinavalleyonline.com/events/235618",
+      "source": "pembinavalleyonline.com",
+      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
     },
     {
       "id": "/events/239197",
@@ -1336,6 +1282,15 @@
       "link": "https://www.pembinavalleyonline.com/events/239455",
       "source": "pembinavalleyonline.com",
       "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
+    },
+    {
+      "id": "/events/241453",
+      "title": "Gospel Music Night",
+      "time": "7:30 PM · P. W. Enns Centennial Concert Hall, 783 Mountain Ave, Winkler, MB",
+      "date": "2026-12-12",
+      "link": "https://www.pembinavalleyonline.com/events/241453",
+      "source": "pembinavalleyonline.com",
+      "description": "Enjoy the music and uplifting singing of The Peters family (from Winkler MB) and Hope for Tomorrow (from Winkler MB) Free Admission! Freewill offering will be taken. Taking place at the P.W. Enns Centennial Concert Hall (located on the corner of 8th Street and Mountain Avenue in Winkler, Manitoba)"
     },
     {
       "id": "flyers-7483",
@@ -1797,6 +1752,25 @@
       "description": "Stay active, connect with others, and enjoy a comfortable, low-impact swim in a warm indoor pool! 📍 Days Inn Pool 📅Wednesdays| 12:30-2:00pm 💲 $3 per person (payable at the session) 👥 Ages 50+ 🛟 Lifeguard/aquafit instructor on duty 💧 Aqua-fit weights and swim aids provided This relaxed swim time is perfect for gentle exercise, mobility, and socializing. No pre-registration required — just drop in and enjoy!"
     },
     {
+      "id": "scrl-10004917-1798030800-1798041600@scrl.mb.libraries.coop",
+      "title": "WINKLER - Junior Dungeons & Dragons",
+      "time": "1:00 PM · Winkler Branch",
+      "date": "2026-12-23",
+      "link": "https://scrl.mb.libraries.coop/event/winkler-junior-dungeons-dragons-7/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Join us on December 23rd at 1:00 PM for one session of Dungeons and Dragons open for ages 10-14. You will play with pre-made characters but you can customize the race (Dragonborn, Dwarf, Elf, Halfling or Human) and the class (Bard, Cleric, Fighter, Rogue, or Wizard), just let us know what you want when you register! Dice will be provided but feel free to bring yours. Beverages are provided, feel free to bring snacks! Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
+    },
+    {
+      "id": "/events/241435",
+      "title": "Junior Dungeons & Dragons at the Winkler Library",
+      "time": "1:00 PM · Winkler Library, 160 Main St, Winkler, MB",
+      "date": "2026-12-23",
+      "link": "https://www.pembinavalleyonline.com/events/241435",
+      "source": "pembinavalleyonline.com",
+      "description": "Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Join us on December 23rd at 1:00 PM for one session of Dungeons and Dragons open for ages 10-14. You will play with pre-made characters but you can customize the race (Dragonborn, Dwarf, Elf, Halfling or Human) and the class (Bard, Cleric, Fighter, Rogue, or Wizard), just let us know what you want when you register! Dice will be provided but feel free to bring yours. Beverages are provided, feel free to bring snacks! Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
+    },
+    {
       "id": "/events/235706",
       "title": "18+ Hockey - Icon Arena - $5 drop in fee",
       "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1888,6 +1862,25 @@
       "link": "https://www.pembinavalleyonline.com/events/235734",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "scrl-10004918-1798635600-1798646400@scrl.mb.libraries.coop",
+      "title": "Winkler - Teen Dungeons & Dragons",
+      "time": "1:00 PM · Winkler Branch",
+      "date": "2026-12-30",
+      "link": "https://scrl.mb.libraries.coop/event/winkler-teen-dungeons-dragons-2/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Get ready to unleash your inner hero on December 30th with a Dungeons & Dragons extravaganza! What’s D&D, you ask? It’s a whimsical wonderland where you craft epic characters, team up for legendary quests under the guidance of a Dungeon Master, and roll those magical dice to see what fate has in store! It’s all about storytelling, teamwork, and letting your imagination run wild! We’ve got a session for ages 15-18 from 1:00pm to 4:00 pm. If you’ve got your own dice, bring them along, but don’t worry; we’ll have some to share too! Beverages are provided, feel free to bring snacks. Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
+    },
+    {
+      "id": "/events/241439",
+      "title": "Teen Dungeons and Dragons at the Winkler Library",
+      "time": "1:00 PM · Winkler Library, 160 Main St., Winkler, MB",
+      "date": "2026-12-30",
+      "link": "https://www.pembinavalleyonline.com/events/241439",
+      "source": "pembinavalleyonline.com",
+      "description": "Sharpen your swords and polish your wands! On December 30th at 1:00 PM, prepare to embark on a 3-hour whirlwind adventure in the world of Dungeons and Dragons (ages 15-18) To secure your place in this epic quest, you must register by visiting us in person, calling 204-325-7174, or sending an email to winklercirculation@gmail.com. Magic and mayhem await! Beverages are provided, feel free to bring snacks!"
     },
     {
       "id": "/events/239919",
