@@ -1,73 +1,36 @@
 {
-  "last_updated": "2026-11-29T11:02:40.109160+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-11-30T11:02:37.222713+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/239637",
-      "title": "SPECIAL ELVIS CHRISTMAS SHOW FUNDRAISER",
-      "time": "12:32 PM · Carman United Church, 142 1st St. S. W., Carman, MB",
-      "date": "2026-11-29",
-      "link": "https://www.pembinavalleyonline.com/events/239637",
-      "source": "pembinavalleyonline.com",
-      "description": "ELVIS GOSPEL &amp; CHRISTMAS SONGS PROCEEDS GO TOWARDS: GRACE ST. JOHN&#39;S CHURCH REBUILD FRIDAY, DECEMBER 11, 2026 Doors open at 6:00 p.m.; Showtime is 7:00 p.m. TICKETS: $20.00 each AVAILABLE at Toews Printing, Carman Legion or phone 204-745-3584"
-    },
-    {
-      "id": "/events/240759",
-      "title": "Southern Manitoba Concerts",
-      "time": "2:30 PM · Altona Bergthaler Church, 117 2nd Street NW, Altona, MB",
-      "date": "2026-11-29",
-      "link": "https://www.pembinavalleyonline.com/events/240759",
-      "source": "pembinavalleyonline.com",
-      "description": "Proximus 5 is a group of 5 male voices singing a cappella providing a Christmas concert."
-    },
-    {
-      "id": "/events/235776",
-      "title": "Public Skating - ICON ARENA - 6:15-7:45pm",
-      "time": "6:15 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-11-29",
-      "link": "https://www.pembinavalleyonline.com/events/235776",
-      "source": "pembinavalleyonline.com",
-      "description": "⛸️ Free Public Skating at the ICON Arena! Looking for a fun way to spend your Sunday evening? Join us for FREE public skating at the ICON Arena every Sunday from 6:15 PM to 7:45 PM. Bring your family and friends, enjoy some time on the ice, and stay active all winter long! For everyone&#39;s safety and enjoyment, please remember to: ✅ Skate responsibly and be aware of others on the ice ✅ Follow arena rules and staff directions ✅ Show respect and courtesy to fellow skaters Let&#39;s keep the rink safe, welcoming, and fun for everyone!"
-    },
-    {
-      "id": "/events/236579",
-      "title": "Christmas Concert and Carol Sing - In Support of One Hope Canada",
-      "time": "6:30 PM · Springfield Heights Mennonite Church, 570 Sharron Bay South, Winnipeg, Manitoba",
-      "date": "2026-11-29",
-      "link": "https://www.pembinavalleyonline.com/events/236579",
-      "source": "pembinavalleyonline.com",
-      "description": "Celebrate the season with One Hope Canada&#39;s fourth annual Christmas Concert &amp; Carol Sing! This special event features the One Hope Canada Christmas Choir (director Howard Bredin) and The Chapel Brass &amp; Male Chorus (director Ralph Wegner). The evening also includes stories of God&#39;s work through One Hope Canada&#39;s Bible camps and community ministries in Manitoba and across the country. Join us Sunday, November 29 at Springfield Heights Mennonite Church (570 Sharron Bay S, Winnipeg). Doors open at 5:30 pm, concert begins at 6:30 pm. Admission is free; a free-will offering will be collected in support of the ministry of One Hope Canada. Come early; seats fill up fast!"
-    },
-    {
-      "id": "/events/241403",
-      "title": "D'Friesens Christmas Sing-Along Concert",
-      "time": "7:00 PM · Winkler EMMC, Winkler, MB",
-      "date": "2026-11-29",
-      "link": "https://www.pembinavalleyonline.com/events/241403",
-      "source": "pembinavalleyonline.com",
-      "description": "November 29, 2026"
-    },
-    {
-      "id": "morden-ice-programs",
-      "title": "Ice Programs",
-      "time": "Access Event Centre, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec-programs",
-      "description": "55+ Skate & Stick & Puck (FREE), Parent & Tot (FREE), Morning Skate ($5), Stick & Puck ($5), Homeschool Skate & Stick & Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.",
-      "date": "2026-11-29",
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
       "source": "local_curation"
     },
     {
-      "id": "morden-free-public-skating",
-      "title": "Free Public Skating",
-      "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
+      "category": "community",
       "location": "Morden",
-      "link": "https://morden.ca/public-skating",
-      "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
-      "date": "2026-11-29",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
       "source": "local_curation"
     },
     {
@@ -781,6 +744,28 @@
       "description": "Tundra Oil & Gas Place"
     },
     {
+      "id": "morden-ice-programs",
+      "title": "Ice Programs",
+      "time": "Access Event Centre, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec-programs",
+      "description": "55+ Skate & Stick & Puck (FREE), Parent & Tot (FREE), Morning Skate ($5), Stick & Puck ($5), Homeschool Skate & Stick & Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.",
+      "date": "2026-12-06",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-free-public-skating",
+      "title": "Free Public Skating",
+      "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
+      "category": "family",
+      "location": "Morden",
+      "link": "https://morden.ca/public-skating",
+      "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
+      "date": "2026-12-06",
+      "source": "local_curation"
+    },
+    {
       "id": "/events/241013",
       "title": "Health Talk - S.A.D. Seasonal Affective Disorder",
       "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
@@ -788,6 +773,15 @@
       "link": "https://www.pembinavalleyonline.com/events/241013",
       "source": "pembinavalleyonline.com",
       "description": "Pfahl&#39;s Health Talk with Pharmacist Sig Pfahl TOPIC: S.A.D. Seasonal Affective Disorder Monday DECEMBER 7th 10:00AM Winkler Senior Centre 650 S. Railway Ave."
+    },
+    {
+      "id": "/events/233625",
+      "title": "Ladies Bible Study",
+      "time": "1:00 PM · Altona Mall, Altona, MB",
+      "date": "2026-12-07",
+      "link": "https://www.pembinavalleyonline.com/events/233625",
+      "source": "pembinavalleyonline.com",
+      "description": "Come join us as we read through a book of the Bible and discuss it. Free coffee, tea and snacks."
     },
     {
       "id": "/events/232172",
@@ -1106,15 +1100,6 @@
       "link": "https://www.pembinavalleyonline.com/events/235756",
       "source": "pembinavalleyonline.com",
       "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
-    },
-    {
-      "id": "/events/235430",
-      "title": "Senior Walking Group at the Meridian Exhibition Centre",
-      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Avenue, Winkler, MB",
-      "date": "2026-12-10",
-      "link": "https://www.pembinavalleyonline.com/events/235430",
-      "source": "pembinavalleyonline.com",
-      "description": "Walking Group Thursdays 9am - 10:30am October 22- December 17 Weather Permitting Meet at Meridian Exhibition Centre All abilities welcome, bring your walkers, canes or walking poles or come without."
     },
     {
       "id": "/events/230893",
