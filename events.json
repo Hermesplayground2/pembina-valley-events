@@ -1,144 +1,36 @@
 {
-  "last_updated": "2026-11-30T11:02:42.835079+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-01T11:01:35.617087+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/233624",
-      "title": "Ladies Bible Study",
-      "time": "1:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/233624",
-      "source": "pembinavalleyonline.com",
-      "description": "Come join us as we read through a book of the Bible and discuss it. Free coffee, tea and snacks."
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/232171",
-      "title": "Cribbage Tournament",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/232171",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/236880",
-      "title": "BTHC Grief Session",
-      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/236880",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us at 1:30 PM for a FREE grief and bereavement session presented by Boundary Trails Health Centre Palliative Care Program. For anyone experiencing a loss. Registration is not required. Refreshments will be provided. For more information call Jerri-Anne Froese at 204-331-8815."
-    },
-    {
-      "id": "/events/231059",
-      "title": "LUNGtivity",
-      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/231059",
-      "source": "pembinavalleyonline.com",
-      "description": "LUNGtivity is returning Oct 19, 2026 (6 weeks) - Mondays at 1:30 - 3:00 PM LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. To register, please contact: 204-822-4474 ext. 4410 kmcelroy@menziesmedical.ca"
-    },
-    {
-      "id": "/events/237192",
-      "title": "Holiday Ornaments Workshop",
-      "time": "5:30 PM · Golden Prairie Arts Council, 38 Centre Ave W, Carman, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/237192",
-      "source": "pembinavalleyonline.com",
-      "description": "November 30, 2026 2 time slots to choose from"
-    },
-    {
-      "id": "/events/239445",
-      "title": "Christmas Glow in the Country | Winkler Bible Camp",
-      "time": "5:30 PM · Winkler Bible Camp, 16037 Pth 3, Stanley, Manitoba",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/239445",
-      "source": "pembinavalleyonline.com",
-      "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
-    },
-    {
-      "id": "/events/235617",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/235617",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/204138",
-      "title": "Holiday Smile Cookie Week! in support of Morden Christmas Cheer",
-      "time": "7:00 AM · Morden Tim Hortons",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/204138",
-      "source": "pembinavalleyonline.com",
-      "description": "Come on down to Morden Tim Hortons and purchase a Holiday Smile Cookie in support of Morden Christmas Cheer and Tim Hortons Foundation Camps! Holiday Smile Cookies run from November 30th to December 6th! Cookies are $2 each and all proceeds are split between Morden Christmas Cheer to fill our 2026 holiday hampers and to send kids to Tim Hortons Foundation Camps. Morden Tim Hortons Morden Tim Hortons"
-    },
-    {
-      "id": "/events/233637",
-      "title": "Ladies Games Night",
-      "time": "7:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/233637",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us for games night. There are a variety to choose from. Bring a friend. Drinks and snacks are free."
-    },
-    {
-      "id": "scrl-10004761-1796065200-1796068800@scrl.mb.libraries.coop",
-      "title": "MORDEN - Nerf Battles",
-      "time": "7:00 PM · Morden Branch",
-      "date": "2026-11-30",
-      "link": "https://scrl.mb.libraries.coop/event/morden-nerf-battles-11/",
-      "source": "South Central Regional Library",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": "Gear up for an epic Nerf Battle at the Morden Library on November 30th. All ages are welcome. The action starts at 7:00 pm and doors open at 6:45 pm. Bring your own blaster and safety gear. We will supply standard darts. All equipment is checked at the door and modded gear is not allowed. Participants under 16 need a waiver signed by a parent or guardian. Space is limited to only 20 players. Everyone must register ahead of time to save their spot. *A parent or guardian must be present for the duration of the battle.* Email mordencirc@gmail.com or call 204-822-4092 to register. Do not forget your water bottle!"
-    },
-    {
-      "id": "/events/233611",
-      "title": "Morning Coffee Time",
-      "time": "8:00 AM · Altona Mall, Altona, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/233611",
-      "source": "pembinavalleyonline.com",
-      "description": "Drop in at Love Well Monday mornings for free coffee or tea. Bring a friend. Men and women are welcome to enjoy our space during this time."
-    },
-    {
-      "id": "/events/235690",
-      "title": "18+ Hockey - Icon Arena - $5 drop in fee",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/235690",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "/events/232134",
-      "title": "Fitness",
-      "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/232134",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/235641",
-      "title": "Ice for Tots sponsored by Sawatzky&amp;#39;s Furniture &amp;amp; Appliances",
-      "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-11-30",
-      "link": "https://www.pembinavalleyonline.com/events/235641",
-      "source": "pembinavalleyonline.com",
-      "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-11-30",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
       "source": "local_curation"
     },
     {
@@ -214,15 +106,6 @@
       "description": "We invite you to join us for The Community Exchange&#39;s Fundraising Gala: Portraits of Altona. Event Date: December 1st, 2026 Event Address: 116 Main Street, Altona (The Community Exchange) Doors open at 6pm. Dinner Cost: $50/Person $400/Table EVENT DETAILS: Explore a portrait gallery of Altona residents, photographed by Lynette Giesbrecht, Wicus Conradie and TCE Staff. Our goal with these photos is to represent the shared humanity in our community: We&#39;re all more similar than we may think! We hope these portraits will build a sense of familiarity between community members, open spaces for new conversations, and create a stronger sense of belonging in Altona. DINNER by Chef Kevin Funk DRINKS sponsored by: Dead Horse Cider OPPORTUNITY TO GIVE: TCE Giving Tuesday Fundraising Campaign TO RESERVE YOUR SEAT/TABLE: Click on the link below or email info@tcealtona.ca https://forms.gle/DTw7nTNVvGupDJXv7"
     },
     {
-      "id": "/events/235765",
-      "title": "Gentle Flow Yoga with Ang Hildebrand - Registration required",
-      "time": "6:00 PM · Winkler Arts & Culture, 547 Park St, Winkler, MB",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/235765",
-      "source": "pembinavalleyonline.com",
-      "description": "✨ Gentle Flow Yoga – A Weekly Reset ✨ Unwind, move mindfully, and build confidence in your practice with our Gentle Flow Yoga class. Designed for beginners and anyone looking for a slower, calming experience, this class blends light stretching, gentle flow sequences, and guided breathing to support mobility, balance, and stress relief. 🕒 Tuesdays, 6-7pm 📍 Winkler Arts &amp; Culture Centre, Winkler 💲 $80 for 8 sessions 🧘 Instructor: Ang Hildebrand 🧺 Mats &amp; equipment provided Whether you’re brand new to yoga or simply seeking a relaxed, welcoming space to move and reset each week, this class is for you. 💙 Take time for yourself—you deserve it. Register at www.playwinkler.ca"
-    },
-    {
       "id": "/events/235598",
       "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
       "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -258,6 +141,17 @@
       "link": "https://www.pembinavalleyonline.com/events/235730",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "morden-open-pickleball",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "date": "2026-12-01",
+      "source": "local_curation"
     },
     {
       "id": "morden-youth-pickleball",
@@ -826,6 +720,15 @@
       "description": "Members $4.00 Non-Members $7.00"
     },
     {
+      "id": "/events/241546",
+      "title": "Altona & District Heritage Research Centre Inc. Christmas Fundraiser 2026",
+      "time": "9:30 AM · Altona Mall, 67 2nd Street North East, Altona, Manitoba",
+      "date": "2026-12-07",
+      "link": "https://www.pembinavalleyonline.com/events/241546",
+      "source": "pembinavalleyonline.com",
+      "description": "Looking for that special gift for someone that lived in the Red River Valley Echo distribution area between 1958 to 1989? The Altona &amp; District Heritage Research Centre Inc.; your local volunteer archive (library of memories) will be selling a year’s issues of duplicate Echo’s bound in Book form on Monday, December 7, 2026 in the Altona Mall in the area of the IGA Store between 9:30 am to 5pm. If you miss this opportunity, contact us via email at: altonaarchive@gmail.com and tell us which years you are interested in. All proceeds from the sale of duplicate documents are directed to our annual operating budget."
+    },
+    {
       "id": "/events/235642",
       "title": "Ice for Tots sponsored by Sawatzky&amp;#39;s Furniture &amp;amp; Appliances",
       "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -842,15 +745,6 @@
       "link": "https://www.pembinavalleyonline.com/events/239631",
       "source": "pembinavalleyonline.com",
       "description": "🔔 OUR FINAL WEEK OF CHRISTMAS PALOOZA! This is the last week to join us for Christmas Palooza at Love Is In The Details! There&#39;s one more round of NEW arrivals in the Store and Gift Shop, our final SALE of the Week, and another FREE Christmas Make &amp; Take in our Creative Studio. If you haven&#39;t made it in yet, there&#39;s still time! Come browse, enjoy a treat and get a little Christmas shopping done! STORE HOURS Tuesday: 10:00 a.m. – 5:00 p.m. Wednesday: 10:00 a.m. – 5:00 p.m. Thursday: 10:00 a.m. – 7:30 p.m. Friday: 10:00 a.m. – 5:00 p.m. Saturday: 10:00 a.m. – 2:00 p.m. *Closed Sunday and Monday. 📅 Check out the event image for the complete four-week Christmas Palooza schedule and all the details! ❤️ Love Is In The Details"
-    },
-    {
-      "id": "/events/235679",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/235679",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "/events/234653",
@@ -1026,6 +920,26 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
+      "id": "scrl-10004921-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona - Fines for Food",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-fines-for-food/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Pay your fines between December 9th and December 19th, and all funds collected will be donated to the Rhineland & Area Food Bank! This does not apply to lost or damaged items. Please note, we are not taking food donations at this time."
+    },
+    {
+      "id": "scrl-10003998-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona Branch Book Sale!",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-share-the-warmth-clothing-drive/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Stop in to the Altona Branch and grab some holiday reads!"
+    },
+    {
       "id": "/events/239453",
       "title": "Christmas Glow in the Country | Winkler Bible Camp",
       "time": "6:00 PM · Winkler Bible Camp, 16037 Pth 3, Stanley, Manitoba",
@@ -1033,6 +947,16 @@
       "link": "https://www.pembinavalleyonline.com/events/239453",
       "source": "pembinavalleyonline.com",
       "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
+    },
+    {
+      "id": "scrl-10002884-1796927400-1796932800@scrl.mb.libraries.coop",
+      "title": "Altona Crafting Circle",
+      "time": "6:30 PM · Altona Branch",
+      "date": "2026-12-10",
+      "link": "https://scrl.mb.libraries.coop/event/altona-crafting-circle/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Join us in Altona on December 10 @ 6:30pm for our crafting circle! Bring your current craft project and meet other crafters while you work on your project!"
     },
     {
       "id": "scrl-10004906-1796927400-1796932800@scrl.mb.libraries.coop",
@@ -1070,6 +994,15 @@
       "link": "https://www.pembinavalleyonline.com/events/235756",
       "source": "pembinavalleyonline.com",
       "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
+    },
+    {
+      "id": "/events/235430",
+      "title": "Senior Walking Group at the Meridian Exhibition Centre",
+      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Avenue, Winkler, MB",
+      "date": "2026-12-10",
+      "link": "https://www.pembinavalleyonline.com/events/235430",
+      "source": "pembinavalleyonline.com",
+      "description": "Walking Group Thursdays 9am - 10:30am October 22- December 17 Weather Permitting Meet at Meridian Exhibition Centre All abilities welcome, bring your walkers, canes or walking poles or come without."
     },
     {
       "id": "/events/230893",
@@ -1145,13 +1078,13 @@
       "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
     },
     {
-      "id": "/events/241090",
+      "id": "/events/241144",
       "title": "Sing We Now of Christmas",
-      "time": "7:00 PM · St Pauls United Church, 353 thornhill St., Morden, Manitoba",
+      "time": "7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb",
       "date": "2026-12-11",
-      "link": "https://www.pembinavalleyonline.com/events/241090",
+      "link": "https://www.pembinavalleyonline.com/events/241144",
       "source": "pembinavalleyonline.com",
-      "description": "An evening of festive music AT St.Pauls United Church Morden Mb. Doors open at 6:30pm Admission by goodwill donation in support of Pembina Parish"
+      "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation"
     },
     {
       "id": "flyers-7477",
@@ -1640,6 +1573,16 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
+      "id": "scrl-10004922-1797933600-1797969600@scrl.mb.libraries.coop",
+      "title": "MORDEN - Lego & Hot Wheels Club",
+      "time": "10:00 AM · Morden Branch",
+      "date": "2026-12-22",
+      "link": "https://scrl.mb.libraries.coop/event/morden-lego-hot-wheels-club-8/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Join us at the South Central Regional Library, Morden Branch, for Lego Club and Hot Wheels Club! Drop in anytime between 10:00 a.m. and 8:00 p.m. to enjoy building with LEGO and playing with Hot Wheels cars. No registration is required. We ask that an adult stay with preschool-aged children. Everyone is welcome!"
+    },
+    {
       "id": "/events/235681",
       "title": "Homeschool Skate - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1713,16 +1656,6 @@
       "source": "South Central Regional Library",
       "category": "community",
       "description": ""
-    },
-    {
-      "id": "scrl-10004782-1798192800-1798196400@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2026-12-25",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-25/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
     },
     {
       "id": "/events/241331",
@@ -1834,16 +1767,6 @@
       "source": "South Central Regional Library",
       "category": "community",
       "description": ""
-    },
-    {
-      "id": "scrl-10004783-1798797600-1798801200@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-01-01",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-01/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
     },
     {
       "id": "/events/241147",
@@ -2119,6 +2042,16 @@
       "description": "Swan River Centennial Arena"
     },
     {
+      "id": "winkler-arts-watercolour-paint-sip-with-olga-krahn",
+      "title": "Watercolour Paint & Sip with Olga Krahn",
+      "time": "7:00 pm - 9:00 pm",
+      "date": "2027-02-09",
+      "link": "https://winklerarts.com/events/watercolour-paint-sip-with-olga-krahn/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
+    },
+    {
       "id": "scrl-10004789-1802426400-1802430000@scrl.mb.libraries.coop",
       "title": "Altona Story Time",
       "time": "10:00 AM · Altona Branch",
@@ -2209,16 +2142,6 @@
       "description": "Winkler Centennial Arena"
     },
     {
-      "id": "scrl-10004791-1803636000-1803639600@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-02-26",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-26/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
-    },
-    {
       "id": "flyers-7628",
       "title": "Winkler Flyers vs Waywayseecappo",
       "time": "7:00 pm CDT · Winkler Centennial Arena",
@@ -2237,16 +2160,6 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "RINK Training Centre"
-    },
-    {
-      "id": "scrl-10004792-1804240800-1804244400@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-03-05",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-03-05/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
     },
     {
       "id": "flyers-7643",
