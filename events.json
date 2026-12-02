@@ -1,148 +1,36 @@
 {
-  "last_updated": "2026-12-01T11:01:42.063713+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-02T11:01:56.654975+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/239229",
-      "title": "BTHC Foundation 50/50 $1,000 Early Bird Draw",
-      "time": "10:00 AM · BTHC Foundation, Box 2000 Stn Main, Winkler, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/239229",
-      "source": "pembinavalleyonline.com",
-      "description": "The BTHC Foundation live! Every ticket you purchase supports exceptional care close to home at Boundary Trails Health Centre. Last year&#39;s jackpot was an amazing $214,000 and one lucky winner took home half. This year, it could be you! Tickets: 10 for $20 | 50 for $50 | 200 for $100 Buy early for more chances to win! Tickets bought before 10:00 am on December 1st are entered in the two remaining Early Bird draws and the Final Draw. Final Draw: Friday, December 18 at 2:00 pm, live at Gardenland Co-op in Winkler. Get your tickets: https://bthcf5050.ca Must be 18+ and located in Manitoba at the time of purchase. Ticket sales close at 2:00 pm on Dec 18, 2026. All sales are final. Lottery Licence # LGCA 7057-RF-52742."
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/239629",
-      "title": "Christmas Palooza at Love Is In The Details — Week Three!",
-      "time": "10:00 AM · Love is in the Details, 244 Main Street, Winkler, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/239629",
-      "source": "pembinavalleyonline.com",
-      "description": "⭐ CHRISTMAS PALOOZA CONTINUES! We&#39;re into Week Three, and there&#39;s still plenty of Christmas fun happening at Love Is In The Details! New things have arrived in both the Store and Gift Shop, there&#39;s another SALE of the Week, and a FREE Christmas Make &amp; Take waiting for you in our Creative Studio. It&#39;s a great time to pop in, find something special, enjoy a treat and take a little break from the Christmas hustle! STORE HOURS Tuesday: 10:00 a.m. – 5:00 p.m. Wednesday: 10:00 a.m. – 5:00 p.m. Thursday: 10:00 a.m. – 7:30 p.m. Friday: 10:00 a.m. – 5:00 p.m. Saturday: 10:00 a.m. – 2:00 p.m. *Closed Sunday and Monday. 📅 Check out the event image for the complete four-week Christmas Palooza schedule and all the details! ❤️ Love Is In The Details"
-    },
-    {
-      "id": "/events/235678",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/235678",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "/events/234652",
-      "title": "Floor Curling",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/234652",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/231238",
-      "title": "After School Art Club | Ages 5-8",
-      "time": "4:00 PM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/231238",
-      "source": "pembinavalleyonline.com",
-      "description": "Our new After School Art Club gives young artists the chance to explore, create, and build their art skills throughout the fall! Each Tuesday, running 4pm – 5:30pm, will feature different projects and materials, giving kids plenty of opportunities to explore their creativity and make something of their own. This fall, we’re offering two 6-week sessions, or you can register for both and join us for the full 12 weeks! Session 1 – Discover the Building Blocks of Art! September 15 – October 20 6 Weeks | $60 This session focuses on learning the basic elements of art through playful exploration. Session 2 – Artists, Imagination, and Big Ideas! October 27 – December 1 6 Weeks | $60 Session 2 builds on the fundamentals introduced in Session 1, giving kids the chance to apply what they’ve learned through new projects and ideas. New to the club? No problem! Each lesson will include a review of the elements being explored, so kids can jump in at any time. Both Sessions – 10% Off! September 15 – December 1 12 Weeks | $108 All supplies are included. Space is limited! Registration is now open! https://winklerarts.com/events/afterschoolartclub1/"
-    },
-    {
-      "id": "/events/234679",
-      "title": "Pattern Dance",
-      "time": "5:30 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/234679",
-      "source": "pembinavalleyonline.com",
-      "description": "Pattern Dance is a combination of the Foxtrot, Polka and Waltz dances. Beginner Pattern Dance at 5:30pm Advanced Pattern Dance at 7:00pm Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/239447",
-      "title": "Christmas Glow in the Country | Winkler Bible Camp",
-      "time": "5:30 PM · Winkler Bible Camp, 16037 Pth 3, Stanley, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/239447",
-      "source": "pembinavalleyonline.com",
-      "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
-    },
-    {
-      "id": "/events/239299",
-      "title": "Portraits of Altona: TCE Fundraising Gala",
-      "time": "6:00 PM · The Community Exchange, 116 Main Street, Altona, Manitoba",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/239299",
-      "source": "pembinavalleyonline.com",
-      "description": "We invite you to join us for The Community Exchange&#39;s Fundraising Gala: Portraits of Altona. Event Date: December 1st, 2026 Event Address: 116 Main Street, Altona (The Community Exchange) Doors open at 6pm. Dinner Cost: $50/Person $400/Table EVENT DETAILS: Explore a portrait gallery of Altona residents, photographed by Lynette Giesbrecht, Wicus Conradie and TCE Staff. Our goal with these photos is to represent the shared humanity in our community: We&#39;re all more similar than we may think! We hope these portraits will build a sense of familiarity between community members, open spaces for new conversations, and create a stronger sense of belonging in Altona. DINNER by Chef Kevin Funk DRINKS sponsored by: Dead Horse Cider OPPORTUNITY TO GIVE: TCE Giving Tuesday Fundraising Campaign TO RESERVE YOUR SEAT/TABLE: Click on the link below or email info@tcealtona.ca https://forms.gle/DTw7nTNVvGupDJXv7"
-    },
-    {
-      "id": "/events/235598",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/235598",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/237193",
-      "title": "Wreathmaking Class",
-      "time": "7:00 PM · Golden Prairie Arts Council, 38 Centre Ave W, Carman, MB",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/237193",
-      "source": "pembinavalleyonline.com",
-      "description": "December 1, 2026"
-    },
-    {
-      "id": "flyers-7454",
-      "title": "Winkler Flyers @ Waywayseecappo",
-      "time": "7:30 pm CDT · Waywayseecappo Arena Complex",
-      "date": "2026-12-01",
-      "link": "https://www.winklerflyers.com/game-center/?game_id=7454",
-      "source": "Winkler Flyers",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": "Waywayseecappo Arena Complex"
-    },
-    {
-      "id": "/events/235730",
-      "title": "Senior Skate - FREE - ICON Arena",
-      "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-01",
-      "link": "https://www.pembinavalleyonline.com/events/235730",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-12-01",
-      "source": "local_curation"
-    },
-    {
-      "id": "morden-youth-pickleball",
-      "title": "Youth Pickleball",
-      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
-      "date": "2026-12-01",
-      "source": "local_curation"
-    },
-    {
-      "id": "morden-16plus-volleyball",
-      "title": "16+ Co-ed Volleyball",
-      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
-      "date": "2026-12-01",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
       "source": "local_curation"
     },
     {
@@ -210,13 +98,15 @@
       "description": "Ladies, join us for a fun evening of making crafts and visiting around the table. Drinks and snacks are free. Bring a friend."
     },
     {
-      "id": "/events/240708",
+      "id": "morden-intro-freestyle-wrestling",
       "title": "Intro to Freestyle Wrestling",
-      "time": "7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
       "date": "2026-12-02",
-      "link": "https://www.pembinavalleyonline.com/events/240708",
-      "source": "pembinavalleyonline.com",
-      "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec"
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
+      "source": "local_curation"
     },
     {
       "id": "/events/233650",
@@ -253,6 +143,17 @@
       "link": "https://www.pembinavalleyonline.com/events/235658",
       "source": "pembinavalleyonline.com",
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
+    },
+    {
+      "id": "morden-open-pickleball",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "date": "2026-12-02",
+      "source": "local_curation"
     },
     {
       "id": "morden-table-tennis",
@@ -475,7 +376,7 @@
       "date": "2026-12-05",
       "link": "https://www.pembinavalleyonline.com/events/236546",
       "source": "pembinavalleyonline.com",
-      "description": "Celebrate the warmth and magic of the season at Buttercup Celebration Hall! Join us accross three weekends of holiday cheer, local shopping and festive community connection: November 21 &amp; 22 | November 28 &amp; 29 | December 5 &amp; 6 What to expect: Free admission: Explore a beautifully decorated Holiday market showcasing talented local makers and unique gifts. - Cafe &amp; Bar: Enjoy delicious bites and festive drinks from our open Cafe and Hall Bar while you stroll. - A cozy atmosphere: The perfect place for meaningful visits with family and friends. Vendor Opportunities: We offer hospitality focused vendor care. Including free coffee, water snacks and relief breaks. Apply now at Buttercupcafe.ca"
+      "description": "Celebrate the warmth and magic of the season at Buttercup Celebration Hall! Join us accross three weekends of holiday cheer, local shopping and festive community connection: December 5 What to expect: Free admission: Explore a beautifully decorated Holiday market showcasing talented local makers and unique gifts. - Cafe &amp; Bar: Enjoy delicious bites and festive drinks from our open Cafe and Hall Bar while you stroll. - A cozy atmosphere: The perfect place for meaningful visits with family and friends. Vendor Opportunities: We offer hospitality focused vendor care. Including free coffee, water snacks and relief breaks."
     },
     {
       "id": "/events/241260",
@@ -717,6 +618,15 @@
       "description": "🔔 OUR FINAL WEEK OF CHRISTMAS PALOOZA! This is the last week to join us for Christmas Palooza at Love Is In The Details! There&#39;s one more round of NEW arrivals in the Store and Gift Shop, our final SALE of the Week, and another FREE Christmas Make &amp; Take in our Creative Studio. If you haven&#39;t made it in yet, there&#39;s still time! Come browse, enjoy a treat and get a little Christmas shopping done! STORE HOURS Tuesday: 10:00 a.m. – 5:00 p.m. Wednesday: 10:00 a.m. – 5:00 p.m. Thursday: 10:00 a.m. – 7:30 p.m. Friday: 10:00 a.m. – 5:00 p.m. Saturday: 10:00 a.m. – 2:00 p.m. *Closed Sunday and Monday. 📅 Check out the event image for the complete four-week Christmas Palooza schedule and all the details! ❤️ Love Is In The Details"
     },
     {
+      "id": "/events/235679",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2026-12-08",
+      "link": "https://www.pembinavalleyonline.com/events/235679",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
       "id": "/events/234653",
       "title": "Floor Curling",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
@@ -769,6 +679,28 @@
       "link": "https://www.pembinavalleyonline.com/events/235731",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "morden-youth-pickleball",
+      "title": "Youth Pickleball",
+      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
+      "date": "2026-12-08",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-16plus-volleyball",
+      "title": "16+ Co-ed Volleyball",
+      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
+      "date": "2026-12-08",
+      "source": "local_curation"
     },
     {
       "id": "/events/241333",
@@ -1048,13 +980,13 @@
       "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
     },
     {
-      "id": "/events/241144",
+      "id": "/events/241090",
       "title": "Sing We Now of Christmas",
-      "time": "7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb",
+      "time": "7:00 PM · St Pauls United Church, 353 thornhill St., Morden, Manitoba",
       "date": "2026-12-11",
-      "link": "https://www.pembinavalleyonline.com/events/241144",
+      "link": "https://www.pembinavalleyonline.com/events/241090",
       "source": "pembinavalleyonline.com",
-      "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation"
+      "description": "An evening of festive music AT St.Pauls United Church Morden Mb. Doors open at 6:30pm Admission by goodwill donation in support of Pembina Parish"
     },
     {
       "id": "flyers-7477",
@@ -1239,6 +1171,16 @@
       "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
+      "id": "scrl-10004924-1797343200-1797346800@scrl.mb.libraries.coop",
+      "title": "Manitou Branch Paper Christmas Decorations Drop In",
+      "time": "2:00 PM · Manitou Branch",
+      "date": "2026-12-15",
+      "link": "https://scrl.mb.libraries.coop/event/manitou-branch-paper-christmas-decorations-drop-in/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Drop in at the Manitou Branch Tuesday, December 15th at 2pm to make paper Christmas decorations. Free session. All ages welcome."
+    },
+    {
       "id": "/events/234681",
       "title": "Pattern Dance",
       "time": "5:30 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
@@ -1358,6 +1300,15 @@
       "link": "https://www.pembinavalleyonline.com/events/240710",
       "source": "pembinavalleyonline.com",
       "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec"
+    },
+    {
+      "id": "/events/241568",
+      "title": "Morden Area Foundation Annual Meeting and Grant Awards Night",
+      "time": "7:00 PM · Morden Legion Hall, 285 North Railway, Morden, Mb",
+      "date": "2026-12-16",
+      "link": "https://www.pembinavalleyonline.com/events/241568",
+      "source": "pembinavalleyonline.com",
+      "description": "Morden Area Foundation Grant Awards Night and AGM Wednesday December 16,2026 7pm at Morden Legion Hall (Downstairs) Refreshments served. All Welcome"
     },
     {
       "id": "/events/235705",
@@ -1635,6 +1586,15 @@
       "link": "https://www.pembinavalleyonline.com/events/241331",
       "source": "pembinavalleyonline.com",
       "description": "Celebrate the joy of Christmas with us! Join us on Christmas morning at 10:30 AM for a special Christmas Day Service filled with uplifting carols, beautiful music, and an encouraging message as we remember the greatest gift ever given—Jesus Christ. Bring your family and friends and share in this special time of worship and celebration."
+    },
+    {
+      "id": "/events/241693",
+      "title": "Altona Community Christmas Day Dinner",
+      "time": "11:22 AM · Rhineland Pioneer Centre, Altona, MB",
+      "date": "2026-12-25",
+      "link": "https://www.pembinavalleyonline.com/events/241693",
+      "source": "pembinavalleyonline.com",
+      "description": "December 25, 2026"
     },
     {
       "id": "/events/241146",
@@ -2072,16 +2032,6 @@
       "description": "Winkler Centennial Arena"
     },
     {
-      "id": "scrl-10004790-1803031200-1803034800@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-02-19",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
-    },
-    {
       "id": "flyers-7614",
       "title": "Winkler Flyers @ Neepawa",
       "time": "7:30 pm CDT · Yellowhead Centre",
@@ -2100,6 +2050,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "winkler-arts-sketch-class-with-scott-bell",
+      "title": "Sketch Class with Scott Bell",
+      "time": "4:00 pm - 5:30 pm",
+      "date": "2027-02-24",
+      "link": "https://winklerarts.com/events/sketch-class-with-scott-bell/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7625",
