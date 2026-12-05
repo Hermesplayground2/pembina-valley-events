@@ -1,117 +1,48 @@
 {
-  "last_updated": "2026-12-04T11:02:08.444792+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-05T13:39:19.438723+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "scrl-10004779-1796378400-1796382000@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2026-12-04",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-04/",
-      "source": "South Central Regional Library",
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/236422",
-      "title": "WINKLER CHRISTMAS MARKET",
-      "time": "12:00 PM · New Leaf Garden Centre, 875 Boundary Trail, Winkler, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/236422",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us once again for a magical holiday experience over three weekends leading up to Christmas. The moment you walk into our stunning venue, you will be immersed in the sights, sounds and smells of the holiday season. Nearly 100 market vendors over the three weekends. Santa for the kids and busker performances throughout the day. And for those who have never experienced &quot;Faspa,&quot; here&#39;s your chance! We look forward to sharing the joys of the Christmas season with you all!"
-    },
-    {
-      "id": "/events/233729",
-      "title": "Coffee Fellowship and Crafts",
-      "time": "1:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/233729",
-      "source": "pembinavalleyonline.com",
-      "description": "Ladies, join us for a time of fellowship and crafts (if you want to). Drinks and snacks are free. Bring a friend."
-    },
-    {
-      "id": "/events/232160",
-      "title": "Cribbage Tournament",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/232160",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/238465",
-      "title": "Cookie Walk",
-      "time": "2:00 PM · St. Paul's United Church, 353 Thornhill St, Morden, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/238465",
-      "source": "pembinavalleyonline.com",
-      "description": "Choose your favorites from dozens of varieties of cookies and dainties. $10.00 a dozen. Friday Dec 4th 2:00-4:00pm. Join us for your afternoon coffee break too. Proceeds for local charities."
-    },
-    {
-      "id": "/events/239450",
-      "title": "Christmas Glow in the Country | Winkler Bible Camp",
-      "time": "6:00 PM · Winkler Bible Camp, 16037 Pth 3, Stanley, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/239450",
-      "source": "pembinavalleyonline.com",
-      "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
-    },
-    {
-      "id": "/events/239918",
-      "title": "Carman Wellness Connections 5-Pin Bowling",
-      "time": "6:30 PM · Carman 5-Pin Bowl, 120 Main Street S, Carman, MB",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/239918",
-      "source": "pembinavalleyonline.com",
-      "description": "December 4, 2026"
-    },
-    {
-      "id": "/events/238434",
-      "title": "A Bring Back the Hymns Christmas | Rosemary Siemens Feat. SaxAndViolin",
-      "time": "7:00 PM · Emmanuel Mennonite Church, 750 Fifteenth Street, Winkler, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/238434",
-      "source": "pembinavalleyonline.com",
-      "description": "International violin sensation and five-time Gospel Music Award winner Rosemary Siemens has performed four times at New York&#39;s Carnegie Hall, made history as the first violinist to perform at the Sistine Chapel at the Vatican, and taken the stage at the Grand Ole Opry. With over 200 million YouTube views, Rosemary&#39;s Sunday Hymn Serenade - Bring Back the Hymns has become one of the world&#39;s leading hymn channels. Her career spans more than 25 countries and 40 U.S. states, including performances for two U.S. presidents and Canadian prime ministers. Her honors include Country/Gospel Album of the Year at Canada&#39;s Gospel Music Awards. Now, experience her music live in A Bring Back the Hymns Christmas, featuring her husband, internationally award-winning saxophonist Eli Bennett, and their family. Together as SaxAndViolin, Rosemary and Eli will share the Christmas carols and beloved hymns you love, with Rosemary singing and playing violin, Eli on saxophone, and special family performances. Rosemary will also share inspiring stories from her international musical journey and the faith that has guided it. Bring your children, parents, grandparents, and friends. Come sing along, make Christmas memories together, and celebrate the birth of Jesus! CONCERT DETAILS Friday, December 4, 2026 Emmanuel Mennonite Church 750 Fifteenth Street Winkler, Manitoba, Canada 7 PM: Concert FREE admission. No tickets required. Limited seating. First come, first seated. A freewill offering will be received in support of Generation Rising&#39;s work with children in Latin America. ABOUT GENERATION RISING Presented by Generation Rising, a Christian organization helping children in Latin America build brighter futures through Christ-centered education. By partnering with local churches and schools, Generation Rising helps children break the cycle of poverty and create lasting change in their families and communities. More information: https://rosemarysiemens.com/tour Contact: hello@genrising.org | 204-415-6836"
-    },
-    {
-      "id": "/events/237185",
-      "title": "A Bring Back the Hymns Christmas: with Rosemary Siemens, Eli Bennett & Family of SaxAndViolin",
-      "time": "7:00 PM · Emmanuel Mennonite Church, Emmanuel Mennonite Church 750 Fifteenth St. Winkler, Winkler, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/237185",
-      "source": "pembinavalleyonline.com",
-      "description": "Free Gospel Concert! Generation Rising is warmly inviting you to a Gospel concert with Rosemary Siemens, Eli Bennett, and Family of SaxAndViolin on Friday, December 4th, at 7:00 PM at Emmanuel Mennonite Church (750 Fifteenth St. Winkler). Come for a beautiful evening of Christmas carols, beloved hymns, and songs that proclaim the hope and faithfulness of God. No tickets required to attend, and there will be a freewill offering to support children’s education in Latin America. Generation Rising is a Canadian Christian charity that builds schools in Latin America, helping children leave the streets and find hope in the classroom. For more information, please contact Generation Rising at (204) 415-6836 or visit www.genrising.org/events."
-    },
-    {
-      "id": "flyers-7459",
-      "title": "Winkler Flyers vs Niverville",
-      "time": "7:00 pm CDT · Winkler Centennial Arena",
-      "date": "2026-12-04",
-      "link": "https://www.winklerflyers.com/game-center/?game_id=7459",
-      "source": "Winkler Flyers",
-      "category": "community",
-      "description": "Winkler Centennial Arena"
-    },
-    {
-      "id": "/events/240881",
-      "title": "Beginner Kung Fu Classes at WAC!",
-      "time": "8:46 PM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/240881",
-      "source": "pembinavalleyonline.com",
-      "description": "Something new is starting at WA+C later this month. Sifu Neil Froese is leading a four-week introduction to Wing Chun, a southern Chinese style of kung fu focused on direct movement and close-range self defense. These classes are designed for beginners, with time to begin learning the first Wing Chun form, basic stances and footwork, and practice what you’re learning through partner drills. Fridays, Nov. 27–Dec. 18 6 -7 p.m. $50 for all four classes No experience needed, and space is limited for this first group."
-    },
-    {
-      "id": "/events/234082",
-      "title": "Art Class - Acrylic & Watercolor Painting",
-      "time": "9:30 AM · Morden Activity Centre, 306 North Railway Street, Morden, Manitoba",
-      "date": "2026-12-04",
-      "link": "https://www.pembinavalleyonline.com/events/234082",
-      "source": "pembinavalleyonline.com",
-      "description": "Ready to get creative? Join us at the Morden Activity Centre for Acrylic and Watercolor Painting classes. Friday mornings from 9:30am-11am, beginning October 2nd, 2026, with the last class for the season December 11th, 2026. Painting materials will be supplied by the Centre. Small fee of $4 per class to cover the cost of the Materials. Registration is Required To register: Call 204-822-5663, Ext. 3 or email mordensfs@gmail.com"
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
+      "source": "local_curation"
     },
     {
       "id": "/events/239169",
@@ -398,6 +329,15 @@
       "link": "https://www.pembinavalleyonline.com/events/239631",
       "source": "pembinavalleyonline.com",
       "description": "🔔 OUR FINAL WEEK OF CHRISTMAS PALOOZA! This is the last week to join us for Christmas Palooza at Love Is In The Details! There&#39;s one more round of NEW arrivals in the Store and Gift Shop, our final SALE of the Week, and another FREE Christmas Make &amp; Take in our Creative Studio. If you haven&#39;t made it in yet, there&#39;s still time! Come browse, enjoy a treat and get a little Christmas shopping done! STORE HOURS Tuesday: 10:00 a.m. – 5:00 p.m. Wednesday: 10:00 a.m. – 5:00 p.m. Thursday: 10:00 a.m. – 7:30 p.m. Friday: 10:00 a.m. – 5:00 p.m. Saturday: 10:00 a.m. – 2:00 p.m. *Closed Sunday and Monday. 📅 Check out the event image for the complete four-week Christmas Palooza schedule and all the details! ❤️ Love Is In The Details"
+    },
+    {
+      "id": "/events/235679",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2026-12-08",
+      "link": "https://www.pembinavalleyonline.com/events/235679",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "/events/234653",
@@ -1667,6 +1607,15 @@
       "description": "Stride Place"
     },
     {
+      "id": "/events/242429",
+      "title": "Home Care &amp; Housing Overview",
+      "time": "1:00 PM · Morden Activity Centre, 306 North Railway Street, Morden, Manitoba",
+      "date": "2027-01-20",
+      "link": "https://www.pembinavalleyonline.com/events/242429",
+      "source": "pembinavalleyonline.com",
+      "description": "Curious about how Home Care works? Join us for an information session at the Morden Activity Centre on Wednesday, January 20th, 2027 at 1:00 PM Everyone is welcome - admission is free For more information: Call: 204-822-5663, Ext. 3 Email: mordensfs@gmail.com"
+    },
+    {
       "id": "/events/240731",
       "title": "Paint Your Own Pottery!",
       "time": "6:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
@@ -1875,6 +1824,16 @@
       "description": "Winkler Centennial Arena"
     },
     {
+      "id": "scrl-10004790-1803031200-1803034800@scrl.mb.libraries.coop",
+      "title": "Altona Story Time",
+      "time": "10:00 AM · Altona Branch",
+      "date": "2027-02-19",
+      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
+    },
+    {
       "id": "flyers-7614",
       "title": "Winkler Flyers @ Neepawa",
       "time": "7:30 pm CDT · Yellowhead Centre",
@@ -1893,6 +1852,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "winkler-arts-sketch-class-with-scott-bell",
+      "title": "Sketch Class with Scott Bell",
+      "time": "4:00 pm - 5:30 pm",
+      "date": "2027-02-24",
+      "link": "https://winklerarts.com/events/sketch-class-with-scott-bell/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7625",
