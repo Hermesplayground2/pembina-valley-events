@@ -1,125 +1,47 @@
 {
-  "last_updated": "2026-12-07T11:01:19.624994+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-08T11:01:06.204656+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/241013",
-      "title": "Health Talk - S.A.D. Seasonal Affective Disorder",
-      "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/241013",
-      "source": "pembinavalleyonline.com",
-      "description": "Pfahl&#39;s Health Talk with Pharmacist Sig Pfahl TOPIC: S.A.D. Seasonal Affective Disorder Monday DECEMBER 7th 10:00AM Winkler Senior Centre 650 S. Railway Ave."
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/233625",
-      "title": "Ladies Bible Study",
-      "time": "1:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/233625",
-      "source": "pembinavalleyonline.com",
-      "description": "Come join us as we read through a book of the Bible and discuss it. Free coffee, tea and snacks."
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
+      "category": "community",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/232172",
-      "title": "Cribbage Tournament",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/232172",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/236904",
-      "title": "BTHC Grief Session",
-      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/236904",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us at 1:30 PM for a FREE grief and bereavement session presented by Boundary Trails Health Centre Palliative Care Program. For anyone experiencing a loss. Registration is not required. Refreshments will be provided. For more information call Jerri-Anne Froese at 204-331-8815."
-    },
-    {
-      "id": "/events/235618",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/235618",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/239197",
-      "title": "Holiday Smile Cookie Week! in support of Morden Christmas Cheer",
-      "time": "7:00 AM · Morden Tim Hortons",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/239197",
-      "source": "pembinavalleyonline.com",
-      "description": "Come on down to Morden Tim Hortons and purchase a Holiday Smile Cookie in support of Morden Christmas Cheer and Tim Hortons Foundation Camps! Holiday Smile Cookies run from November 30th to December 6th! Cookies are $2 each and all proceeds are split between Morden Christmas Cheer to fill our 2026 holiday hampers and to send kids to Tim Hortons Foundation Camps. Morden Tim Hortons Morden Tim Hortons"
-    },
-    {
-      "id": "/events/233638",
-      "title": "Ladies Games Night",
-      "time": "7:00 PM · Altona Mall, Altona, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/233638",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us for games night. There are a variety to choose from. Bring a friend. Drinks and snacks are free."
-    },
-    {
-      "id": "/events/233612",
-      "title": "Morning Coffee Time",
-      "time": "8:00 AM · Altona Mall, Altona, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/233612",
-      "source": "pembinavalleyonline.com",
-      "description": "Drop in at Love Well Monday mornings for free coffee or tea. Bring a friend. Men and women are welcome to enjoy our space during this time."
-    },
-    {
-      "id": "/events/235691",
-      "title": "18+ Hockey - Icon Arena - $5 drop in fee",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/235691",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "/events/232135",
-      "title": "Fitness",
-      "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/232135",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/241546",
-      "title": "Altona & District Heritage Research Centre Inc. Christmas Fundraiser 2026",
-      "time": "9:30 AM · Altona Mall, 67 2nd Street North East, Altona, Manitoba",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/241546",
-      "source": "pembinavalleyonline.com",
-      "description": "Looking for that special gift for someone that lived in the Red River Valley Echo distribution area between 1958 to 1989? The Altona &amp; District Heritage Research Centre Inc.; your local volunteer archive (library of memories) will be selling a year’s issues of duplicate Echo’s bound in Book form on Monday, December 7, 2026 in the Altona Mall in the area of the IGA Store between 9:30 am to 5pm. If you miss this opportunity, contact us via email at: altonaarchive@gmail.com and tell us which years you are interested in. All proceeds from the sale of duplicate documents are directed to our annual operating budget."
-    },
-    {
-      "id": "/events/235642",
-      "title": "Ice for Tots sponsored by Sawatzky&amp;#39;s Furniture &amp;amp; Appliances",
-      "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-07",
-      "link": "https://www.pembinavalleyonline.com/events/235642",
-      "source": "pembinavalleyonline.com",
-      "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
       "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-12-07",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
       "source": "local_curation"
     },
     {
@@ -193,6 +115,17 @@
       "link": "https://www.pembinavalleyonline.com/events/235731",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "morden-open-pickleball",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "date": "2026-12-08",
+      "source": "local_curation"
     },
     {
       "id": "morden-youth-pickleball",
@@ -425,6 +358,15 @@
       "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
     },
     {
+      "id": "/events/242714",
+      "title": "W.C. Miller Candlelight Concert and Mitten Tree",
+      "time": "7:00 PM · Rhineland Pioneer Centre, 227 10th Ave NW, Altona, MB",
+      "date": "2026-12-10",
+      "link": "https://www.pembinavalleyonline.com/events/242714",
+      "source": "pembinavalleyonline.com",
+      "description": "W. C. Miller&#39;s band and choir are having their Candlelight Concert at the Pioneer Centre at 7:00pm on December 10th. W. C. Miller&#39;s Student Council will also be having a &quot;Mitten Tree&quot; at the event for people to bring old/used mittens, hats, scarves, and other winter gear to be donated to those who need it most this winter."
+    },
+    {
       "id": "/events/235756",
       "title": "Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome",
       "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -578,6 +520,15 @@
       "link": "https://www.pembinavalleyonline.com/events/239455",
       "source": "pembinavalleyonline.com",
       "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
+    },
+    {
+      "id": "/events/242604",
+      "title": "Family Christmas MOVIE Night! FREE!",
+      "time": "6:45 PM · MCOG, 141 6th Street, Morden, MB",
+      "date": "2026-12-12",
+      "link": "https://www.pembinavalleyonline.com/events/242604",
+      "source": "pembinavalleyonline.com",
+      "description": "Bring your family to see “THE GREATEST JOURNEY” A heartwarming anitmated adventure for the whole family! FREE POPCORN!"
     },
     {
       "id": "/events/242596",
@@ -1184,6 +1135,15 @@
       "description": "Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Join us on December 23rd at 1:00 PM for one session of Dungeons and Dragons open for ages 10-14. You will play with pre-made characters but you can customize the race (Dragonborn, Dwarf, Elf, Halfling or Human) and the class (Bard, Cleric, Fighter, Rogue, or Wizard), just let us know what you want when you register! Dice will be provided but feel free to bring yours. Beverages are provided, feel free to bring snacks! Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
     },
     {
+      "id": "/events/242606",
+      "title": "Light Has Come - Christmas Program",
+      "time": "6:30 PM · The Community Exchange, 116 Main Street, Altona, MB",
+      "date": "2026-12-23",
+      "link": "https://www.pembinavalleyonline.com/events/242606",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm"
+    },
+    {
       "id": "/events/235706",
       "title": "18+ Hockey - Icon Arena - $5 drop in fee",
       "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1191,6 +1151,15 @@
       "link": "https://www.pembinavalleyonline.com/events/235706",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/242607",
+      "title": "Light Has Come - Christmas Program",
+      "time": "6:30 PM · The Community Exchange, 116 Main Street, Altona, MB",
+      "date": "2026-12-24",
+      "link": "https://www.pembinavalleyonline.com/events/242607",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm"
     },
     {
       "id": "scrl-10004381-1798070400-1798156799@scrl.mb.libraries.coop",
@@ -1352,6 +1321,15 @@
       "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec"
     },
     {
+      "id": "/events/242601",
+      "title": "Confidence with Tech - Andrea Hiebert",
+      "time": "9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-01-07",
+      "link": "https://www.pembinavalleyonline.com/events/242601",
+      "source": "pembinavalleyonline.com",
+      "description": "Do you find yourself wishing you could use your phones/iPads/tablets/computers more confidently? We are excited to offer you Confidence with Tech sessions with Andrea Hiebert at the Centre! These are informal sessions designed to increase your knowledge, ability, and confidence using your devices (such as smartphones, iPads/tablets, and personal computers/laptops)."
+    },
+    {
       "id": "scrl-10004784-1799402400-1799406000@scrl.mb.libraries.coop",
       "title": "Altona Story Time",
       "time": "10:00 AM · Altona Branch",
@@ -1379,6 +1357,15 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "/events/242634",
+      "title": "LUNGtivity",
+      "time": "9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-01-11",
+      "link": "https://www.pembinavalleyonline.com/events/242634",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. To register, please contact: 204-822-4474 ext. 4410 kmcelroy@menziesmedical.ca"
     },
     {
       "id": "/events/240712",
@@ -1440,7 +1427,7 @@
     },
     {
       "id": "/events/242429",
-      "title": "Home Care &amp; Housing Overview",
+      "title": "Home Care & Housing Overview",
       "time": "1:00 PM · Morden Activity Centre, 306 North Railway Street, Morden, Manitoba",
       "date": "2027-01-20",
       "link": "https://www.pembinavalleyonline.com/events/242429",
