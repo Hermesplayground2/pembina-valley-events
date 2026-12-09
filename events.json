@@ -1,111 +1,47 @@
 {
-  "last_updated": "2026-12-08T11:01:12.127572+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-09T11:02:00.371892+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/239631",
-      "title": "Christmas Palooza at Love Is In The Details — Final Week!",
-      "time": "10:00 AM · Love is in the Details, 244 Main Street, Winkler, Manitoba",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/239631",
-      "source": "pembinavalleyonline.com",
-      "description": "🔔 OUR FINAL WEEK OF CHRISTMAS PALOOZA! This is the last week to join us for Christmas Palooza at Love Is In The Details! There&#39;s one more round of NEW arrivals in the Store and Gift Shop, our final SALE of the Week, and another FREE Christmas Make &amp; Take in our Creative Studio. If you haven&#39;t made it in yet, there&#39;s still time! Come browse, enjoy a treat and get a little Christmas shopping done! STORE HOURS Tuesday: 10:00 a.m. – 5:00 p.m. Wednesday: 10:00 a.m. – 5:00 p.m. Thursday: 10:00 a.m. – 7:30 p.m. Friday: 10:00 a.m. – 5:00 p.m. Saturday: 10:00 a.m. – 2:00 p.m. *Closed Sunday and Monday. 📅 Check out the event image for the complete four-week Christmas Palooza schedule and all the details! ❤️ Love Is In The Details"
-    },
-    {
-      "id": "/events/235679",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/235679",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "/events/234653",
-      "title": "Floor Curling",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/234653",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/234680",
-      "title": "Pattern Dance",
-      "time": "5:30 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/234680",
-      "source": "pembinavalleyonline.com",
-      "description": "Pattern Dance is a combination of the Foxtrot, Polka and Waltz dances. Beginner Pattern Dance at 5:30pm Advanced Pattern Dance at 7:00pm Members $4.00 Non-Members $7.00"
-    },
-    {
-      "id": "/events/235766",
-      "title": "Gentle Flow Yoga with Ang Hildebrand - Registration required",
-      "time": "6:00 PM · Winkler Arts & Culture, 547 Park St, Winkler, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/235766",
-      "source": "pembinavalleyonline.com",
-      "description": "✨ Gentle Flow Yoga – A Weekly Reset ✨ Unwind, move mindfully, and build confidence in your practice with our Gentle Flow Yoga class. Designed for beginners and anyone looking for a slower, calming experience, this class blends light stretching, gentle flow sequences, and guided breathing to support mobility, balance, and stress relief. 🕒 Tuesdays, 6-7pm 📍 Winkler Arts &amp; Culture Centre, Winkler 💲 $80 for 8 sessions 🧘 Instructor: Ang Hildebrand 🧺 Mats &amp; equipment provided Whether you’re brand new to yoga or simply seeking a relaxed, welcoming space to move and reset each week, this class is for you. 💙 Take time for yourself—you deserve it. Register at www.playwinkler.ca"
-    },
-    {
-      "id": "/events/235599",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/235599",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/237194",
-      "title": "Holiday Pop-Up Cards",
-      "time": "7:00 PM · Golden Prairie Arts Council, 38 Centre Ave W, Carman, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/237194",
-      "source": "pembinavalleyonline.com",
-      "description": "December 8, 2026"
-    },
-    {
-      "id": "/events/235731",
-      "title": "Senior Skate - FREE - ICON Arena",
-      "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-08",
-      "link": "https://www.pembinavalleyonline.com/events/235731",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-12-08",
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
       "source": "local_curation"
     },
     {
-      "id": "morden-youth-pickleball",
-      "title": "Youth Pickleball",
-      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
+      "category": "community",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
-      "date": "2026-12-08",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
       "source": "local_curation"
     },
     {
-      "id": "morden-16plus-volleyball",
-      "title": "16+ Co-ed Volleyball",
-      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
       "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
-      "date": "2026-12-08",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
       "source": "local_curation"
     },
     {
@@ -246,6 +182,17 @@
       "source": "South Central Regional Library",
       "category": "community",
       "description": "Stop in to the Altona Branch and grab some holiday reads!"
+    },
+    {
+      "id": "morden-open-pickleball",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "date": "2026-12-09",
+      "source": "local_curation"
     },
     {
       "id": "morden-table-tennis",
@@ -732,6 +679,28 @@
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
+      "id": "morden-youth-pickleball",
+      "title": "Youth Pickleball",
+      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
+      "date": "2026-12-15",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-16plus-volleyball",
+      "title": "16+ Co-ed Volleyball",
+      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
+      "date": "2026-12-15",
+      "source": "local_curation"
+    },
+    {
       "id": "/events/236651",
       "title": "Baby and Me Coffee and Chat",
       "time": "10:00 AM · Morden Alliance Church, 181 15th Street, Morden, Manitoba",
@@ -925,6 +894,15 @@
       "link": "https://www.pembinavalleyonline.com/events/241145",
       "source": "pembinavalleyonline.com",
       "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation"
+    },
+    {
+      "id": "/events/242753",
+      "title": "Steve Bell Advent Concert",
+      "time": "7:30 PM · Grant Church, 877 Wilkes Avenue, Winnipeg, MB",
+      "date": "2026-12-18",
+      "link": "https://www.pembinavalleyonline.com/events/242753",
+      "source": "pembinavalleyonline.com",
+      "description": "December 18, 2026"
     },
     {
       "id": "/events/240883",
@@ -1320,11 +1298,11 @@
     {
       "id": "/events/242634",
       "title": "LUNGtivity",
-      "time": "9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
       "date": "2027-01-11",
       "link": "https://www.pembinavalleyonline.com/events/242634",
       "source": "pembinavalleyonline.com",
-      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. To register, please contact: 204-822-4474 ext. 4410 kmcelroy@menziesmedical.ca"
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
     },
     {
       "id": "/events/240712",
@@ -1383,6 +1361,15 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Stride Place"
+    },
+    {
+      "id": "/events/242716",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-01-18",
+      "link": "https://www.pembinavalleyonline.com/events/242716",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
     },
     {
       "id": "/events/242429",
@@ -1451,6 +1438,15 @@
       "description": "Support groups offer the opportunity for care partners to meet and share information about their experiences of caring for a person living with dementia. Drop-In: 8:30 am - 10:00 am Support Group Meeting: 10:00 am - 11:45 AM For more information and to register, contact Rebecca Atkinson, South Central Regional Coordinator at ratkinson@alzheimer.mb.ca or call 204-325-5634."
     },
     {
+      "id": "/events/242717",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-01-25",
+      "link": "https://www.pembinavalleyonline.com/events/242717",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
+    },
+    {
       "id": "flyers-7559",
       "title": "Winkler Flyers @ Virden",
       "time": "7:30 pm CDT · Tundra Oil & Gas Place",
@@ -1500,6 +1496,15 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "/events/242718",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-02-01",
+      "link": "https://www.pembinavalleyonline.com/events/242718",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
     },
     {
       "id": "scrl-10004788-1801821600-1801825200@scrl.mb.libraries.coop",
@@ -1708,6 +1713,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Southeast Event Centre"
+    },
+    {
+      "id": "winkler-arts-home-routes-ryan-young",
+      "title": "Home Routes: Ryan Young",
+      "time": "7:00 pm - 9:00 pm",
+      "date": "2027-03-10",
+      "link": "https://winklerarts.com/events/home-routes-ryan-young/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7660",
