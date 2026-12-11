@@ -262,8 +262,8 @@
     box-shadow: 0 10px 24px rgba(15,23,42,0.1);
     border-color: var(--accent);
   }
-  .day-event[data-category="community"] { border-left: 4px solid #3b82f6; }
-  .day-event[data-category="family"] { border-left: 4px solid #a855f7; }
+  .day-event[data-category="community"] { border-left: 4px solid #3b82f6; background: #3b82f6; color: #ffffff; border-left-color: #3b82f6; }
+  .day-event[data-category="family"] { border-left: 4px solid #a855f7; background: #a855f7; color: #ffffff; border-left-color: #a855f7; }
   .day-event[data-category="sports"] { border-left: 4px solid #10b981; }
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; }
@@ -402,10 +402,10 @@
     font-weight: 800; background: #0f172a; color: #f59e0b;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .day-chip[data-category="community"] { background: #f59e0b; color: #0f172a; }
-  .day-chip[data-category="family"]     { background: #3b82f6; color: #ffffff; }
-  .day-chip[data-category="sports"]     { background: #10b981; color: #0f172a; }
-  .day-chip[data-category="outdoors"]   { background: #14b8a6; color: #0f172a; }
+  .day-chip[data-category="community"] { background: #3b82f6; color: #ffffff; }
+  .day-chip[data-category="family"]     { background: #a855f7; color: #ffffff; }
+  .day-chip[data-category="sports"]     { background: #10b981; color: #ffffff; }
+  .day-chip[data-category="outdoors"]   { background: #14b8a6; color: #ffffff; }
   .day-chip[data-category="more"]       { background: #475569; color: #e2e8f0; }
   .calendar-title {
     font-weight: 800;
@@ -513,10 +513,10 @@
     background: #0f172a; color: #f59e0b;
     box-shadow: 0 2px 8px rgba(15,23,42,0.25);
   }
-  .calendar-day .day-chip[data-category="community"] { background: #f59e0b; color: #0f172a; }
-  .calendar-day .day-chip[data-category="family"] { background: #3b82f6; color: #ffffff; }
-  .calendar-day .day-chip[data-category="sports"] { background: #10b981; color: #0f172a; }
-  .calendar-day .day-chip[data-category="outdoors"] { background: #14b8a6; color: #0f172a; }
+  .calendar-day .day-chip[data-category="community"] { background: #3b82f6; color: #ffffff; }
+  .calendar-day .day-chip[data-category="family"] { background: #a855f7; color: #ffffff; }
+  .calendar-day .day-chip[data-category="sports"] { background: #10b981; color: #ffffff; }
+  .calendar-day .day-chip[data-category="outdoors"] { background: #14b8a6; color: #ffffff; }
   .weather-card-ref-dark {
     background: #0b1020;
     border-radius: 28px;
@@ -1363,10 +1363,10 @@
         border-left: 4px solid transparent;
       }
       #page-search .result-item:last-child { border-bottom: 0; }
-      #page-search .result-item[data-category="community"] { border-left-color: #f59e0b; }
-      #page-search .result-item[data-category="family"] { border-left-color: #3b82f6; }
+      #page-search .result-item[data-category="community"] { border-left-color: #3b82f6; }
+      #page-search .result-item[data-category="family"] { border-left-color: #a855f7; }
       #page-search .result-item[data-category="sports"] { border-left-color: #10b981; }
-      #page-search .result-item[data-category="outdoors"] { border-left-color: #14b8a6; }
+      #page-search .project-card, #page-search .result-item[data-category="outdoors"] { border-left-color: #14b8a6; }
       #page-search .result-title {
         font-size: 1.08rem; font-weight: 800; color: var(--accent-2);
         text-decoration: none; letter-spacing: -0.01em; line-height: 1.3;
