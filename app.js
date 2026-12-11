@@ -275,9 +275,9 @@ function combineDateTime(dateStr, timeStr) {
       grouped[dateStr].sort((a, b) => timeToSort(a.time) - timeToSort(b.time)).forEach(ev => {
         const item = document.createElement('div');
         item.className = 'day-event bubble';
-        item.dataset.category = ev.category;
-        const copyText = (ev.title + '\n' + ev.time).trim();
-        item.innerHTML = '<a class="event-link" href="' + ev.link + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="title">' + ev.title + '</span></a><span class="time">' + ev.time + '</span><button class="copy-btn" data-copy="' + copyText.replace(/"/g, '&quot;') + '">Copy</button>';
+        const bits = eventBits(ev);
+        item.dataset.category = bits.slug;
+        item.innerHTML = '<a class="event-link" href="' + bits.href + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="title">' + bits.title + '</span></a>' + bits.badge + '<span class="time">' + bits.time + '</span><button class="copy-btn" data-copy="' + bits.copy + '">Copy</button>';
         list.appendChild(item);
       });
       section.appendChild(list);
@@ -359,9 +359,9 @@ function combineDateTime(dateStr, timeStr) {
       eventsByDate[dateStr].sort((a, b) => timeToSort(a.time) - timeToSort(b.time)).forEach(ev => {
         const item = document.createElement('div');
         item.className = 'day-event bubble';
-        item.dataset.category = ev.category;
-        const copyText = (ev.title + '\n' + ev.time).trim();
-        item.innerHTML = '<a class="event-link" href="' + ev.link + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="title">' + ev.title + '</span></a><span class="time">' + ev.time + '</span><button class="copy-btn" data-copy="' + copyText.replace(/"/g, '&quot;') + '">Copy</button>';
+        const bits = eventBits(ev);
+        item.dataset.category = bits.slug;
+        item.innerHTML = '<a class="event-link" href="' + bits.href + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="title">' + bits.title + '</span></a>' + bits.badge + '<span class="time">' + bits.time + '</span><button class="copy-btn" data-copy="' + bits.copy + '">Copy</button>';
         list.appendChild(item);
       });
       section.appendChild(list);
@@ -395,13 +395,14 @@ function combineDateTime(dateStr, timeStr) {
 
     todays.sort((a, b) => timeToSort(a.time) - timeToSort(b.time));
     todays.forEach(ev => {
+      const bits = eventBits(ev);
       const el = document.createElement('a');
       el.className = 'day-event bubble';
       el.href = ev.link || '#';
       el.target = '_blank';
       el.rel = 'noopener';
-      el.dataset.category = ev.category;
-      el.innerHTML = `<span class="title">${ev.title}</span><span class="time">· ${ev.time}</span><div class="export-row"><button class="export-btn" data-export="ics" data-title="${ev.title.replace(/"/g, '&quot;')}" data-time="${ev.time.replace(/"/g, '&quot;')}" data-date="${ev.date}">📅 Add to Calendar</button></div>`;
+      el.dataset.category = bits.slug;
+      el.innerHTML = `<span class="title">${bits.title}</span>${bits.badge}<span class="time">· ${bits.time}</span><div class="export-row"><button class="export-btn" data-export="ics" data-title="${bits.copyTitle}" data-time="${bits.copyTime}" data-date="${escapeHtml(ev.date || '')}">📅 Add to Calendar</button></div>`;
       container.appendChild(el);
     });
   }
@@ -414,7 +415,7 @@ function combineDateTime(dateStr, timeStr) {
       document.querySelectorAll('.nav-link').forEach(l => {
         if (l.dataset.page === page) l.classList.add('active');
       });
-      if (page === 'home') { try { renderFeatured(); buildUpcoming(); buildCalendar('home-calendar-container'); } catch (e) { console.error(e); } }
+      if (page === 'home') { try { renderFeatured(); buildUpcoming(); } catch (e) { console.error(e); } }
       if (page === 'calendar') { try { buildCalendar('calendar-container'); } catch (e) { console.error(e); } }
       try { buildToday(); } catch (e) { console.error(e); }
       if (page === 'activities') { try { buildActivityWeek(); } catch (e) { console.error(e); } }
@@ -435,10 +436,16 @@ function combineDateTime(dateStr, timeStr) {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       activatePage(link.dataset.page);
+      const scrollId = link.dataset.scroll;
+      if (scrollId) {
+        const target = document.getElementById(scrollId);
+        if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   });
 
-  
   // ── Calendar ──────────────────────────────────────────────────────────────
   // Renders purely from EVENTS (loaded from events.json). No hardcoded data.
   let CAL_YEAR = new Date().getFullYear();
@@ -461,7 +468,6 @@ function combineDateTime(dateStr, timeStr) {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
-    // Build a date->events map from EVENTS
     const eventsByDate = {};
     (Array.isArray(EVENTS) ? EVENTS : []).forEach(ev => {
       if (!ev || !ev.date) return;
@@ -469,13 +475,18 @@ function combineDateTime(dateStr, timeStr) {
       eventsByDate[ev.date].push(ev);
     });
 
+    const addButton = (dateStr, count, dayNum) => {
+      const label = 'Add all ' + count + ' event' + (count === 1 ? '' : 's') + ' on ' + monthNames[month] + ' ' + dayNum + ' to your calendar';
+      return `<button type="button" class="cal-add-btn" data-add-day="${dateStr}" aria-label="${escapeHtml(label)}"><span class="cal-add-label">Add</span></button>`;
+    };
+
     let html = `<div class="calendar-header">
       <div class="calendar-nav">
-        <button class="cal-nav-btn" data-cal-nav="prev" title="Previous month">‹</button>
+        <button type="button" class="cal-nav-btn" data-cal-nav="prev" aria-label="Previous month">‹</button>
       </div>
       <div class="calendar-title">${monthNames[month]} ${year}</div>
       <div class="calendar-nav">
-        <button class="cal-nav-btn" data-cal-nav="next" title="Next month">›</button>
+        <button type="button" class="cal-nav-btn" data-cal-nav="next" aria-label="Next month">›</button>
       </div>
     </div>`;
 
@@ -487,21 +498,21 @@ function combineDateTime(dateStr, timeStr) {
 
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const dayEvents = eventsByDate[dateStr] || [];
+      const dayEvents = (eventsByDate[dateStr] || []).slice().sort((a, b) => timeToSort(a.time) - timeToSort(b.time));
       const isToday = dateStr === todayStr ? ' today' : '';
       const hasEvents = dayEvents.length > 0 ? ' has-events' : '';
       const isSelected = CAL_SELECTED === dateStr ? ' selected' : '';
 
       html += `<div class="calendar-day${isToday}${hasEvents}${isSelected}" data-date="${dateStr}">
-        <div class="day-number">${d}</div>`;
-      dayEvents.slice(0, 3).forEach(ev => {
-        html += `<div class="day-chip" data-category="${ev.category || 'community'}">${(ev.title || '').replace(/</g,'&lt;').slice(0,22)}</div>`;
+        <div class="day-top"><div class="day-number">${d}</div>`;
+      if (dayEvents.length) html += addButton(dateStr, dayEvents.length, d);
+      html += `</div>`;
+      dayEvents.slice(0, 2).forEach(ev => {
+        const plain = plainText(ev.title);
+        html += `<div class="day-chip" data-category="${escapeHtml(ev.categorySlug || 'community')}" title="${escapeHtml(plain)}">${textHtml(plain)}</div>`;
       });
-      if (dayEvents.length > 3) {
-        html += `<div class="day-chip" data-category="more">+${dayEvents.length - 3} more</div>`;
-      }
-      if (dayEvents.length) {
-        html += `<button class="cal-add-btn" data-add-day="${dateStr}" title="Add all ${dayEvents.length} events to your calendar">📅</button>`;
+      if (dayEvents.length > 2) {
+        html += `<div class="day-chip" data-category="more">+${dayEvents.length - 2} more</div>`;
       }
       html += `</div>`;
     }
@@ -509,18 +520,16 @@ function combineDateTime(dateStr, timeStr) {
 
     container.innerHTML = html;
 
-    // Wire navigation (scoped to this container so multiple calendars coexist)
     const prev = container.querySelector('[data-cal-nav="prev"]');
     const next = container.querySelector('[data-cal-nav="next"]');
     if (prev) prev.addEventListener('click', () => { CAL_MONTH--; if (CAL_MONTH < 0) { CAL_MONTH = 11; CAL_YEAR--; } buildCalendar(scope); });
     if (next) next.addEventListener('click', () => { CAL_MONTH++; if (CAL_MONTH > 11) { CAL_MONTH = 0; CAL_YEAR++; } buildCalendar(scope); });
 
-    // Wire day clicks → jump to Activities page and expand that day
     container.querySelectorAll('.calendar-day:not(.empty)').forEach(cell => {
-      cell.addEventListener('click', () => {
+      cell.addEventListener('click', (e) => {
+        if (e.target.closest('[data-add-day]')) return;
         const ds = cell.dataset.date;
         CAL_SELECTED = ds;
-        // Switch to Activities page and expand the clicked day
         activatePage('activities');
         expandActivityDay(ds);
       });
@@ -622,10 +631,10 @@ function combineDateTime(dateStr, timeStr) {
     const until = d.valid_until;
     const expired = until && until < today;
     const startsFuture = from && from > today;
-    let label = from === '–' ? 'Anfrage erforderlich' : `Start: ${from}`;
-    label += until ? ` · Ende: ${until}` : ' · Fortlaufend';
-    if (expired) label += ' ❌ ABGELAUFEN';
-    if (startsFuture) label += ' (Start ' + from + ')';
+    let label = !from || from === '–' ? 'Ask the restaurant' : `Starts: ${from}`;
+    label += until ? ` · Ends: ${until}` : ' · Ongoing';
+    if (expired) label += ' · Ended';
+    if (startsFuture) label += ' (starts ' + from + ')';
     return label;
   }
 
@@ -907,6 +916,169 @@ function combineDateTime(dateStr, timeStr) {
     return changed ? corrected.join(' ') : '';
   }
 
+  const CATEGORY_LABELS = {
+    library: 'Library',
+    sports: 'Sports',
+    markets: 'Markets',
+    arts: 'Arts & Music',
+    family: 'Family',
+    community: 'Community',
+    faith: 'Faith',
+    fundraiser: 'Fundraiser',
+    outdoors: 'Outdoors'
+  };
+
+  function decodeHtmlEntities(input) {
+    let s = String(input == null ? '' : input);
+    const named = {
+      amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+      hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘',
+      rdquo: '”', ldquo: '“', bull: '•', copy: '©', reg: '®', trade: '™',
+      eacute: 'é', egrave: 'è', aacute: 'á', uuml: 'ü', ouml: 'ö', auml: 'ä'
+    };
+    for (let n = 0; n < 3; n++) {
+      const next = s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (full, ent) => {
+        if (ent.charAt(0) === '#') {
+          const hex = ent.charAt(1) === 'x' || ent.charAt(1) === 'X';
+          const code = parseInt(hex ? ent.slice(2) : ent.slice(1), hex ? 16 : 10);
+          if (!isFinite(code) || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) return full;
+          return String.fromCodePoint(code);
+        }
+        const key = ent.toLowerCase();
+        return Object.prototype.hasOwnProperty.call(named, key) ? named[key] : full;
+      });
+      if (next === s) break;
+      s = next;
+    }
+    return s.replace(/<\/?[a-z][^>]*>/gi, '');
+  }
+
+  function plainText(s) {
+    return decodeHtmlEntities(s);
+  }
+
+  function textHtml(s) {
+    return escapeHtml(plainText(s));
+  }
+
+  function inferCategory(ev) {
+    const blob = [ev.title, ev.description, ev.time, ev.location, ev.source].filter(Boolean).join(' ');
+    if (/south central regional library|\blibrary\b|cookbook club|lego club|story ?time|book club|crafting circle|dungeons/i.test(blob)) return 'library';
+    if (/hockey|skating|soccer|baseball|softball|basketball|\bswim|sticks and pucks|wrestling|curling|volleyball|\bgolf|pickleball|gymnast/i.test(blob)) return 'sports';
+    if (/farmers?'? market|\bmarket\b|craft sale|vendor fair/i.test(blob)) return 'markets';
+    if (/concert|choir|\bband\b|candlelight|theatre|theater|museum|gallery|\bpaint|drama|\bexhibit\b|\bmusic\b|arts?\s*(\+|and|&)\s*culture/i.test(blob)) return 'arts';
+    if (/church|worship|\bbible\b|ministry|prayer/i.test(blob)) return 'faith';
+    if (/fundrais/i.test(blob)) return 'fundraiser';
+    if (/\bkids\b|children|\bfamily\b|toddler|christmas glow|\bcamp\b/i.test(blob)) return 'family';
+    if (/hike|\btrail\b|outdoor|nature walk/i.test(blob)) return 'outdoors';
+    const existing = String(ev.category || '').toLowerCase();
+    if (existing === 'market' || existing === 'music') return existing === 'market' ? 'markets' : 'arts';
+    if (CATEGORY_LABELS[existing]) return existing;
+    return 'community';
+  }
+
+  function eventTimeKey(time) {
+    const m = String(time || '').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if (!m) return 'notime';
+    let hour = parseInt(m[1], 10);
+    const minute = m[2] ? parseInt(m[2], 10) : 0;
+    const mer = m[3] ? m[3].toLowerCase() : '';
+    if (mer === 'pm' && hour < 12) hour += 12;
+    if (mer === 'am' && hour === 12) hour = 0;
+    if (!isFinite(hour) || !isFinite(minute)) return 'notime';
+    return hour + ':' + String(minute).padStart(2, '0');
+  }
+
+  function titleTokens(title) {
+    const stop = {
+      the: 1, a: 1, an: 1, at: 1, and: 1, of: 1, in: 1, for: 1, to: 1, on: 1, with: 1,
+      mb: 1, pm: 1, am: 1, winkler: 1, morden: 1, altona: 1, manitou: 1, miami: 1,
+      pembina: 1, valley: 1, branch: 1, manitoba: 1, everyone: 1, welcome: 1
+    };
+    return plainText(title).toLowerCase()
+      .replace(/^(winkler|morden|altona|manitou|miami|plum coulee)\s*[-–—:|]\s*/i, '')
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(t => t.length > 2 && !stop[t]);
+  }
+
+  function titlesMatch(a, b) {
+    const ta = titleTokens(a);
+    const tb = titleTokens(b);
+    if (!ta.length || !tb.length) return false;
+    const sb = {};
+    tb.forEach(t => { sb[t] = 1; });
+    let inter = 0;
+    const seen = {};
+    ta.forEach(t => { if (!seen[t] && sb[t]) { inter += 1; seen[t] = 1; } });
+    const uniqA = {};
+    const uniqB = {};
+    ta.forEach(t => { uniqA[t] = 1; });
+    tb.forEach(t => { uniqB[t] = 1; });
+    const sizeA = Object.keys(uniqA).length;
+    const sizeB = Object.keys(uniqB).length;
+    const union = sizeA + sizeB - inter;
+    const jaccard = union ? inter / union : 0;
+    const subset = Object.keys(uniqA).every(t => uniqB[t]) || Object.keys(uniqB).every(t => uniqA[t]);
+    return (subset && inter >= 2) || jaccard >= 0.6;
+  }
+
+  function eventRichness(ev) {
+    let score = (ev.description || '').length;
+    if (ev.link && ev.link !== '#') score += 40;
+    if ((ev.time || '').length > 24) score += 15;
+    if (ev.location) score += 15;
+    return score;
+  }
+
+  function dedupeEvents(list) {
+    const kept = [];
+    list.forEach(ev => {
+      const key = eventTimeKey(ev.time);
+      const match = kept.find(k => k.date === ev.date && eventTimeKey(k.time) === key && titlesMatch(k.title, ev.title));
+      if (!match) {
+        kept.push(Object.assign({}, ev));
+        return;
+      }
+      const incoming = eventRichness(ev) >= eventRichness(match) ? ev : match;
+      const other = incoming === ev ? match : ev;
+      const winner = Object.assign({}, incoming);
+      if ((other.description || '').length > (winner.description || '').length) winner.description = other.description;
+      const otherLink = other.link && other.link !== '#';
+      const winnerLink = winner.link && winner.link !== '#';
+      if (otherLink && !winnerLink) winner.link = other.link;
+      else if (otherLink && winnerLink && (other.description || '').length > (winner.description || '').length) winner.link = other.link;
+      if ((other.location || '').length > (winner.location || '').length) winner.location = other.location;
+      if ((other.time || '').length > (winner.time || '').length) winner.time = other.time;
+      const townPrefix = /^(winkler|morden|altona)\s*[-–—]/i;
+      if (townPrefix.test(winner.title) && !townPrefix.test(other.title)) winner.title = other.title;
+      else if (!townPrefix.test(winner.title) && !townPrefix.test(other.title) && other.title.length > winner.title.length) winner.title = other.title;
+      if ((winner.categorySlug === 'community' || !winner.categorySlug) && other.categorySlug && other.categorySlug !== 'community') {
+        winner.categorySlug = other.categorySlug;
+        winner.categoryLabel = other.categoryLabel;
+      }
+      kept[kept.indexOf(match)] = winner;
+    });
+    return kept;
+  }
+
+  function eventBits(ev) {
+    const slug = ev.categorySlug || 'community';
+    const title = textHtml(ev.title);
+    const time = textHtml(ev.time || '');
+    return {
+      slug: slug,
+      title: title,
+      time: time,
+      href: escapeHtml(ev.link || '#'),
+      badge: '<span class="cat-badge" data-category="' + escapeHtml(slug) + '">' + textHtml(ev.categoryLabel || CATEGORY_LABELS[slug] || 'Community') + '</span>',
+      copy: escapeHtml((plainText(ev.title) + '\n' + plainText(ev.time || '')).trim()),
+      copyTitle: escapeHtml(plainText(ev.title)),
+      copyTime: escapeHtml(plainText(ev.time || ''))
+    };
+  }
+
   function escapeHtml(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
@@ -917,7 +1089,7 @@ function combineDateTime(dateStr, timeStr) {
   }
 
   function highlightTerms(text, terms) {
-    let html = escapeHtml(text);
+    let html = escapeHtml(decodeHtmlEntities(text));
     if (!terms || !terms.length) return html;
     const safe = terms.filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     if (!safe.length) return html;
@@ -977,15 +1149,16 @@ function combineDateTime(dateStr, timeStr) {
       const ev = r.ev;
       const title = highlightTerms(ev.title, terms);
       const metaLine = escapeHtml(formatSearchDate(ev.date)) +
-        (ev.time ? ' \u00b7 ' + escapeHtml(ev.time) : '') +
-        (ev.source ? ' \u00b7 ' + escapeHtml(ev.source) : '');
+        (ev.time ? ' \u00b7 ' + escapeHtml(plainText(ev.time)) : '') +
+        (ev.categoryLabel ? ' \u00b7 ' + escapeHtml(ev.categoryLabel) : '') +
+        (ev.source ? ' \u00b7 ' + escapeHtml(plainText(ev.source)) : '');
       const snippet = ev.description ? highlightTerms(ev.description, terms) : highlightTerms(ev.time, terms);
-      const copyText = (ev.title + '\n' + (ev.time || '')).trim();
-      return '<div class="result-item" data-category="' + escapeHtml(ev.category || 'community') + '">' +
+      const copyText = (plainText(ev.title) + '\n' + plainText(ev.time || '')).trim();
+      return '<div class="result-item" data-category="' + escapeHtml(ev.categorySlug || 'community') + '">' +
         '<a class="result-title" href="' + escapeHtml(ev.link || '#') + '" target="_blank" rel="noopener">' + title + '</a>' +
         '<div class="result-meta">' + metaLine + '</div>' +
         (snippet ? '<div class="result-snippet">' + snippet + '</div>' : '') +
-        '<div class="result-actions"><button class="copy-btn" data-copy="' + copyText.replace(/"/g, '&quot;') + '">Copy</button></div>' +
+        '<div class="result-actions"><button class="copy-btn" data-copy="' + escapeHtml(copyText) + '">Copy</button></div>' +
         '</div>';
     }).join('');
   }
@@ -1305,17 +1478,26 @@ const initPage = () => {
       const data = await res.json();
       const raw = data.events || data;
       if (!Array.isArray(raw)) throw new Error('events.json not an array');
-      EVENTS = raw.map(e => ({
-        date: e.date,
-        title: e.title,
-        time: e.time || '',
-        category: e.category || 'community',
-        link: e.link || '#',
-        description: e.description || '',
-        location: e.location || '',
-        source: e.source || ''
-      }));
-      console.log('Loaded ' + EVENTS.length + ' events from events.json');
+      const prepared = raw.map(e => {
+        const decoded = {
+          date: e.date,
+          title: plainText(e.title),
+          time: plainText(e.time || ''),
+          category: e.category || '',
+          link: e.link || '#',
+          description: plainText(e.description || ''),
+          location: plainText(e.location || ''),
+          source: plainText(e.source || '')
+        };
+        const slug = inferCategory(decoded);
+        decoded.categorySlug = slug;
+        decoded.categoryLabel = CATEGORY_LABELS[slug] || 'Community';
+        decoded.category = decoded.categoryLabel;
+        return decoded;
+      });
+      const before = prepared.length;
+      EVENTS = dedupeEvents(prepared);
+      console.log('Loaded ' + EVENTS.length + ' events from events.json (' + (before - EVENTS.length) + ' duplicates merged)');
       updateLastUpdated();
     } catch (err) {
       console.warn('events.json load failed, using fallback:', err);
@@ -1395,8 +1577,9 @@ if (document.readyState === 'loading') {
     const updEls = () => document.querySelectorAll('#updated, #updated2');
 
     const apply = (temp, cond, loc, upd) => {
+      const shown = previewCondition(cond);
       tempEls().forEach(el => el.textContent = temp);
-      condEls().forEach(el => el.textContent = cond);
+      condEls().forEach(el => el.textContent = shown);
       locEls().forEach(el => el.textContent = loc);
       updEls().forEach(el => el.textContent = upd);
     };
@@ -1406,7 +1589,7 @@ if (document.readyState === 'loading') {
       updateActivities(15, 10, 3);
       updateWeatherPlan(15, 3);
       setWeatherVideo(3, 15);
-      setWeatherFx(3);
+      setWeatherFx(3, 10);
       if (heroCond) heroCond.textContent = 'Weather unavailable';
       const imgSrc = pickWeatherImage(code || 3, 15);
       const heroImg = document.getElementById('heroWeatherImage');
@@ -1428,6 +1611,8 @@ if (document.readyState === 'loading') {
 
     // Guaranteed fallback after 5 seconds regardless of network state
     const fallbackTimer = setTimeout(() => fallback(3), 5000);
+    const preview = weatherPreview();
+    if (preview.weather || preview.time) setWeatherFx(0, 0);
 
     try {
       // Use cached weather data if available and fresh
@@ -1439,7 +1624,7 @@ if (document.readyState === 'loading') {
         updateWeatherPlan(cw.temperature, cw.weathercode);
         if (weatherCache.daily) renderWeekly(weatherCache.daily);
         setWeatherVideo(cw.weathercode, cw.temperature);
-        setWeatherFx(cw.weathercode);
+        setWeatherFx(cw.weathercode, cw.windspeed);
         return;
       }
 
@@ -1462,7 +1647,7 @@ if (document.readyState === 'loading') {
       updateWeatherPlan(cw.temperature, cw.weathercode);
       if (data.daily) renderWeekly(data.daily);
       setWeatherVideo(cw.weathercode, cw.temperature);
-      setWeatherFx(cw.weathercode);
+      setWeatherFx(cw.weathercode, cw.windspeed);
     } catch (e) {
       clearTimeout(fallbackTimer);
       console.warn('Weather fallback triggered:', e);
@@ -1485,20 +1670,24 @@ if (document.readyState === 'loading') {
   function setWeatherVideo(code, temp) {
     const video = document.getElementById('heroWeatherVideo');
     if (!video) return;
-    const hour = new Date().getHours();
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    const isNight = hour < 6 || hour >= 20;
+    const scene = resolveWeatherScene(code, 0);
+    const wet = scene.mode === 'drizzle' || scene.mode === 'rain' || scene.mode === 'heavyrain' || scene.mode === 'storm' || scene.mode === 'apocalypse';
+    const dark = scene.time === 'night';
     let src = 'weather-media/day.mp4?v=1788408739';
-    if (isRain || isStorm) {
-      src = 'weather-media/rain.mp4?v=1788408739';
-    }
-    if (isNight) {
-      src = 'weather-media/night.mp4?v=1788408739';
-    }
+    if (wet) src = 'weather-media/rain.mp4?v=1788408739';
+    else if (dark) src = 'weather-media/night.mp4?v=1788408739';
+    const targetOpacity = scene.mode === 'apocalypse' ? '0.45'
+      : scene.mode === 'storm' ? '0.55'
+      : scene.mode === 'fog' ? '0.6'
+      : scene.time === 'night' ? '0.78'
+      : (scene.mode === 'snow' || scene.mode === 'blizzard' || scene.mode === 'heavyrain') ? '0.7'
+      : '0.9';
+    video.dataset.wxOpacity = targetOpacity;
     const currentSrc = video.src ? video.src.split('/').pop() : '';
-    if (currentSrc && currentSrc.endsWith(src.split('/').pop())) return;
+    if (currentSrc && currentSrc.endsWith(src.split('/').pop())) {
+      video.style.opacity = targetOpacity;
+      return;
+    }
     video.style.transition = 'opacity 0.6s ease';
     video.style.opacity = '0';
     setTimeout(() => {
@@ -1507,7 +1696,7 @@ if (document.readyState === 'loading') {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          video.style.opacity = '1';
+          video.style.opacity = video.dataset.wxOpacity || targetOpacity;
         }).catch(() => {
           video.style.opacity = '0';
           const overlay = document.getElementById('heroWeatherOverlay');
@@ -1534,66 +1723,195 @@ if (document.readyState === 'loading') {
     }, 600);
   }
 
-  // Build the animated weather-effects layer for the hero (storm / snow / rain).
-  function setWeatherFx(code) {
+  const WX_ALIASES = {
+    clear: 'clear', sunny: 'clear',
+    partly: 'partly', cloudy: 'cloudy', overcast: 'cloudy',
+    fog: 'fog', mist: 'fog',
+    wind: 'wind', windy: 'wind',
+    drizzle: 'drizzle',
+    rain: 'rain', heavyrain: 'rain', heavy: 'rain',
+    snow: 'snow',
+    blizzard: 'blizzard',
+    storm: 'storm', thunder: 'storm',
+    apocalypse: 'apocalypse'
+  };
+  const WX_LABELS = {
+    clear: 'Clear sky',
+    partly: 'Partly cloudy',
+    cloudy: 'Overcast',
+    fog: 'Fog',
+    wind: 'Windy',
+    drizzle: 'Drizzle',
+    rain: 'Rain',
+    heavyrain: 'Heavy rain',
+    snow: 'Snow',
+    blizzard: 'Blizzard',
+    storm: 'Thunderstorm',
+    apocalypse: 'Apocalypse'
+  };
+
+  function weatherPreview() {
+    let weather = '';
+    let time = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      weather = WX_ALIASES[String(params.get('weather') || '').toLowerCase()] || '';
+      const rawTime = String(params.get('time') || '').toLowerCase();
+      if (rawTime === 'dawn' || rawTime === 'day' || rawTime === 'dusk' || rawTime === 'night') time = rawTime;
+    } catch (e) { /* ignore */ }
+    return { weather: weather, time: time };
+  }
+
+  function timeBand(date) {
+    const hour = (date || new Date()).getHours();
+    if (hour >= 5 && hour < 8) return 'dawn';
+    if (hour >= 8 && hour < 17) return 'day';
+    if (hour >= 17 && hour < 21) return 'dusk';
+    return 'night';
+  }
+
+  function mapWeatherCode(code, wind) {
+    const c = Number(code);
+    const w = Number(wind) || 0;
+    if (c === 96 || c === 99 || (c >= 95 && w >= 80)) return 'apocalypse';
+    if (c >= 95 && c <= 99) return 'storm';
+    if (c === 75 || c === 86) return 'blizzard';
+    if ((c >= 71 && c <= 77) || c === 85) return 'snow';
+    if (c === 51 || c === 53 || c === 56) return 'drizzle';
+    if (c === 65 || c === 67 || c === 82) return 'heavyrain';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
+    if (c === 45 || c === 48) return 'fog';
+    if ((c === 0 || c === 1 || c === 2 || c === 3) && w >= 40) return 'wind';
+    if (c === 0) return 'clear';
+    if (c === 1 || c === 2) return 'partly';
+    if (c === 3) return 'cloudy';
+    return 'partly';
+  }
+
+  function resolveWeatherScene(code, wind) {
+    const preview = weatherPreview();
+    return {
+      mode: preview.weather || mapWeatherCode(code, wind),
+      time: preview.time || timeBand(new Date()),
+      preview: !!(preview.weather || preview.time)
+    };
+  }
+
+  function previewCondition(liveLabel) {
+    const preview = weatherPreview();
+    if (!preview.weather && !preview.time) return liveLabel;
+    const scene = resolveWeatherScene(0, 0);
+    const bits = [preview.weather ? (WX_LABELS[scene.mode] || liveLabel) : liveLabel];
+    if (preview.time) bits.push(preview.time);
+    bits.push('preview');
+    return bits.join(' · ');
+  }
+
+  function addFx(parent, className, style) {
+    const el = document.createElement('div');
+    el.className = className;
+    if (style) el.setAttribute('style', style);
+    parent.appendChild(el);
+    return el;
+  }
+
+  function addClouds(fx, count, snowy) {
+    for (let i = 0; i < count; i++) {
+      addFx(fx, snowy ? 'fx-cloud fx-cloud-snow' : 'fx-cloud',
+        'left:' + (-12 + i * 30) + '%;top:' + (-18 + i * 8) + 'px;width:' + (160 + i * 34) + 'px;height:' + (52 + i * 10) + 'px;animation-delay:' + (i * 1.4) + 's;');
+    }
+  }
+
+  function addFlakes(fx, count, blizzard) {
+    for (let i = 0; i < count; i++) {
+      const size = blizzard ? 3 + Math.random() * 8 : 5 + Math.random() * 14;
+      const dur = blizzard ? (1.8 + Math.random() * 2.2) : (4.5 + Math.random() * 5.5);
+      const sway = blizzard ? (Math.random() * 180 - 40) : (Math.random() * 130 - 65);
+      addFx(fx, 'fx-flake',
+        'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;animation-duration:' + dur.toFixed(2) + 's;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;--sway:' + sway.toFixed(0) + 'px;');
+    }
+  }
+
+  function addRain(fx, count, soft) {
+    for (let i = 0; i < count; i++) {
+      const dur = soft ? (0.9 + Math.random() * 0.7) : (0.55 + Math.random() * 0.5);
+      addFx(fx, soft ? 'fx-rain-drop fx-rain-soft' : 'fx-rain-drop',
+        'left:' + (Math.random() * 104) + '%;animation-duration:' + dur.toFixed(2) + 's;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;');
+    }
+  }
+
+  function addStormLight(fx, apocalypse) {
+    addFx(fx, apocalypse ? 'fx-flash fx-flash-apocalypse' : 'fx-flash');
+    addFx(fx, apocalypse ? 'fx-bolt-glow fx-bolt-glow-apocalypse' : 'fx-bolt-glow');
+    addFx(fx, apocalypse ? 'fx-bolt-glow fx-bolt-glow-apocalypse' : 'fx-bolt-glow',
+      'left:18%;top:8%;width:140px;height:160px;animation-delay:2.1s;');
+    addFx(fx, 'fx-gust');
+  }
+
+  function addEmbers(fx, count) {
+    for (let i = 0; i < count; i++) {
+      const size = 4 + Math.random() * 9;
+      addFx(fx, 'fx-flake fx-ember',
+        'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;animation-duration:' + (3.2 + Math.random() * 3.4).toFixed(2) + 's;animation-delay:' + (Math.random() * 4).toFixed(2) + 's;--sway:' + (Math.random() * 50 - 25).toFixed(0) + 'px;');
+    }
+  }
+
+  function addAsh(fx, count) {
+    for (let i = 0; i < count; i++) {
+      const size = 3 + Math.random() * 6;
+      addFx(fx, 'fx-flake fx-ash',
+        'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;animation-duration:' + (5 + Math.random() * 4).toFixed(2) + 's;animation-delay:' + (Math.random() * 5).toFixed(2) + 's;--sway:' + (Math.random() * 70 - 35).toFixed(0) + 'px;');
+    }
+  }
+
+  function addStars(fx) {
+    for (let i = 0; i < 18; i++) {
+      addFx(fx, 'fx-star',
+        'left:' + (4 + Math.random() * 92).toFixed(1) + '%;top:' + (6 + Math.random() * 70).toFixed(1) + '%;animation-delay:' + (Math.random() * 3).toFixed(2) + 's;');
+    }
+  }
+
+  function setWeatherFx(code, wind) {
     const fx = document.getElementById('weatherFx');
-    if (!fx) return;
+    const hero = document.getElementById('hero3d');
+    if (!fx || !hero) return;
+    const scene = resolveWeatherScene(code, wind);
+    hero.dataset.wx = scene.mode;
+    hero.dataset.time = scene.time;
     fx.innerHTML = '';
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    if (isStorm) {
-      for (let i = 0; i < 3; i++) {
-        const c = document.createElement('div');
-        c.className = 'fx-cloud';
-        c.setAttribute('style', 'left:' + (-12 + i * 32) + '%;top:' + (-18 + i * 7) + 'px;width:' + (160 + i * 34) + 'px;height:' + (58 + i * 10) + 'px;animation-delay:' + (i * 1.4) + 's;');
-        fx.appendChild(c);
-      }
-      const flash = document.createElement('div');
-      flash.className = 'fx-flash';
-      fx.appendChild(flash);
-      const glow = document.createElement('div');
-      glow.className = 'fx-bolt-glow';
-      fx.appendChild(glow);
-      const bolt = document.createElement('div');
-      bolt.className = 'fx-lightning';
-      fx.appendChild(bolt);
-      const bolt2 = document.createElement('div');
-      bolt2.className = 'fx-lightning';
-      bolt2.setAttribute('style', 'left:32%;top:24%;transform:scale(0.72) scaleX(-1);animation-delay:2.7s;');
-      fx.appendChild(bolt2);
-      for (let i = 0; i < 90; i++) {
-        const d = document.createElement('div');
-        d.className = 'fx-rain-drop';
-        d.setAttribute('style', 'left:' + (Math.random() * 104) + '%;animation-duration:' + (0.55 + Math.random() * 0.5) + 's;animation-delay:' + (Math.random() * 1.4) + 's;');
-        fx.appendChild(d);
-      }
-      const gust = document.createElement('div');
-      gust.className = 'fx-gust';
-      fx.appendChild(gust);
-    } else if (isSnow) {
-      for (let i = 0; i < 2; i++) {
-        const c = document.createElement('div');
-        c.className = 'fx-cloud fx-cloud-snow';
-        c.setAttribute('style', 'left:' + (6 + i * 40) + '%;top:' + (-12 + i * 9) + 'px;width:' + (150 + i * 34) + 'px;height:' + (48 + i * 9) + 'px;animation-delay:' + (i * 1.9) + 's;');
-        fx.appendChild(c);
-      }
-      for (let i = 0; i < 60; i++) {
-        const f = document.createElement('div');
-        f.className = 'fx-flake';
-        const size = 5 + Math.random() * 17;
-        f.setAttribute('style', 'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;animation-duration:' + (4.5 + Math.random() * 5.5) + 's;animation-delay:' + (Math.random() * 6) + 's;--sway:' + (Math.random() * 130 - 65).toFixed(0) + 'px;');
-        fx.appendChild(f);
-      }
-      const ground = document.createElement('div');
-      ground.className = 'fx-snowground';
-      fx.appendChild(ground);
-    } else if (isRain) {
-      for (let i = 0; i < 26; i++) {
-        const d = document.createElement('div');
-        d.className = 'fx-rain-drop fx-rain-soft';
-        d.setAttribute('style', 'left:' + (Math.random() * 104) + '%;animation-duration:' + (0.85 + Math.random() * 0.6) + 's;animation-delay:' + (Math.random() * 1.4) + 's;');
-        fx.appendChild(d);
+    addFx(fx, 'wx-veil');
+    const mode = scene.mode;
+    if (mode === 'snow' || mode === 'blizzard') {
+      addClouds(fx, mode === 'blizzard' ? 3 : 2, true);
+      addFlakes(fx, mode === 'blizzard' ? 80 : 48, mode === 'blizzard');
+      addFx(fx, 'fx-snowground');
+      if (mode === 'blizzard') addFx(fx, 'fx-gust');
+    } else if (mode === 'drizzle') {
+      addRain(fx, 18, true);
+    } else if (mode === 'rain' || mode === 'heavyrain') {
+      addRain(fx, mode === 'heavyrain' ? 55 : 28, mode !== 'heavyrain');
+    } else if (mode === 'storm') {
+      addClouds(fx, 3, false);
+      addStormLight(fx, false);
+      addRain(fx, 70, false);
+    } else if (mode === 'apocalypse') {
+      addClouds(fx, 3, false);
+      addStormLight(fx, true);
+      addEmbers(fx, 28);
+      addAsh(fx, 22);
+    } else if (mode === 'fog') {
+      addClouds(fx, 4, true);
+    } else if (mode === 'cloudy' || mode === 'partly') {
+      addClouds(fx, mode === 'cloudy' ? 3 : 2, false);
+    } else if (mode === 'wind') {
+      addClouds(fx, 2, false);
+      addFx(fx, 'fx-gust');
+    }
+    if (scene.time === 'night') addStars(fx);
+    if (scene.preview) {
+      const cond = document.getElementById('heroCondition');
+      if (cond && (cond.textContent === 'Loading...' || cond.textContent === 'Weather unavailable')) {
+        cond.textContent = previewCondition(WX_LABELS[scene.mode] || 'Weather');
       }
     }
   }
@@ -1807,12 +2125,12 @@ if (document.readyState === 'loading') {
     const count = Math.min(7, daily.time.length);
     targets.forEach(el => {
       el.innerHTML = '';
-      el.setAttribute('style', 'display:block !important;grid:none !important;width:100% !important;max-width:100% !important;overflow:visible !important;');
+      el.setAttribute('style', 'display:block;width:100%;max-width:100%;overflow:hidden;');
       const wrap = document.createElement('div');
-      wrap.setAttribute('style', 'display:block !important;width:100% !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;padding-bottom:8px !important;');
+      wrap.setAttribute('style', 'display:block;width:100%;max-width:100%;overflow:hidden;');
       const row = document.createElement('div');
       row.className = 'forecast-row-inline';
-      row.setAttribute('style', 'display:flex !important;flex-wrap:nowrap !important;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;width:100% !important;max-width:none !important;');
+      row.setAttribute('style', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;width:100%;max-width:100%;');
       wrap.appendChild(row);
       el.appendChild(wrap);
 
@@ -1832,7 +2150,7 @@ if (document.readyState === 'loading') {
         const card = document.createElement('div');
         card.className = 'forecast-card-inline';
         card.setAttribute('data-weather-code', daily.weathercode[i]);
-        card.setAttribute('style', 'flex:0 0 auto !important;min-width:120px !important;width:120px !important;background:rgba(255,255,255,0.06) !important;border-radius:20px !important;padding:14px 10px 12px !important;text-align:left !important;color:#e2e8f0 !important;display:flex !important;flex-direction:column !important;gap:6px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08) !important;transition:transform 0.2s ease !important;border:2px solid rgba(34,211,238,0.4) !important;');
+        card.setAttribute('style', 'min-width:0;width:auto;background:rgba(255,255,255,0.06);border-radius:14px;padding:8px 6px;text-align:center;color:#e2e8f0;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;');
 
         const dayEl = document.createElement('div');
         dayEl.textContent = dayName;
@@ -1887,29 +2205,51 @@ if (document.readyState === 'loading') {
     const now = new Date();
     now.setHours(0,0,0,0);
     // Only show upcoming events from events.json, not "TBD", "Spring", etc.
-    const featured = EVENTS.filter(ev => {
+    const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    const horizon = new Date(now);
+    horizon.setDate(horizon.getDate() + 21);
+    const pool = EVENTS.filter(ev => {
+      if (!ev.date || !/^\d{4}-\d{2}-\d{2}$/.test(ev.date) || ev.date <= todayStr) return false;
       const d = new Date(ev.date + 'T12:00:00');
-      return d >= now && ev.date && ev.date.match(/^\d{4}-\d{2}-\d{2}$/);
-    }).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+      return d <= horizon;
+    }).sort((a, b) => (b.description || '').length - (a.description || '').length || a.date.localeCompare(b.date));
+
+    const featured = [];
+    const seenCat = {};
+    pool.forEach(ev => {
+      if (featured.length >= 4) return;
+      const slug = ev.categorySlug || 'community';
+      if (seenCat[slug]) return;
+      seenCat[slug] = 1;
+      featured.push(ev);
+    });
+    pool.forEach(ev => {
+      if (featured.length >= 4) return;
+      if (featured.indexOf(ev) !== -1) return;
+      featured.push(ev);
+    });
+    featured.sort((a, b) => a.date.localeCompare(b.date) || timeToSort(a.time) - timeToSort(b.time));
 
     if (!featured.length) {
       container.innerHTML = '<div class="muted" style="padding:14px;">No featured events coming up — check back soon!</div>';
       return;
     }
 
-    container.innerHTML = featured.map(ev => `
-      <a class="featured-card bubble" href="${ev.link || '#'}" target="_blank" rel="noopener" data-category="${ev.category}">
+    container.innerHTML = featured.map(ev => {
+      const bits = eventBits(ev);
+      return `
+      <a class="featured-card bubble" href="${bits.href}" target="_blank" rel="noopener" data-category="${bits.slug}">
         <div class="row">
           <div class="badge-row">
-            <span class="date-badge">${ev.date}</span>
-            <span class="cat-badge">${ev.category}</span>
+            <span class="date-badge">${escapeHtml(ev.date)}</span>
+            ${bits.badge}
           </div>
         </div>
-        <div class="title">${ev.title}</div>
-        <div class="meta">${ev.time}</div>
-        <button class="copy-btn" data-copy="${`${ev.title}\n${ev.time}`.replace(/"/g, '&quot;')}">Copy</button>
-      </a>
-    `).join('');
+        <div class="title">${bits.title}</div>
+        <div class="meta">${bits.time}</div>
+        <button class="copy-btn" data-copy="${bits.copy}">Copy</button>
+      </a>`;
+    }).join('');
   }
 
   function renderFamilyEvents() {
@@ -1923,14 +2263,14 @@ if (document.readyState === 'loading') {
     const garageEvents  = EVENTS.filter(e => /garage|sale/i.test(e.title));
 
     const renderCard = (ev) => {
-      const link = ev.link || '#';
+      const bits = eventBits(ev);
       return `
-      <a class="day-event" href="${link}" target="_blank" rel="noopener" data-category="${ev.category || 'family'}">
-        <div class="title">${ev.title}</div>
-        <div class="time">${ev.date} · ${ev.time}</div>
-        <div class="export-row"><button class="export-btn" data-export="ics" data-title="${ev.title.replace(/"/g, '&quot;')}" data-time="${ev.time.replace(/"/g, '&quot;')}" data-date="${ev.date}">📅 Add to Calendar</button></div>
-        <button class="copy-btn" data-copy="${`${ev.title}
-${ev.date} · ${ev.time}`.replace(/"/g, '&quot;')}">Copy</button>
+      <a class="day-event" href="${bits.href}" target="_blank" rel="noopener" data-category="${bits.slug}">
+        <div class="title">${bits.title}</div>
+        ${bits.badge}
+        <div class="time">${escapeHtml(ev.date)} · ${bits.time}</div>
+        <div class="export-row"><button class="export-btn" data-export="ics" data-title="${bits.copyTitle}" data-time="${bits.copyTime}" data-date="${escapeHtml(ev.date || '')}">📅 Add to Calendar</button></div>
+        <button class="copy-btn" data-copy="${escapeHtml((plainText(ev.title) + '\n' + (ev.date || '') + ' · ' + plainText(ev.time || '')).trim())}">Copy</button>
       </a>
     `;
     };
@@ -1993,28 +2333,75 @@ ${ev.date} · ${ev.time}`.replace(/"/g, '&quot;')}">Copy</button>
     }
   });
 
+  function formatSubmitTime(value) {
+    const parts = String(value || '').split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    if (!isFinite(h) || !isFinite(m)) return '';
+    const mer = h >= 12 ? 'PM' : 'AM';
+    const hr = h % 12 || 12;
+    return hr + ':' + String(m).padStart(2, '0') + ' ' + mer;
+  }
+
+  function setFormError(message) {
+    const el = document.getElementById('event-form-error');
+    if (!el) return;
+    if (!message) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.hidden = false;
+    el.textContent = message;
+  }
+
   const eventForm = document.getElementById('event-form');
   if (eventForm) {
     eventForm.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const title = document.getElementById('evt-title').value.trim();
-      const date = document.getElementById('evt-date').value;
-      const time = document.getElementById('evt-time').value.trim();
+      const titleEl = document.getElementById('evt-title');
+      const dateEl = document.getElementById('evt-date');
+      const timeEl = document.getElementById('evt-time');
+      const title = titleEl.value.trim();
+      const date = dateEl.value;
+      const time = timeEl.value;
+      const location = document.getElementById('evt-location').value.trim();
       const category = document.getElementById('evt-category').value;
       const link = document.getElementById('evt-link').value.trim();
       const desc = document.getElementById('evt-desc').value.trim();
-      if (!title || !date) {
-        alert('Please provide an event title and date.');
+      const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(new Date(date + 'T12:00:00').getTime());
+      const timeOk = /^\d{2}:\d{2}$/.test(time);
+      if (!title) {
+        setFormError('Add an event title.');
+        titleEl.focus();
         return;
       }
+      if (!dateOk) {
+        setFormError('Choose a date.');
+        dateEl.focus();
+        return;
+      }
+      if (!timeOk) {
+        setFormError('Choose a start time.');
+        timeEl.focus();
+        return;
+      }
+      if (link && !/^https?:\/\/\S+$/i.test(link)) {
+        setFormError('The link should start with http:// or https://.');
+        document.getElementById('evt-link').focus();
+        return;
+      }
+      setFormError('');
+      const prettyTime = formatSubmitTime(time);
       const subject = encodeURIComponent('Event Submission: ' + title);
       const body = encodeURIComponent(
-        'Event Title: ' + title + '\\n' +
-        'Date: ' + date + '\\n' +
-        'Time: ' + (time || 'TBD') + '\\n' +
-        'Category: ' + category + '\\n' +
-        'Link: ' + (link || 'N/A') + '\\n' +
-        'Description: ' + (desc || 'N/A') + '\\n\\nSubmitted from the Pembina Valley Events website.'
+        'Event Title: ' + title + '\n' +
+        'Date: ' + date + '\n' +
+        'Time: ' + prettyTime + '\n' +
+        'Location: ' + (location || 'N/A') + '\n' +
+        'Category: ' + (CATEGORY_LABELS[category] || category) + '\n' +
+        'Link: ' + (link || 'N/A') + '\n' +
+        'Description: ' + (desc || 'N/A') + '\n\nSubmitted from the Pembina Valley Events website.'
       );
       window.location.href = 'mailto:boomsecure@protonmail.com?subject=' + subject + '&body=' + body;
     });
