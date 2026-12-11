@@ -61,6 +61,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
   body {
     font-family: var(--font);
     background: var(--bg);
@@ -98,17 +99,33 @@
   header {
     background: #0f172a;
     color: #f59e0b;
-    padding: 36px 18px 24px;
+    padding: 14px 18px 10px;
     text-align: center;
     position: relative;
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
-  .logo-header { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 1160px; margin: 0 auto; }
-  .logo-img { width: 100%; max-width: 100%; height: auto; display: block; }
+  .logo-header { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 1280px; margin: 0 auto; }
+  .logo-img {
+    width: 100%;
+    max-width: 1100px;
+    height: 270px;
+    object-fit: cover;
+    object-position: center 68%;
+    display: block;
+    border-radius: 16px;
+  }
+  .site-intro {
+    color: #e2e8f0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
   nav {
-    background: rgba(15, 23, 42, 0.82);
-    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.92);
+    padding: 10px 18px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -116,29 +133,47 @@
     -webkit-backdrop-filter: blur(14px) saturate(180%);
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  .nav-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .nav-bar { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 0;
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .nav-link {
-    padding: 10px 16px;
+    padding: 10px 14px;
     border-radius: 999px;
     text-decoration: none;
-    color: #1e3a8a;
+    color: #e2e8f0;
     font-weight: 700;
     min-height: 44px;
     line-height: 1.2;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
     touch-action: manipulation;
-    font-size: 0.92rem;
-    background: #f59e0b;
-    border: 1px solid rgba(0,0,0,0.06);
-    transition: transform 0.15s ease, background 0.15s ease;
+    font-size: 0.9rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .nav-link:hover { transform: translateY(-1px); background: #fbbf24; border-color: rgba(0,0,0,0.1); }
-  .nav-link.active { background: #1e3a8a; color: #f59e0b; border-color: #1e3a8a; box-shadow: 0 2px 10px rgba(30,58,138,0.35); }
-  .container { max-width: 1160px; margin: 0 auto; padding: 28px 18px; }
+  .nav-link:hover { transform: translateY(-1px); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.28); color: #fff; }
+  .nav-link.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; box-shadow: 0 2px 10px rgba(245,158,11,0.28); }
+  .nav-link.nav-cta:not(.active) { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 18px 18px 28px; }
   .grid { display: grid; gap: 16px; }
   .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -207,12 +242,14 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 16px;
+    align-items: stretch;
   }
   .sports-list .event-row {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
+    height: 100%;
     padding: 18px;
     border-radius: 20px;
     background: rgba(15, 23, 42, 0.55);
@@ -489,7 +526,7 @@
     color: #f59e0b;
   }
 
-  .calendar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .calendar-day {
     background: #1e293b; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 14px; min-height: 110px;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -874,30 +911,13 @@
   }
   @media (max-width: 640px) {
     .grid-2 { grid-template-columns: 1fr; }
-    nav { padding: 10px 12px; }
-    .nav-inner { 
-      display: flex; 
-      flex-wrap: nowrap; 
-      overflow-x: auto; 
-      gap: 8px; 
-      justify-content: flex-start; 
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-    }
-    .nav-inner::-webkit-scrollbar { display: none; }
-    .nav-link {
-      white-space: nowrap;
-      flex: 0 0 auto;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-    }
-    .page { padding-top: 12px; }
+    .page { padding-top: 8px; }
     .grid-3 { grid-template-columns: 1fr; }
     .weekly-wrap { grid-template-columns: repeat(2, 1fr); }
-    .calendar-grid { grid-template-columns: repeat(2, 1fr); }
     .featured-grid { grid-template-columns: 1fr; }
     .card { padding: 14px; }
+    .logo-img { height: 168px; object-position: center 60%; border-radius: 12px; }
+    .site-intro { font-size: 0.95rem; }
   }
   .contact-form { display: grid; gap: 12px; }
   .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -943,7 +963,6 @@
   .contact-me-btn:hover { background: rgba(30, 41, 59, 0.9); text-decoration: none; }
 
   @media (max-width: 380px) {
-    .calendar-grid { grid-template-columns: 1fr; }
     .weekly-wrap { grid-template-columns: 1fr; }
   }
 
@@ -1249,6 +1268,132 @@
     background: rgba(255,255,255,0.14);
     transform: translateY(-1px);
 }
+
+/* Layout polish: calendar fit, muted tags, mobile menu, footer */
+.calendar-days-header,
+.calendar-grid { width: 100%; }
+.calendar-days-header { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+.calendar-day {
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 6px;
+  min-height: 72px;
+}
+.calendar-day .day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.calendar-day .day-chip,
+.day-chip {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.cal-add-btn {
+  position: static;
+  opacity: 1;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.calendar-agenda { display: none; }
+.agenda-day {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.agenda-day header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+  text-align: left;
+}
+.agenda-day h3 { font-size: 0.95rem; color: #f8fafc; font-weight: 800; }
+.agenda-day ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.agenda-day li { min-width: 0; }
+.agenda-title {
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.agenda-time { display: block; color: #94a3b8; font-size: 0.82rem; margin-top: 2px; }
+.agenda-empty { color: #94a3b8; padding: 8px 2px; }
+.cat-badge {
+  text-transform: none !important;
+  letter-spacing: 0.01em;
+  background: rgba(148, 163, 184, 0.16) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  font-weight: 700;
+}
+.day-event .cat-badge { margin: 6px auto 0; }
+.day-chip[data-category="library"], .cat-badge[data-category="library"] { color: #93c5fd !important; }
+.day-chip[data-category="sports"], .cat-badge[data-category="sports"] { color: #6ee7b7 !important; }
+.day-chip[data-category="markets"], .cat-badge[data-category="markets"] { color: #fcd34d !important; }
+.day-chip[data-category="arts"], .cat-badge[data-category="arts"] { color: #f0abfc !important; }
+.day-chip[data-category="family"], .cat-badge[data-category="family"] { color: #7dd3fc !important; }
+.day-chip[data-category="faith"], .cat-badge[data-category="faith"] { color: #c4b5fd !important; }
+.day-chip[data-category="fundraiser"], .cat-badge[data-category="fundraiser"] { color: #fda4af !important; }
+.day-chip[data-category="outdoors"], .cat-badge[data-category="outdoors"] { color: #5eead4 !important; }
+.day-header .event-count { background: rgba(148,163,184,0.22); color: #e2e8f0; }
+.section-note { margin: -4px 0 10px; }
+.contact-form label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+.contact-field { display: flex; flex-direction: column; min-width: 0; }
+.form-error { color: #fca5a5; font-weight: 700; font-size: 0.9rem; }
+.contact-form input[type="date"],
+.contact-form input[type="time"] { color-scheme: dark; }
+.contact-submit { background: #f59e0b; color: #0f172a; border-color: #f59e0b; font-weight: 800; }
+.contact-submit:hover { background: #fbbf24; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 18px; justify-content: center; margin: 12px 0 8px; }
+.footer-links a { color: #e2e8f0; font-weight: 700; text-decoration: none; }
+.footer-links a:hover { color: #fbbf24; }
+.footer-support { color: #fbbf24; font-weight: 700; text-decoration: none; }
+.footer-support:hover { text-decoration: underline; }
+#hero3d.hero-compact { min-height: 0 !important; height: 108px; margin-bottom: 12px; }
+.weather-suggestions { margin-top: 12px; }
+.weather-suggestions summary { cursor: pointer; font-weight: 800; color: #fbbf24; }
+.weather-suggestions .activity { margin-top: 8px; }
+@media (max-width: 860px) {
+  #nav-toggle { display: inline-flex; }
+  #nav-menu {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow: visible;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  #site-nav.is-open #nav-menu {
+    display: flex;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #nav-menu .nav-link { width: 100%; justify-content: flex-start; border-radius: 12px; white-space: normal; }
+}
+@media (max-width: 720px) {
+  .calendar-days-header,
+  .calendar-grid { display: none !important; }
+  .calendar-agenda { display: flex; flex-direction: column; gap: 10px; }
+}
 </style>
 <link rel="icon" href="/logo.png" type="image/png">
 </head>
@@ -1256,21 +1401,25 @@
 
 <header class="logo-header header">
   <img src="logo.png" alt="Pembina Valley Events" class="logo-img">
+  <p id="site-intro" class="site-intro">Local events across the Pembina Valley — Winkler, Morden, Altona, and nearby towns.</p>
 </header>
 
-<nav>
-  <div class="nav-inner">
-    <a href="#page-search" class="nav-link" data-page="search">Search</a>
-    <a href="#page-home" class="nav-link active" data-page="home">Home</a>
-    <a href="#page-calendar" class="nav-link" data-page="calendar">Calendar</a>
-    <a href="#page-activities" class="nav-link" data-page="activities">Activities</a>
-    <a href="#page-sports" class="nav-link" data-page="sports">Sports</a>
-    <a href="#page-family" class="nav-link" data-page="family">Family</a>
-    <a href="#page-fundraiser" class="nav-link" data-page="fundraiser">Fundraisers</a>
-    <a href="#page-sources" class="nav-link" data-page="sources">Sources</a>
-    <a href="#page-hope" class="nav-link" data-page="hope">Hope</a>
-    <a href="#page-bargains" class="nav-link" data-page="bargains">Bargains</a>
-<a href="#page-contact" class="nav-link" data-page="contact">Contact</a>
+<nav id="site-nav" aria-label="Primary">
+  <div class="nav-bar">
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-inner" id="nav-menu">
+      <a href="#page-search" class="nav-link" data-page="search">Search</a>
+      <a href="#page-home" class="nav-link active" data-page="home">Home</a>
+      <a href="#page-calendar" class="nav-link" data-page="calendar">Calendar</a>
+      <a href="#page-activities" class="nav-link" data-page="activities">Activities</a>
+      <a href="#page-sports" class="nav-link" data-page="sports">Sports</a>
+      <a href="#page-family" class="nav-link" data-page="family">Family</a>
+      <a href="#page-fundraiser" class="nav-link" data-page="fundraiser">Fundraisers</a>
+      <a href="#page-sources" class="nav-link" data-page="sources">Sources</a>
+      <a href="#page-hope" class="nav-link" data-page="hope">Hope</a>
+      <a href="#page-bargains" class="nav-link" data-page="bargains">Bargains</a>
+      <a href="#page-contact" class="nav-link nav-cta" data-page="contact">Submit an Event</a>
+    </div>
   </div>
 </nav>
 
@@ -1439,37 +1588,8 @@
 
   <div class="page active" id="page-home">
     <section class="section">
-      <div id="hero3d" class="hero-animated" style="position:relative;border-radius:16px;overflow:hidden;min-height:320px;">
-        <video id="heroWeatherVideo" preload="auto" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" poster="weather-media/day_frame.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;z-index:0;transition:opacity 0.6s ease;"></video>
-        <div id="weatherFx"></div>
-        <div id="heroWeatherOverlay" style="position:absolute;left:16px;bottom:16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
-          <div id="heroTemp" style="font-size:3rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
-          <div id="heroCondition" style="font-size:1.05rem;font-weight:700;margin-top:6px;">Loading...</div>
-          <div id="heroLocation" style="font-size:0.85rem;opacity:0.9;margin-top:2px;">Pembina, MB</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="card">
-        <h2 style="color:#f59e0b;">🌤️ Weekly Weather Forecast</h2>
-        <div id="weather-forecast"></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="card card-landscape-activity">
-        <h2 style="color:#f59e0b;">🌱 Today’s Suggested Activities</h2>
-        <div id="activities">
-          <div class="activity highlighted"><div class="name">Outdoor — day trip</div><div class="desc">Mild enough for a full day outside: pick a nearby town or trail, walk the main street, eat lunch out, wander back the long way.</div></div>
-          <div class="activity"><div class="name">Indoor — half-day backup</div><div class="desc">Weather is usable, so keep this short: an hour of study, filing, or a small repair if plans change.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
       <div class="card card-landscape-calendar">
-        <h2 style="color:#f59e0b;">📌 Today's Schedule</h2>
+        <h2 style="color:#f59e0b;">📌 Today's Events</h2>
         <p class="muted" id="today-date-label">Loading today's events...</p><p class="muted" id="last-updated" style="font-size:0.75rem;"></p>
         <div class="spacer"></div>
         <div id="today-events"></div>
@@ -1479,6 +1599,7 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 This Week's Events</h2>
+        <p class="muted section-note">The next six days, after today. Activities lists the next two months, and Calendar is the full month.</p>
         <div style="margin-bottom:8px;">
           <button class="town-btn active" data-town="all" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">All</button>
           <button class="town-btn" data-town="Winkler" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Winkler</button>
@@ -1506,22 +1627,37 @@
 
     <section class="section">
       <div class="card">
-        <h2 style="color:#f59e0b;">⭐ Featured Events</h2>
-        <p class="muted">Top local happenings this week</p>
-        <div class="spacer"></div>
-        <div id="featured-events" class="featured-grid"></div>
-        <div class="cta-row">
-          <a class="cta-btn" href="#page-activities">📅 View Full Activities Calendar</a>
+        <h2 style="color:#f59e0b;">🌤️ Weather</h2>
+        <div id="hero3d" class="hero-animated hero-compact" style="position:relative;border-radius:12px;overflow:hidden;">
+          <video id="heroWeatherVideo" preload="auto" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" poster="weather-media/day_frame.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;z-index:0;transition:opacity 0.6s ease;"></video>
+          <div id="weatherFx"></div>
+          <div id="heroWeatherOverlay" style="position:absolute;left:12px;bottom:8px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
+            <div id="heroTemp" style="font-size:1.7rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
+            <div id="heroCondition" style="font-size:0.85rem;font-weight:700;margin-top:2px;">Loading...</div>
+            <div id="heroLocation" style="font-size:0.75rem;opacity:0.9;">Pembina, MB</div>
+          </div>
         </div>
+        <div id="weather-forecast"></div>
+        <details class="weather-suggestions">
+          <summary>Suggested activities for this weather</summary>
+          <div id="activities">
+            <div class="activity highlighted"><div class="name">Outdoor — day trip</div><div class="desc">Mild enough for a full day outside: pick a nearby town or trail, walk the main street, eat lunch out, wander back the long way.</div></div>
+            <div class="activity"><div class="name">Indoor — half-day backup</div><div class="desc">Weather is usable, so keep this short: an hour of study, filing, or a small repair if plans change.</div></div>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section">
-      <div class="card card-landscape-calendar">
-        <h2 style="color:#f59e0b;">📅 Events Calendar</h2>
-        <p class="muted">Tap any day to see that day's events on the Activities page.</p>
+      <div class="card">
+        <h2 style="color:#f59e0b;">⭐ Featured Events</h2>
+        <p class="muted">A mix of what's coming up — different categories, separate from today's list.</p>
         <div class="spacer"></div>
-        <div id="home-calendar-container"></div>
+        <div id="featured-events" class="featured-grid"></div>
+        <div class="cta-row">
+          <a class="cta-btn" href="#page-calendar" data-page="calendar">Open the month calendar</a>
+          <a class="cta-btn" href="#page-activities" data-page="activities">Browse upcoming activities</a>
+        </div>
       </div>
     </section>
 
@@ -1531,6 +1667,7 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 Events Calendar</h2>
+        <p class="muted section-note">The full month. On a phone this is a day-by-day list. On a larger screen, tap a day to open it under Activities.</p>
         <div class="spacer"></div>
         <div id="calendar-container"></div>
         <div id="calendar-day-detail" style="margin-top:12px;"></div>
@@ -1542,12 +1679,13 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 Activities</h2>
+        <p class="muted section-note">Every upcoming event for the next two months, grouped by day. Home shows today and this week only.</p>
         <div class="spacer"></div>
         <div id="act-days"></div>
       </div>
       <div class="cta-row" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
         <button class="cta-btn animated" id="back-to-calendar" style="cursor:pointer;">← Back to Calendar</button>
-        <a class="cta-btn animated" href="mailto:Wilson.the.aiagent@gmail.com?subject=Event%20Submission&body=Please%20send%20your%20event%20details%20(title,%20date,%20time,%20location,%20link).%20Note%3A%20PembinaValleyEvents%20is%20a%20family-friendly%20site%20and%20only%20promotes%20all-ages%20events." target="_self">📝 Submit an Event</a>
+        <a class="cta-btn animated" href="#page-contact" data-page="contact">📝 Submit an Event</a>
       </div>
     </section>
   </div>
@@ -1600,22 +1738,25 @@
               <div class="event-meta">Registration open · Ages 5+ · Coached leagues · Winkler, MB</div></div>
           </div>
           <div class="event-row">
-            <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">ALT</div><div class="day">TBC</div></div>
+            <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">ALT</div><div class="day">2026</div></div>
             <div>
-              <div class="event-title"><a href="https://altonabaseball.ca/content/2026-tournaments" target="_blank">Altona Minor Baseball & Minor Hockey — 2026 Tournaments</a></div>
-              <div class="event-meta">Tournament sign-ups · Altona, MB</div></div>
+              <div class="event-title"><a href="https://altonabaseball.ca/content/2026-tournaments" target="_blank">Altona Minor Baseball &amp; Minor Hockey — 2026 Tournaments</a></div>
+              <div class="event-meta">Tournament sign-ups · Altona, MB</div>
+            </div>
           </div>
           <div class="event-row">
-            <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">REC</div><div class="day">YEAR</div></div>
+            <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">REC</div><div class="day">OPEN</div></div>
             <div>
-              <div class="event-meta">Basketball, soccer, gymnastics, swim lessons — seasonal registration · all three towns</div>
+              <div class="event-title">Seasonal recreation programs</div>
+              <div class="event-meta">Basketball, soccer, gymnastics, and swim lessons. Registration opens by season in Winkler, Morden, and Altona.</div>
             </div>
           </div>
           <div class="event-row">
             <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">PVO</div><div class="day">SCR</div></div>
             <div>
               <div class="event-title"><a href="https://www.pembinavalleyonline.com/articles/scoreboardline-up-" target="_blank">Local weekly sports results</a></div>
-              <div class="event-meta">Game scores, practise schedules, and upcoming match announcements · updated weekly</div>
+              <div class="event-meta">Game scores, practice schedules, and upcoming match announcements · updated weekly</div>
+            </div>
           </div>
           <div class="event-row">
             <div class="event-date" style="background:#0f172a;color:#f59e0b;border:1px solid rgba(245,158,11,0.35);box-shadow:none;"><div class="month">WREST</div><div class="day">REG</div></div>
@@ -1624,6 +1765,7 @@
               <div class="event-meta">Ages 5–adult · Mon evenings (6–7pm youth, 7–8pm older) · Nov–Mar · $175 (1 night) · $350 (2 nights) · family discounts · Jumpstart/Kidsport funding</div>
             </div>
           </div>
+        </div>
 
         <div class="spacer"></div>
         <div class="cta-row">
@@ -2055,27 +2197,50 @@
       <div class="card">
         <h2>📅 Submit an Event</h2>
         <p class="muted" style="margin-bottom:12px;">PembinaValleyEvents is a family-friendly site. We will only promote events that are suitable for all ages. Thank you for choosing us to publicize your special activities.</p>
-        <form id="event-form" class="contact-form">
-          <div class="contact-row">
-            <input type="text" id="evt-title" placeholder="Event title" required>
-            <input type="date" id="evt-date" required>
+        <form id="event-form" class="contact-form" novalidate>
+          <div class="contact-field">
+            <label for="evt-title">Event title</label>
+            <input type="text" id="evt-title" name="title" placeholder="Story time at the library" required autocomplete="off">
           </div>
           <div class="contact-row">
-            <input type="text" id="evt-time" placeholder="Time, e.g. 7:00 PM · Bethel Heritage Park">
-            <select id="evt-category">
-              <option value="community">Community</option>
-              <option value="family">Family</option>
-              <option value="outdoors">Outdoors</option>
-              <option value="faith">Faith</option>
-              <option value="promoted">Promoted</option>
-              <option value="fundraiser">Fundraiser</option>
-              <option value="market">Market</option>
-              <option value="music">Music</option>
-              <option value="sports">Sports</option>
-            </select>
+            <div class="contact-field">
+              <label for="evt-date">Date</label>
+              <input type="date" id="evt-date" name="date" required>
+            </div>
+            <div class="contact-field">
+              <label for="evt-time">Start time</label>
+              <input type="time" id="evt-time" name="time" required>
+            </div>
           </div>
-          <input type="url" id="evt-link" placeholder="Event link or registration URL">
-          <textarea id="evt-desc" rows="3" placeholder="Short description, location, organizer, or notes"></textarea>
+          <div class="contact-row">
+            <div class="contact-field">
+              <label for="evt-location">Location</label>
+              <input type="text" id="evt-location" name="location" placeholder="Venue and town" autocomplete="off">
+            </div>
+            <div class="contact-field">
+              <label for="evt-category">Category</label>
+              <select id="evt-category" name="category">
+                <option value="community">Community</option>
+                <option value="library">Library</option>
+                <option value="family">Family</option>
+                <option value="sports">Sports</option>
+                <option value="markets">Markets</option>
+                <option value="arts">Arts &amp; Music</option>
+                <option value="outdoors">Outdoors</option>
+                <option value="faith">Faith</option>
+                <option value="fundraiser">Fundraiser</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-field">
+            <label for="evt-link">Link</label>
+            <input type="url" id="evt-link" name="link" placeholder="https://">
+          </div>
+          <div class="contact-field">
+            <label for="evt-desc">Description</label>
+            <textarea id="evt-desc" name="description" rows="3" placeholder="Who it's for, cost, and anything else useful"></textarea>
+          </div>
+          <p id="event-form-error" class="form-error" role="alert" hidden></p>
           <button type="submit" class="contact-submit">Submit Event</button>
         </form>
         <p class="muted contact-hint">Submitting opens your email app with a ready-to-post event message for the site owner.</p>
@@ -2094,8 +2259,13 @@
 
 <footer>
   <strong>Pembina Valley Events</strong> · Pembina, MB<br>
-  Local events, activities, weather, and community connections.<br>
-  <a class="footer-support" href="#page-fundraiser" data-page="fundraiser">☕️ appreatiating this site - maybe want to buy me a coffe</a>
+  Local events, activities, weather, and community connections.
+  <div class="footer-links">
+    <a href="#page-home" data-page="home" data-scroll="site-intro">About</a>
+    <a href="#page-sources" data-page="sources">Sources</a>
+    <a href="#page-contact" data-page="contact">Submit an Event</a>
+  </div>
+  <a class="footer-support" href="#page-fundraiser" data-page="fundraiser">☕️ appreciating this site - maybe want to buy me a coffee</a>
 </footer>
 
 
@@ -2117,6 +2287,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=1794432009"></script>
+<script src="/app.js?v=20261211ux"></script>
 </body>
 </html>
