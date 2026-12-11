@@ -133,23 +133,6 @@
     -webkit-backdrop-filter: blur(14px) saturate(180%);
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  .nav-bar { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; }
-  .nav-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    align-self: flex-end;
-    min-height: 44px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    border: 0;
-    background: #f59e0b;
-    color: #0f172a;
-    font-weight: 800;
-    font-family: var(--font);
-    font-size: 0.95rem;
-    cursor: pointer;
-  }
   .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .nav-link {
     padding: 10px 14px;
@@ -911,9 +894,28 @@
   }
   @media (max-width: 640px) {
     .grid-2 { grid-template-columns: 1fr; }
+    nav { padding: 10px 12px; }
+    .nav-inner {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      justify-content: flex-start;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link {
+      white-space: nowrap;
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
     .page { padding-top: 8px; }
     .grid-3 { grid-template-columns: 1fr; }
     .weekly-wrap { grid-template-columns: repeat(2, 1fr); }
+    .calendar-grid { grid-template-columns: repeat(2, 1fr); }
     .featured-grid { grid-template-columns: 1fr; }
     .card { padding: 14px; }
     .logo-img { height: 168px; object-position: center 60%; border-radius: 12px; }
@@ -963,6 +965,7 @@
   .contact-me-btn:hover { background: rgba(30, 41, 59, 0.9); text-decoration: none; }
 
   @media (max-width: 380px) {
+    .calendar-grid { grid-template-columns: 1fr; }
     .weekly-wrap { grid-template-columns: 1fr; }
   }
 
@@ -1269,11 +1272,19 @@
     transform: translateY(-1px);
 }
 
-/* Layout polish: calendar fit, muted tags, mobile menu, footer */
+/* Layout polish: desktop calendar fit, muted tags, footer */
 .calendar-days-header,
 .calendar-grid { width: 100%; }
-.calendar-days-header { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+@media (min-width: 641px) {
+  .calendar-days-header { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  .calendar-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 380px) {
+  .calendar-grid { grid-template-columns: 1fr !important; }
+}
 .calendar-day {
   min-width: 0;
   overflow: hidden;
@@ -1305,35 +1316,6 @@
   font-weight: 800;
   line-height: 1.4;
 }
-.calendar-agenda { display: none; }
-.agenda-day {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 14px;
-  padding: 12px 14px;
-}
-.agenda-day header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  margin: 0 0 8px;
-  text-align: left;
-}
-.agenda-day h3 { font-size: 0.95rem; color: #f8fafc; font-weight: 800; }
-.agenda-day ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.agenda-day li { min-width: 0; }
-.agenda-title {
-  font-weight: 800;
-  color: #f8fafc;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.agenda-time { display: block; color: #94a3b8; font-size: 0.82rem; margin-top: 2px; }
-.agenda-empty { color: #94a3b8; padding: 8px 2px; }
 .cat-badge {
   text-transform: none !important;
   letter-spacing: 0.01em;
@@ -1369,31 +1351,6 @@
 .weather-suggestions { margin-top: 12px; }
 .weather-suggestions summary { cursor: pointer; font-weight: 800; color: #fbbf24; }
 .weather-suggestions .activity { margin-top: 8px; }
-@media (max-width: 860px) {
-  #nav-toggle { display: inline-flex; }
-  #nav-menu {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow: visible;
-    gap: 8px;
-    padding-top: 10px;
-  }
-  #site-nav.is-open #nav-menu {
-    display: flex;
-    max-height: calc(100dvh - 72px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  #nav-menu .nav-link { width: 100%; justify-content: flex-start; border-radius: 12px; white-space: normal; }
-}
-@media (max-width: 720px) {
-  .calendar-days-header,
-  .calendar-grid { display: none !important; }
-  .calendar-agenda { display: flex; flex-direction: column; gap: 10px; }
-}
 </style>
 <link rel="icon" href="/logo.png" type="image/png">
 </head>
@@ -1405,21 +1362,18 @@
 </header>
 
 <nav id="site-nav" aria-label="Primary">
-  <div class="nav-bar">
-    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
-    <div class="nav-inner" id="nav-menu">
-      <a href="#page-search" class="nav-link" data-page="search">Search</a>
-      <a href="#page-home" class="nav-link active" data-page="home">Home</a>
-      <a href="#page-calendar" class="nav-link" data-page="calendar">Calendar</a>
-      <a href="#page-activities" class="nav-link" data-page="activities">Activities</a>
-      <a href="#page-sports" class="nav-link" data-page="sports">Sports</a>
-      <a href="#page-family" class="nav-link" data-page="family">Family</a>
-      <a href="#page-fundraiser" class="nav-link" data-page="fundraiser">Fundraisers</a>
-      <a href="#page-sources" class="nav-link" data-page="sources">Sources</a>
-      <a href="#page-hope" class="nav-link" data-page="hope">Hope</a>
-      <a href="#page-bargains" class="nav-link" data-page="bargains">Bargains</a>
-      <a href="#page-contact" class="nav-link nav-cta" data-page="contact">Submit an Event</a>
-    </div>
+  <div class="nav-inner">
+    <a href="#page-search" class="nav-link" data-page="search">Search</a>
+    <a href="#page-home" class="nav-link active" data-page="home">Home</a>
+    <a href="#page-calendar" class="nav-link" data-page="calendar">Calendar</a>
+    <a href="#page-activities" class="nav-link" data-page="activities">Activities</a>
+    <a href="#page-sports" class="nav-link" data-page="sports">Sports</a>
+    <a href="#page-family" class="nav-link" data-page="family">Family</a>
+    <a href="#page-fundraiser" class="nav-link" data-page="fundraiser">Fundraisers</a>
+    <a href="#page-sources" class="nav-link" data-page="sources">Sources</a>
+    <a href="#page-hope" class="nav-link" data-page="hope">Hope</a>
+    <a href="#page-bargains" class="nav-link" data-page="bargains">Bargains</a>
+    <a href="#page-contact" class="nav-link nav-cta" data-page="contact">Submit an Event</a>
   </div>
 </nav>
 
@@ -1667,7 +1621,7 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 Events Calendar</h2>
-        <p class="muted section-note">The full month. On a phone this is a day-by-day list. On a larger screen, tap a day to open it under Activities.</p>
+        <p class="muted section-note">The full month. Tap a day to open it under Activities.</p>
         <div class="spacer"></div>
         <div id="calendar-container"></div>
         <div id="calendar-day-detail" style="margin-top:12px;"></div>
@@ -2287,6 +2241,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=20261211ux"></script>
+<script src="/app.js?v=20261211ux2"></script>
 </body>
 </html>

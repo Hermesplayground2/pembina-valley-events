@@ -436,13 +436,6 @@ function combineDateTime(dateStr, timeStr) {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       activatePage(link.dataset.page);
-      const nav = document.getElementById('site-nav');
-      const toggle = document.getElementById('nav-toggle');
-      if (nav) nav.classList.remove('is-open');
-      if (toggle) {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = 'Menu';
-      }
       const scrollId = link.dataset.scroll;
       if (scrollId) {
         const target = document.getElementById(scrollId);
@@ -453,17 +446,6 @@ function combineDateTime(dateStr, timeStr) {
     });
   });
 
-  const navToggle = document.getElementById('nav-toggle');
-  const siteNav = document.getElementById('site-nav');
-  if (navToggle && siteNav) {
-    navToggle.addEventListener('click', () => {
-      const open = siteNav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.textContent = open ? 'Close' : 'Menu';
-    });
-  }
-
-  
   // ── Calendar ──────────────────────────────────────────────────────────────
   // Renders purely from EVENTS (loaded from events.json). No hardcoded data.
   let CAL_YEAR = new Date().getFullYear();
@@ -478,9 +460,7 @@ function combineDateTime(dateStr, timeStr) {
     const now = new Date();
     const monthNames = ['January','February','March','April','May','June','July',
                         'August','September','October','November','December'];
-    const shortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    const longDays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
     const year = CAL_YEAR;
     const month = CAL_MONTH;
@@ -516,16 +496,12 @@ function combineDateTime(dateStr, timeStr) {
 
     for (let i = 0; i < firstDay; i++) html += `<div class="calendar-day empty"></div>`;
 
-    let agenda = '<div class="calendar-agenda">';
-    let agendaCount = 0;
-
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const dayEvents = (eventsByDate[dateStr] || []).slice().sort((a, b) => timeToSort(a.time) - timeToSort(b.time));
       const isToday = dateStr === todayStr ? ' today' : '';
       const hasEvents = dayEvents.length > 0 ? ' has-events' : '';
       const isSelected = CAL_SELECTED === dateStr ? ' selected' : '';
-      const dow = new Date(year, month, d).getDay();
 
       html += `<div class="calendar-day${isToday}${hasEvents}${isSelected}" data-date="${dateStr}">
         <div class="day-top"><div class="day-number">${d}</div>`;
@@ -539,34 +515,8 @@ function combineDateTime(dateStr, timeStr) {
         html += `<div class="day-chip" data-category="more">+${dayEvents.length - 2} more</div>`;
       }
       html += `</div>`;
-
-      if (dayEvents.length || dateStr === todayStr) {
-        agendaCount += 1;
-        agenda += `<article class="agenda-day">
-          <header>
-            <h3>${longDays[dow]}, ${shortMonths[month]} ${d}</h3>
-            ${dayEvents.length ? addButton(dateStr, dayEvents.length, d) : ''}
-          </header>`;
-        if (!dayEvents.length) {
-          agenda += `<p class="agenda-empty">Nothing listed today.</p>`;
-        } else {
-          agenda += '<ul>';
-          dayEvents.forEach(ev => {
-            agenda += `<li>
-              <div class="agenda-title">${textHtml(ev.title)}</div>
-              <span class="cat-badge" data-category="${escapeHtml(ev.categorySlug || 'community')}">${textHtml(ev.categoryLabel || 'Community')}</span>
-              <span class="agenda-time">${textHtml(ev.time || '')}</span>
-            </li>`;
-          });
-          agenda += '</ul>';
-        }
-        agenda += `</article>`;
-      }
     }
     html += `</div>`;
-    if (!agendaCount) agenda += '<p class="agenda-empty">No events this month.</p>';
-    agenda += '</div>';
-    html += agenda;
 
     container.innerHTML = html;
 
