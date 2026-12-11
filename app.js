@@ -545,6 +545,15 @@ function combineDateTime(dateStr, timeStr) {
   // ── Fundraisers ─────────────────────────────────────────────────────────
   const FUNDRAISERS = [
     {
+      title: "Meal Train for The Janzen Family",
+      date: "Ongoing",
+      time: "Pembina Valley, MB",
+      link: "https://mealtrain.com/z6ml4r",
+      description: "Friends are organising meals for the Janzen family after the birth of their 4th baby girl. Mary is dealing with varicose veins, worse postpartum, and has been told to rest - a meal brings real relief.",
+      source: "MealTrain",
+      category: "charity"
+    },
+    {
       title: "Support Pembina Valley Events",
       date: "Ongoing",
       time: "Pembina, MB",
@@ -1486,16 +1495,28 @@ if (document.readyState === 'loading') {
     const video = document.getElementById('heroWeatherVideo');
     if (!video) return;
     const hour = new Date().getHours();
+    const isNight = hour < 6 || hour >= 20;
+
     const isStorm = code >= 95 && code <= 99;
     const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
     const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    const isNight = hour < 6 || hour >= 20;
+    const isFog = code === 45 || code === 48;
+    const isCloudy = code >= 1 && code <= 3;
+
     let src = 'weather-media/day.mp4?v=1788408739';
-    if (isRain || isStorm) {
-      src = 'weather-media/rain.mp4?v=1788408739';
-    }
+
     if (isNight) {
       src = 'weather-media/night.mp4?v=1788408739';
+    } else if (isStorm) {
+      src = 'weather-media/storm.mp4?v=1788408739';
+    } else if (isSnow) {
+      src = 'weather-media/snow.mp4?v=1788408739';
+    } else if (isRain) {
+      src = 'weather-media/rain.mp4?v=1788408739';
+    } else if (isFog) {
+      src = 'weather-media/fog.mp4?v=1788408739';
+    } else if (isCloudy) {
+      src = 'weather-media/cloudy.mp4?v=1788408739';
     }
     const currentSrc = video.src ? video.src.split('/').pop() : '';
     if (currentSrc && currentSrc.endsWith(src.split('/').pop())) return;
