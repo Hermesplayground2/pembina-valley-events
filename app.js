@@ -1495,7 +1495,12 @@ if (document.readyState === 'loading') {
     const video = document.getElementById('heroWeatherVideo');
     if (!video) return;
     const hour = new Date().getHours();
+    const month = new Date().getMonth();
     const isNight = hour < 6 || hour >= 20;
+    const isWinter = month === 11 || month === 0 || month === 1;
+    const isSpring = month >= 2 && month <= 4;
+    const isSummer = month >= 5 && month <= 7;
+    const isAutumn = month >= 8 && month <= 10;
 
     const isStorm = code >= 95 && code <= 99;
     const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
@@ -1503,16 +1508,18 @@ if (document.readyState === 'loading') {
     const isFog = code === 45 || code === 48;
     const isCloudy = code >= 1 && code <= 3;
 
-    let src = 'weather-media/day.mp4?v=1788408739';
+    let seasonPrefix = isWinter ? 'winter' : isSpring ? 'spring' : isSummer ? 'summer' : 'autumn';
+    let src = `weather-media/${seasonPrefix}.mp4?v=1788408739`;
 
     if (isNight) {
-      src = 'weather-media/night.mp4?v=1788408739';
+      src = `weather-media/${seasonPrefix}_night.mp4?v=1788408739`;
+      if (hour >= 23 || hour < 4) src = `weather-media/${seasonPrefix}_midnight.mp4?v=1788408739`;
     } else if (isStorm) {
       src = 'weather-media/storm.mp4?v=1788408739';
     } else if (isSnow) {
       src = 'weather-media/snow.mp4?v=1788408739';
     } else if (isRain) {
-      src = 'weather-media/rain.mp4?v=1788408739';
+      src = isNight ? `weather-media/${seasonPrefix}_rain_dark.mp4?v=1788408739` : 'weather-media/rain.mp4?v=1788408739';
     } else if (isFog) {
       src = 'weather-media/fog.mp4?v=1788408739';
     } else if (isCloudy) {
