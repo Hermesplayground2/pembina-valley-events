@@ -1577,8 +1577,9 @@ if (document.readyState === 'loading') {
     const updEls = () => document.querySelectorAll('#updated, #updated2');
 
     const apply = (temp, cond, loc, upd) => {
+      const shown = previewCondition(cond);
       tempEls().forEach(el => el.textContent = temp);
-      condEls().forEach(el => el.textContent = cond);
+      condEls().forEach(el => el.textContent = shown);
       locEls().forEach(el => el.textContent = loc);
       updEls().forEach(el => el.textContent = upd);
     };
@@ -1588,7 +1589,7 @@ if (document.readyState === 'loading') {
       updateActivities(15, 10, 3);
       updateWeatherPlan(15, 3);
       setWeatherVideo(3, 15);
-      setWeatherFx(3);
+      setWeatherFx(3, 10);
       if (heroCond) heroCond.textContent = 'Weather unavailable';
       const imgSrc = pickWeatherImage(code || 3, 15);
       const heroImg = document.getElementById('heroWeatherImage');
@@ -1610,6 +1611,8 @@ if (document.readyState === 'loading') {
 
     // Guaranteed fallback after 5 seconds regardless of network state
     const fallbackTimer = setTimeout(() => fallback(3), 5000);
+    const preview = weatherPreview();
+    if (preview.weather || preview.time) setWeatherFx(0, 0);
 
     try {
       // Use cached weather data if available and fresh
@@ -1621,7 +1624,7 @@ if (document.readyState === 'loading') {
         updateWeatherPlan(cw.temperature, cw.weathercode);
         if (weatherCache.daily) renderWeekly(weatherCache.daily);
         setWeatherVideo(cw.weathercode, cw.temperature);
-        setWeatherFx(cw.weathercode);
+        setWeatherFx(cw.weathercode, cw.windspeed);
         return;
       }
 
@@ -1644,7 +1647,7 @@ if (document.readyState === 'loading') {
       updateWeatherPlan(cw.temperature, cw.weathercode);
       if (data.daily) renderWeekly(data.daily);
       setWeatherVideo(cw.weathercode, cw.temperature);
-      setWeatherFx(cw.weathercode);
+      setWeatherFx(cw.weathercode, cw.windspeed);
     } catch (e) {
       clearTimeout(fallbackTimer);
       console.warn('Weather fallback triggered:', e);
@@ -1667,20 +1670,25 @@ if (document.readyState === 'loading') {
   function setWeatherVideo(code, temp) {
     const video = document.getElementById('heroWeatherVideo');
     if (!video) return;
-    const hour = new Date().getHours();
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    const isNight = hour < 6 || hour >= 20;
+    const scene = resolveWeatherScene(code, 0);
+    const wet = scene.mode === 'drizzle' || scene.mode === 'rain' || scene.mode === 'heavyrain' || scene.mode === 'storm' || scene.mode === 'apocalypse';
+    const dark = scene.time === 'night' || scene.time === 'dusk';
     let src = 'weather-media/day.mp4?v=1788408739';
-    if (isRain || isStorm) {
-      src = 'weather-media/rain.mp4?v=1788408739';
-    }
-    if (isNight) {
-      src = 'weather-media/night.mp4?v=1788408739';
-    }
+    if (wet) src = 'weather-media/rain.mp4?v=1788408739';
+    else if (dark) src = 'weather-media/night.mp4?v=1788408739';
+    const targetOpacity = scene.mode === 'apocalypse' ? '0.45'
+      : scene.mode === 'storm' ? '0.55'
+      : scene.mode === 'fog' ? '0.6'
+      : scene.time === 'dusk' ? '0.55'
+      : scene.time === 'dawn' ? '0.68'
+      : (scene.mode === 'snow' || scene.mode === 'blizzard' || scene.mode === 'heavyrain') ? '0.7'
+      : '0.85';
+    video.dataset.wxOpacity = targetOpacity;
     const currentSrc = video.src ? video.src.split('/').pop() : '';
-    if (currentSrc && currentSrc.endsWith(src.split('/').pop())) return;
+    if (currentSrc && currentSrc.endsWith(src.split('/').pop())) {
+      video.style.opacity = targetOpacity;
+      return;
+    }
     video.style.transition = 'opacity 0.6s ease';
     video.style.opacity = '0';
     setTimeout(() => {
@@ -1689,7 +1697,7 @@ if (document.readyState === 'loading') {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          video.style.opacity = '1';
+          video.style.opacity = video.dataset.wxOpacity || targetOpacity;
         }).catch(() => {
           video.style.opacity = '0';
           const overlay = document.getElementById('heroWeatherOverlay');
@@ -1716,68 +1724,412 @@ if (document.readyState === 'loading') {
     }, 600);
   }
 
-  // Build the animated weather-effects layer for the hero (storm / snow / rain).
-  function setWeatherFx(code) {
-    const fx = document.getElementById('weatherFx');
-    if (!fx) return;
-    fx.innerHTML = '';
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    if (isStorm) {
-      for (let i = 0; i < 3; i++) {
-        const c = document.createElement('div');
-        c.className = 'fx-cloud';
-        c.setAttribute('style', 'left:' + (-12 + i * 32) + '%;top:' + (-18 + i * 7) + 'px;width:' + (160 + i * 34) + 'px;height:' + (58 + i * 10) + 'px;animation-delay:' + (i * 1.4) + 's;');
-        fx.appendChild(c);
-      }
-      const flash = document.createElement('div');
-      flash.className = 'fx-flash';
-      fx.appendChild(flash);
-      const glow = document.createElement('div');
-      glow.className = 'fx-bolt-glow';
-      fx.appendChild(glow);
-      const bolt = document.createElement('div');
-      bolt.className = 'fx-lightning';
-      fx.appendChild(bolt);
-      const bolt2 = document.createElement('div');
-      bolt2.className = 'fx-lightning';
-      bolt2.setAttribute('style', 'left:32%;top:24%;transform:scale(0.72) scaleX(-1);animation-delay:2.7s;');
-      fx.appendChild(bolt2);
-      for (let i = 0; i < 90; i++) {
-        const d = document.createElement('div');
-        d.className = 'fx-rain-drop';
-        d.setAttribute('style', 'left:' + (Math.random() * 104) + '%;animation-duration:' + (0.55 + Math.random() * 0.5) + 's;animation-delay:' + (Math.random() * 1.4) + 's;');
-        fx.appendChild(d);
-      }
-      const gust = document.createElement('div');
-      gust.className = 'fx-gust';
-      fx.appendChild(gust);
-    } else if (isSnow) {
-      for (let i = 0; i < 2; i++) {
-        const c = document.createElement('div');
-        c.className = 'fx-cloud fx-cloud-snow';
-        c.setAttribute('style', 'left:' + (6 + i * 40) + '%;top:' + (-12 + i * 9) + 'px;width:' + (150 + i * 34) + 'px;height:' + (48 + i * 9) + 'px;animation-delay:' + (i * 1.9) + 's;');
-        fx.appendChild(c);
-      }
-      for (let i = 0; i < 60; i++) {
-        const f = document.createElement('div');
-        f.className = 'fx-flake';
-        const size = 5 + Math.random() * 17;
-        f.setAttribute('style', 'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;animation-duration:' + (4.5 + Math.random() * 5.5) + 's;animation-delay:' + (Math.random() * 6) + 's;--sway:' + (Math.random() * 130 - 65).toFixed(0) + 'px;');
-        fx.appendChild(f);
-      }
-      const ground = document.createElement('div');
-      ground.className = 'fx-snowground';
-      fx.appendChild(ground);
-    } else if (isRain) {
-      for (let i = 0; i < 26; i++) {
-        const d = document.createElement('div');
-        d.className = 'fx-rain-drop fx-rain-soft';
-        d.setAttribute('style', 'left:' + (Math.random() * 104) + '%;animation-duration:' + (0.85 + Math.random() * 0.6) + 's;animation-delay:' + (Math.random() * 1.4) + 's;');
-        fx.appendChild(d);
+  const WX_ALIASES = {
+    clear: 'clear', sunny: 'clear',
+    partly: 'partly', cloudy: 'cloudy', overcast: 'cloudy',
+    fog: 'fog', mist: 'fog',
+    wind: 'wind', windy: 'wind',
+    drizzle: 'drizzle',
+    rain: 'rain', heavyrain: 'rain', heavy: 'rain',
+    snow: 'snow',
+    blizzard: 'blizzard',
+    storm: 'storm', thunder: 'storm',
+    apocalypse: 'apocalypse'
+  };
+  const WX_LABELS = {
+    clear: 'Clear sky',
+    partly: 'Partly cloudy',
+    cloudy: 'Overcast',
+    fog: 'Fog',
+    wind: 'Windy',
+    drizzle: 'Drizzle',
+    rain: 'Rain',
+    heavyrain: 'Heavy rain',
+    snow: 'Snow',
+    blizzard: 'Blizzard',
+    storm: 'Thunderstorm',
+    apocalypse: 'Apocalypse'
+  };
+
+  function weatherPreview() {
+    let weather = '';
+    let time = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      weather = WX_ALIASES[String(params.get('weather') || '').toLowerCase()] || '';
+      const rawTime = String(params.get('time') || '').toLowerCase();
+      if (rawTime === 'dawn' || rawTime === 'day' || rawTime === 'dusk' || rawTime === 'night') time = rawTime;
+    } catch (e) { /* ignore */ }
+    return { weather: weather, time: time };
+  }
+
+  function timeBand(date) {
+    const hour = (date || new Date()).getHours();
+    if (hour >= 5 && hour < 8) return 'dawn';
+    if (hour >= 8 && hour < 17) return 'day';
+    if (hour >= 17 && hour < 21) return 'dusk';
+    return 'night';
+  }
+
+  function mapWeatherCode(code, wind) {
+    const c = Number(code);
+    const w = Number(wind) || 0;
+    if (c === 96 || c === 99 || (c >= 95 && w >= 80)) return 'apocalypse';
+    if (c >= 95 && c <= 99) return 'storm';
+    if (c === 75 || c === 86) return 'blizzard';
+    if ((c >= 71 && c <= 77) || c === 85) return 'snow';
+    if (c === 51 || c === 53 || c === 56) return 'drizzle';
+    if (c === 65 || c === 67 || c === 82) return 'heavyrain';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
+    if (c === 45 || c === 48) return 'fog';
+    if ((c === 0 || c === 1 || c === 2 || c === 3) && w >= 40) return 'wind';
+    if (c === 0) return 'clear';
+    if (c === 1 || c === 2) return 'partly';
+    if (c === 3) return 'cloudy';
+    return 'partly';
+  }
+
+  function resolveWeatherScene(code, wind) {
+    const preview = weatherPreview();
+    return {
+      mode: preview.weather || mapWeatherCode(code, wind),
+      time: preview.time || timeBand(new Date()),
+      preview: !!(preview.weather || preview.time)
+    };
+  }
+
+  function previewCondition(liveLabel) {
+    const preview = weatherPreview();
+    if (!preview.weather && !preview.time) return liveLabel;
+    const scene = resolveWeatherScene(0, 0);
+    const bits = [preview.weather ? (WX_LABELS[scene.mode] || liveLabel) : liveLabel];
+    if (preview.time) bits.push(preview.time);
+    bits.push('preview');
+    return bits.join(' · ');
+  }
+
+  let weatherLoop = 0;
+  let weatherResize = null;
+
+  function stopWeatherLoop() {
+    if (weatherLoop) cancelAnimationFrame(weatherLoop);
+    weatherLoop = 0;
+    if (weatherResize) {
+      window.removeEventListener('resize', weatherResize);
+      weatherResize = null;
+    }
+  }
+
+  function addSkyBody(fx, mode, time) {
+    if (mode === 'clear' || mode === 'partly' || mode === 'wind') {
+      if (time === 'night') {
+        const moon = document.createElement('div');
+        moon.className = 'wx-moon';
+        fx.appendChild(moon);
+      } else {
+        const sun = document.createElement('div');
+        sun.className = 'wx-sun';
+        fx.appendChild(sun);
       }
     }
+    if (mode === 'partly' || mode === 'cloudy' || mode === 'wind' || mode === 'fog' || mode === 'snow' || mode === 'blizzard') {
+      const count = mode === 'fog' ? 4 : mode === 'cloudy' || mode === 'blizzard' ? 3 : 2;
+      for (let i = 0; i < count; i++) {
+        const cloud = document.createElement('div');
+        cloud.className = mode === 'snow' || mode === 'blizzard' || mode === 'fog' ? 'fx-cloud fx-cloud-snow' : 'fx-cloud';
+        cloud.setAttribute('style', 'left:' + (-8 + i * 28) + '%;top:' + (-16 + i * 10) + 'px;width:' + (150 + i * 36) + 'px;height:' + (46 + i * 8) + 'px;animation-delay:' + (i * 1.3) + 's;opacity:' + (mode === 'fog' ? '0.85' : '0.75') + ';');
+        fx.appendChild(cloud);
+      }
+    }
+    if (mode === 'storm' || mode === 'apocalypse') {
+      for (let i = 0; i < 3; i++) {
+        const cloud = document.createElement('div');
+        cloud.className = 'fx-cloud';
+        cloud.setAttribute('style', 'left:' + (-14 + i * 30) + '%;top:' + (-20 + i * 6) + 'px;width:' + (180 + i * 40) + 'px;height:' + (64 + i * 8) + 'px;animation-delay:' + (i * 0.8) + 's;');
+        fx.appendChild(cloud);
+      }
+    }
+  }
+
+  function runWeatherCanvas(canvas, mode, time) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const parent = canvas.parentElement;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 320;
+    let height = 180;
+    const resize = () => {
+      const rect = parent.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    weatherResize = resize;
+    window.addEventListener('resize', resize);
+
+    const area = width * height;
+    const budget = Math.max(18, Math.min(90, Math.round(area / 4200)));
+    const parts = [];
+    const push = (n, make) => { for (let i = 0; i < n; i++) parts.push(make(i, n)); };
+    if (mode === 'snow' || mode === 'blizzard') {
+      const heavy = mode === 'blizzard';
+      push(heavy ? budget + 24 : budget, () => ({
+        kind: 'flake',
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: heavy ? 1.2 + Math.random() * 2.4 : 1.4 + Math.random() * 3.2,
+        vy: heavy ? 70 + Math.random() * 90 : 22 + Math.random() * 36,
+        sway: heavy ? 36 + Math.random() * 50 : 14 + Math.random() * 28,
+        phase: Math.random() * Math.PI * 2,
+        drift: heavy ? 40 + Math.random() * 70 : 8 + Math.random() * 18
+      }));
+    }
+    if (mode === 'drizzle' || mode === 'rain' || mode === 'heavyrain' || mode === 'storm') {
+      const n = mode === 'drizzle' ? Math.round(budget * 0.5) : mode === 'storm' ? budget + 28 : mode === 'heavyrain' ? budget + 12 : budget;
+      push(n, () => ({
+        kind: 'drop',
+        x: Math.random() * (width + 40) - 20,
+        y: Math.random() * height,
+        len: mode === 'drizzle' ? 7 + Math.random() * 6 : mode === 'storm' ? 18 + Math.random() * 14 : mode === 'heavyrain' ? 14 + Math.random() * 12 : 11 + Math.random() * 8,
+        vy: mode === 'drizzle' ? 80 + Math.random() * 40 : mode === 'storm' ? 280 + Math.random() * 140 : mode === 'heavyrain' ? 220 + Math.random() * 80 : 150 + Math.random() * 70,
+        wind: mode === 'storm' ? 110 : mode === 'heavyrain' ? 46 : mode === 'drizzle' ? 10 : 26
+      }));
+    }
+    if (mode === 'wind' || mode === 'blizzard' || mode === 'storm') {
+      push(mode === 'wind' ? 16 : 10, () => ({
+        kind: 'gust',
+        x: Math.random() * width,
+        y: Math.random() * height,
+        len: 30 + Math.random() * 70,
+        vx: mode === 'storm' ? 180 + Math.random() * 80 : 80 + Math.random() * 70
+      }));
+    }
+    if (mode === 'apocalypse') {
+      push(Math.round(budget * 0.7), () => ({
+        kind: 'ember',
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.2 + Math.random() * 2.2,
+        vy: -(28 + Math.random() * 46),
+        sway: 10 + Math.random() * 22,
+        phase: Math.random() * Math.PI * 2
+      }));
+      push(Math.round(budget * 0.55), () => ({
+        kind: 'ash',
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1 + Math.random() * 2.4,
+        vy: 12 + Math.random() * 22,
+        sway: 16 + Math.random() * 24,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+    if (time === 'night' || time === 'dusk') {
+      push(time === 'night' ? 36 : 14, () => ({
+        kind: 'star',
+        x: Math.random() * width,
+        y: Math.random() * height * 0.72,
+        r: Math.random() < 0.15 ? 1.6 : 0.7 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    let flash = mode === 'storm' || mode === 'apocalypse' ? 0.85 : 0;
+    let clock = 0;
+    const draw = (dt) => {
+      ctx.clearRect(0, 0, width, height);
+      if (time === 'dawn') {
+        const g = ctx.createLinearGradient(0, height * 0.45, 0, height);
+        g.addColorStop(0, 'rgba(251,146,60,0)');
+        g.addColorStop(1, 'rgba(251,146,60,0.28)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      } else if (time === 'dusk') {
+        const g = ctx.createLinearGradient(0, 0, 0, height);
+        g.addColorStop(0, 'rgba(49,46,129,0.18)');
+        g.addColorStop(0.7, 'rgba(234,88,12,0.22)');
+        g.addColorStop(1, 'rgba(15,23,42,0.25)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+      if (mode === 'apocalypse') {
+        ctx.fillStyle = 'rgba(127,29,29,0.18)';
+        ctx.fillRect(0, 0, width, height);
+        for (let i = 0; i < 4; i++) {
+          const y = (height * 0.35) + Math.sin(clock * 1.4 + i) * 8 + i * 14;
+          ctx.strokeStyle = 'rgba(251,146,60,0.18)';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          for (let x = 0; x <= width; x += 16) {
+            ctx.lineTo(x, y + Math.sin(x * 0.05 + clock * 3 + i) * 3);
+          }
+          ctx.stroke();
+        }
+      }
+      if (mode === 'fog') {
+        ctx.fillStyle = 'rgba(226,232,240,0.16)';
+        ctx.fillRect(0, height * 0.45, width, height * 0.55);
+      }
+      parts.forEach(p => {
+        if (p.kind === 'star') {
+          const tw = 0.35 + Math.abs(Math.sin(clock * 1.5 + p.phase)) * 0.65;
+          ctx.globalAlpha = time === 'dusk' ? tw * 0.45 : tw;
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          return;
+        }
+        if (p.kind === 'flake') {
+          p.y += p.vy * dt;
+          p.x += Math.sin(clock * 1.2 + p.phase) * p.sway * dt + p.drift * dt;
+          if (p.y > height + 6) { p.y = -8; p.x = Math.random() * width; }
+          if (p.x > width + 8) p.x = -8;
+          if (p.x < -8) p.x = width + 8;
+          ctx.fillStyle = 'rgba(248,250,252,0.92)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        if (p.kind === 'drop') {
+          p.y += p.vy * dt;
+          p.x -= p.wind * dt;
+          if (p.y > height + 8) { p.y = -20; p.x = Math.random() * (width + 40) - 10; }
+          ctx.strokeStyle = mode === 'drizzle' ? 'rgba(186,230,253,0.5)' : 'rgba(224,242,254,0.88)';
+          ctx.lineWidth = mode === 'storm' || mode === 'heavyrain' ? 1.7 : mode === 'drizzle' ? 1 : 1.3;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.wind * 0.05, p.y + p.len);
+          ctx.stroke();
+          return;
+        }
+        if (p.kind === 'gust') {
+          p.x += p.vx * dt;
+          if (p.x > width + p.len) { p.x = -p.len; p.y = Math.random() * height; }
+          ctx.strokeStyle = 'rgba(226,232,240,0.28)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.len, p.y);
+          ctx.stroke();
+          return;
+        }
+        if (p.kind === 'ember') {
+          p.y += p.vy * dt;
+          p.x += Math.sin(clock * 2 + p.phase) * p.sway * dt;
+          if (p.y < -6) { p.y = height + 4; p.x = Math.random() * width; }
+          ctx.fillStyle = Math.sin(clock * 6 + p.phase) > 0 ? 'rgba(251,146,60,0.95)' : 'rgba(254,240,138,0.9)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        if (p.kind === 'ash') {
+          p.y += p.vy * dt;
+          p.x += Math.sin(clock + p.phase) * p.sway * dt;
+          if (p.y > height + 6) { p.y = -6; p.x = Math.random() * width; }
+          ctx.fillStyle = 'rgba(203,213,225,0.55)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      if (mode === 'rain' || mode === 'heavyrain' || mode === 'storm' || mode === 'drizzle') {
+        ctx.fillStyle = 'rgba(186,230,253,0.12)';
+        ctx.fillRect(0, height - 16, width, 16);
+      }
+      if (mode === 'storm' || mode === 'apocalypse') {
+        ctx.save();
+        ctx.translate(width * (mode === 'apocalypse' ? 0.62 : 0.46), height * 0.06);
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = mode === 'apocalypse' ? '#fecaca' : '#fef9c3';
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-8, height * 0.26);
+        ctx.lineTo(3, height * 0.26);
+        ctx.lineTo(-12, height * 0.58);
+        ctx.lineTo(18, height * 0.2);
+        ctx.lineTo(5, height * 0.2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        flash = Math.max(0, flash - dt * 2.4);
+        const period = mode === 'apocalypse' ? 3.4 : 2.3;
+        const mark = clock % period;
+        if (mark < dt) flash = 1;
+        if (flash > 0.04) {
+          ctx.fillStyle = mode === 'apocalypse'
+            ? 'rgba(248,113,113,' + (0.18 * flash) + ')'
+            : 'rgba(224,242,254,' + (0.28 * flash) + ')';
+          ctx.fillRect(0, 0, width, height);
+          ctx.save();
+          ctx.translate(width * (mode === 'apocalypse' ? 0.62 : 0.48), height * 0.08);
+          ctx.fillStyle = mode === 'apocalypse' ? 'rgba(254,202,202,' + flash + ')' : 'rgba(254,249,195,' + flash + ')';
+          ctx.beginPath();
+          ctx.moveTo(8, 0);
+          ctx.lineTo(-6, height * 0.28);
+          ctx.lineTo(4, height * 0.28);
+          ctx.lineTo(-10, height * 0.62);
+          ctx.lineTo(16, height * 0.22);
+          ctx.lineTo(4, height * 0.22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      if (mode === 'snow' || mode === 'blizzard') {
+        const g = ctx.createLinearGradient(0, height - 28, 0, height);
+        g.addColorStop(0, 'rgba(248,250,252,0)');
+        g.addColorStop(1, mode === 'blizzard' ? 'rgba(248,250,252,0.45)' : 'rgba(248,250,252,0.28)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, height - 28, width, 28);
+      }
+    };
+
+    let last = performance.now();
+    draw(0.016);
+    if (reduce) return;
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      clock += dt;
+      draw(dt);
+      weatherLoop = requestAnimationFrame(frame);
+    };
+    weatherLoop = requestAnimationFrame(frame);
+  }
+
+  function setWeatherFx(code, wind) {
+    const fx = document.getElementById('weatherFx');
+    const hero = document.getElementById('hero3d');
+    if (!fx || !hero) return;
+    const scene = resolveWeatherScene(code, wind);
+    hero.dataset.wx = scene.mode;
+    hero.dataset.time = scene.time;
+    stopWeatherLoop();
+    fx.innerHTML = '';
+    const veil = document.createElement('div');
+    veil.className = 'wx-veil';
+    fx.appendChild(veil);
+    addSkyBody(fx, scene.mode, scene.time);
+    const canvas = document.createElement('canvas');
+    canvas.id = 'weatherCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    fx.appendChild(canvas);
+    if (scene.preview) {
+      const cond = document.getElementById('heroCondition');
+      if (cond && (cond.textContent === 'Loading...' || cond.textContent === 'Weather unavailable')) {
+        cond.textContent = previewCondition(WX_LABELS[scene.mode] || 'Weather');
+      }
+    }
+    runWeatherCanvas(canvas, scene.mode, scene.time);
   }
 
   function weatherIconHTML(code) {
