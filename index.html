@@ -108,10 +108,9 @@
   .logo-header { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 1280px; margin: 0 auto; }
   .logo-img {
     width: 100%;
-    max-width: 1100px;
-    height: 270px;
-    object-fit: cover;
-    object-position: center 68%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
     display: block;
     border-radius: 16px;
   }
@@ -951,7 +950,7 @@
     .calendar-grid { grid-template-columns: repeat(2, 1fr); }
     .featured-grid { grid-template-columns: 1fr; }
     .card { padding: 14px; }
-    .logo-img { height: 168px; object-position: center 60%; border-radius: 12px; }
+    .logo-img { height: auto; object-fit: contain; border-radius: 12px; }
     .site-intro { font-size: 0.95rem; }
   }
   .contact-form { display: grid; gap: 12px; }
@@ -1609,6 +1608,29 @@
 
   <div class="page active" id="page-home">
     <section class="section">
+      <div class="card">
+        <h2 style="color:#f59e0b;">🌤️ Weather</h2>
+        <div id="hero3d" class="hero-animated hero-compact" style="position:relative;border-radius:12px;overflow:hidden;">
+          <video id="heroWeatherVideo" preload="auto" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" poster="weather-media/day_frame.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;z-index:0;transition:opacity 0.6s ease;"></video>
+          <div id="weatherFx"></div>
+          <div id="heroWeatherOverlay" style="position:absolute;left:12px;bottom:8px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
+            <div id="heroTemp" style="font-size:1.7rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
+            <div id="heroCondition" style="font-size:0.85rem;font-weight:700;margin-top:2px;">Loading...</div>
+            <div id="heroLocation" style="font-size:0.75rem;opacity:0.9;">Pembina, MB</div>
+          </div>
+        </div>
+        <div id="weather-forecast"></div>
+        <details class="weather-suggestions">
+          <summary>Suggested activities for this weather</summary>
+          <div id="activities">
+            <div class="activity highlighted"><div class="name">Outdoor — day trip</div><div class="desc">Mild enough for a full day outside: pick a nearby town or trail, walk the main street, eat lunch out, wander back the long way.</div></div>
+            <div class="activity"><div class="name">Indoor — half-day backup</div><div class="desc">Weather is usable, so keep this short: an hour of study, filing, or a small repair if plans change.</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📌 Today's Events</h2>
         <p class="muted" id="today-date-label">Loading today's events...</p><p class="muted" id="last-updated" style="font-size:0.75rem;"></p>
@@ -1643,29 +1665,6 @@
     <section class="section">
       <div class="card" style="padding:14px;text-align:center;">
         <img src="assets/dead-horse-sales-rentals.jpg" alt="Dead Horse Sales &amp; Rentals — 35 Jefferson Street, Morden, MB — 204-822-3029" style="display:inline-block;max-width:100%;width:420px;height:auto;border-radius:10px;">
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="card">
-        <h2 style="color:#f59e0b;">🌤️ Weather</h2>
-        <div id="hero3d" class="hero-animated hero-compact" style="position:relative;border-radius:12px;overflow:hidden;">
-          <video id="heroWeatherVideo" preload="auto" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" poster="weather-media/day_frame.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;z-index:0;transition:opacity 0.6s ease;"></video>
-          <div id="weatherFx"></div>
-          <div id="heroWeatherOverlay" style="position:absolute;left:12px;bottom:8px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
-            <div id="heroTemp" style="font-size:1.7rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
-            <div id="heroCondition" style="font-size:0.85rem;font-weight:700;margin-top:2px;">Loading...</div>
-            <div id="heroLocation" style="font-size:0.75rem;opacity:0.9;">Pembina, MB</div>
-          </div>
-        </div>
-        <div id="weather-forecast"></div>
-        <details class="weather-suggestions">
-          <summary>Suggested activities for this weather</summary>
-          <div id="activities">
-            <div class="activity highlighted"><div class="name">Outdoor — day trip</div><div class="desc">Mild enough for a full day outside: pick a nearby town or trail, walk the main street, eat lunch out, wander back the long way.</div></div>
-            <div class="activity"><div class="name">Indoor — half-day backup</div><div class="desc">Weather is usable, so keep this short: an hour of study, filing, or a small repair if plans change.</div></div>
-          </div>
-        </details>
       </div>
     </section>
 
