@@ -581,13 +581,31 @@ function combineDateTime(dateStr, timeStr) {
       category: "emergency"
     },
     {
-      title: "Big Brothers Big Sisters of the Pembina Valley — Bike for Kids",
-      date: "Annual event",
-      time: "Altona to Gretna, MB",
-      link: "https://canadahelps.org/en/charities/big-brothersbig-sisters-of-mordenwinkler-and-district-inc/p2p/bike-for-kids",
-      description: "Annual trail ride along the Trans-Canada Trail from Altona to Gretna. Raises money for mentoring programs for kids.",
-      source: "CanadaHelps",
+      title: "Big Brothers Big Sisters of the Pembina Valley — 50th Anniversary Campaign",
+      date: "Ongoing",
+      time: "Pembina Valley, MB",
+      link: "https://www.facebook.com/BigBrothersBigSistersOfMordenWinkler/",
+      description: "Help us raise $50,000 in the last 50 days of our 50th Anniversary to open 50 Doors for youth in the Pembina Valley.",
+      source: "Facebook",
       category: "charity"
+    },
+    {
+      title: "Traumatic Brain Injury Recovery Fund (Darla Storey-Younger)",
+      date: "Ongoing",
+      time: "Winkler, MB",
+      link: "https://www.gofundme.com/f/ka6crb-donations-for-darla",
+      description: "Recovery fund for Darla after a traumatic brain injury sustained in a vehicle vs pedestrian accident.",
+      source: "GoFundMe",
+      category: "medical"
+    },
+    {
+      title: "Cover Legal Fees for Henry Suderman",
+      date: "Ongoing",
+      time: "Carman, MB",
+      link: "https://www.gofundme.com/f/cover-legal-fees-for-henry-suderman",
+      description: "Legal fee fundraiser for an incident near Carman, Manitoba in August 2026.",
+      source: "GoFundMe",
+      category: "emergency"
     }
   ];
 
