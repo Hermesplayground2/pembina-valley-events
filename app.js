@@ -1,4 +1,56 @@
 
+  // Collapse the 7-day forecast. Phones start closed so Today's Events sit higher;
+  // desktop starts open. A manual tap is remembered.
+  const FORECAST_PREF_KEY = 'pve-forecast-open';
+
+  function forecastStoredOpen() {
+    try {
+      const value = localStorage.getItem(FORECAST_PREF_KEY);
+      if (value === '1') return true;
+      if (value === '0') return false;
+    } catch (e) {}
+    return null;
+  }
+
+  function forecastWideScreen() {
+    return window.matchMedia('(min-width: 641px)').matches;
+  }
+
+  function applyForecastOpen(open) {
+    const panel = document.getElementById('forecast-panel');
+    const btn = document.getElementById('forecast-toggle');
+    if (!panel || !btn) return;
+    panel.classList.toggle('is-open', open);
+    panel.classList.toggle('is-closed', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const mark = btn.querySelector('.forecast-toggle-mark');
+    const label = btn.querySelector('.forecast-toggle-label');
+    if (mark) mark.textContent = open ? '▾' : '▸';
+    if (label) label.textContent = open ? 'Hide 7-Day Forecast' : '7-Day Forecast';
+  }
+
+  function initForecastToggle() {
+    const btn = document.getElementById('forecast-toggle');
+    if (!btn || btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    const stored = forecastStoredOpen();
+    applyForecastOpen(stored === null ? forecastWideScreen() : stored);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      applyForecastOpen(open);
+      try { localStorage.setItem(FORECAST_PREF_KEY, open ? '1' : '0'); } catch (e) {}
+    });
+    const mq = window.matchMedia('(min-width: 641px)');
+    const onChange = () => {
+      if (forecastStoredOpen() !== null) return;
+      applyForecastOpen(mq.matches);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
+  initForecastToggle();
+
   // Parse a free-text event time into real start/end dates.
   // Returns null (nothing found), 'allday', or {start, end}.
   // Event times on this site are free text ("7-9 PM", "10:30 AM", "All day"),

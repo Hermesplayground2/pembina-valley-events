@@ -1449,6 +1449,36 @@
   border-radius: 12px;
   background: linear-gradient(90deg, rgba(8,12,24,0.72), rgba(8,12,24,0.28) 78%, transparent);
 }
+.forecast-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 2px 0 8px;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: #fbbf24;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.forecast-toggle:hover { color: #fde68a; }
+.forecast-toggle:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.forecast-toggle-mark { width: 1em; color: #f59e0b; }
+.forecast-panel.is-closed { display: none; }
+@media (max-width: 640px) {
+  .forecast-panel:not(.is-open) { display: none; }
+}
 .weather-suggestions { margin-top: 12px; }
 .weather-suggestions summary { cursor: pointer; font-weight: 800; color: #fbbf24; }
 .weather-suggestions .activity { margin-top: 8px; }
@@ -1654,7 +1684,13 @@
             <div id="heroLocation" style="font-size:0.75rem;opacity:0.9;">Pembina, MB</div>
           </div>
         </div>
-        <div id="weather-forecast"></div>
+        <button type="button" id="forecast-toggle" class="forecast-toggle" aria-expanded="false" aria-controls="weather-forecast">
+          <span class="forecast-toggle-mark" aria-hidden="true">▸</span>
+          <span class="forecast-toggle-label">7-Day Forecast</span>
+        </button>
+        <div id="forecast-panel" class="forecast-panel">
+          <div id="weather-forecast"></div>
+        </div>
         <details class="weather-suggestions">
           <summary>Suggested activities for this weather</summary>
           <div id="activities">
@@ -2342,6 +2378,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=20261211wx6"></script>
+<script src="/app.js?v=20261211wx7"></script>
 </body>
 </html>
