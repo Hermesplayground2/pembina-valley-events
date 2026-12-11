@@ -1131,6 +1131,41 @@
     .weather-card .meta { font-size: 1.15rem; }
     .forecast-card-inline { min-width: 140px; }
   }
+  @media (max-width: 640px) {
+    #weather-forecast .forecast-row-inline {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+    #weather-forecast .forecast-card-inline {
+      display: grid !important;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "day temps precip"
+        "date cond precip"
+        "bar bar bar";
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 1px;
+      width: 100% !important;
+      min-width: 0 !important;
+      text-align: left !important;
+      padding: 10px 12px !important;
+    }
+    #weather-forecast .fc-day { grid-area: day; white-space: nowrap; }
+    #weather-forecast .fc-date { grid-area: date; white-space: nowrap; }
+    #weather-forecast .fc-temps { grid-area: temps; white-space: nowrap; }
+    #weather-forecast .fc-cond { grid-area: cond; }
+    #weather-forecast .fc-precip { grid-area: precip; justify-self: end; white-space: nowrap; align-self: center; }
+    #weather-forecast .fc-bar {
+      grid-area: bar;
+      width: 100%;
+      height: 6px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+  }
   @media (max-width: 540px) {
     .weekly-forecast-row {
       grid-template-columns: repeat(3, 1fr);
@@ -2307,6 +2342,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=20261211wx5"></script>
+<script src="/app.js?v=20261211wx6"></script>
 </body>
 </html>
