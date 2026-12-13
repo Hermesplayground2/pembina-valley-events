@@ -1,71 +1,68 @@
 {
-  "last_updated": "2026-12-12T11:01:37.529136+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-13T11:01:44.321412+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/241261",
-      "title": "St. John's Parish Tea & Bake Sale",
-      "time": "1:03 PM · St. John the Evangelist Catholic Church, 2 Academy Drive, Morden, Manitoba",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/241261",
-      "source": "pembinavalleyonline.com",
-      "description": "55 the Annual Christmas Tea &amp; Bake Sale Christmas Baked goods. Have coffee and dessert with a friend. Silent Auction Fundraising for chariities we support and parish building fund."
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/237195",
-      "title": "Festive Water Candle Class",
-      "time": "1:35 PM · Golden Prairie Arts Council, 38 Centre Ave W, Carman, MB",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/237195",
-      "source": "pembinavalleyonline.com",
-      "description": "December 12, 2026"
-    },
-    {
-      "id": "/events/239455",
-      "title": "Christmas Glow in the Country | Winkler Bible Camp",
-      "time": "6:00 PM · Winkler Bible Camp, 16037 Pth 3, Stanley, Manitoba",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/239455",
-      "source": "pembinavalleyonline.com",
-      "description": "Christmas Glow in the Country is a great way to spend quality time with your family and friends to celebrate the season! Take a leisurely drive through the 2-kilometre route in the comfort of your vehicle, tune your radio to our Christmas Glow station and enjoy the festive displays and goodies. Have you attended Christmas Glow before? We work hard to create new displays, ensuring a fresh experience each year! Purchase your tickets online today!"
-    },
-    {
-      "id": "/events/242604",
-      "title": "Family Christmas MOVIE Night! FREE!",
-      "time": "6:45 PM · MCOG, 141 6th Street, Morden, MB",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/242604",
-      "source": "pembinavalleyonline.com",
-      "description": "Bring your family to see “THE GREATEST JOURNEY” A heartwarming anitmated adventure for the whole family! FREE POPCORN!"
-    },
-    {
-      "id": "/events/242596",
-      "title": "Christmas Variety Concert",
-      "time": "7:00 PM · Miami Centre for the Arts, 102 Blight Street, Miami, MB",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/242596",
-      "source": "pembinavalleyonline.com",
-      "description": "The Miami Arts Association invites you to our Christmas Variety Concert on Saturday, December 12th! Come down and enjoy a festive musical performance by the Prairie Red Coats Band and Friends. Date: Saturday, December 12th Time: 7pm Location: Miami Centre for the Arts, 102 Blight Street"
-    },
-    {
-      "id": "/events/241453",
-      "title": "Gospel Music Night",
-      "time": "7:30 PM · P. W. Enns Centennial Concert Hall, 783 Mountain Ave, Winkler, MB",
-      "date": "2026-12-12",
-      "link": "https://www.pembinavalleyonline.com/events/241453",
-      "source": "pembinavalleyonline.com",
-      "description": "Enjoy the music and uplifting singing of The Peters family (from Winkler MB) and Hope for Tomorrow (from Winkler MB) Free Admission! Freewill offering will be taken. Taking place at the P.W. Enns Centennial Concert Hall (located on the corner of 8th Street and Mountain Avenue in Winkler, Manitoba)"
-    },
-    {
-      "id": "flyers-7483",
-      "title": "Winkler Flyers @ Niverville",
-      "time": "7:30 pm CDT · Niverville CRRC",
-      "date": "2026-12-12",
-      "link": "https://www.winklerflyers.com/game-center/?game_id=7483",
-      "source": "Winkler Flyers",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": "Niverville CRRC"
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
+      "source": "local_curation"
+    },
+    {
+      "id": "scrl-10004921-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona - Fines for Food",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-fines-for-food/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Pay your fines between December 9th and December 19th, and all funds collected will be donated to the Rhineland & Area Food Bank! This does not apply to lost or damaged items. Please note, we are not taking food donations at this time."
+    },
+    {
+      "id": "scrl-10003998-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona Branch Book Sale!",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-share-the-warmth-clothing-drive/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Stop in to the Altona Branch and grab some holiday reads!"
     },
     {
       "id": "/events/240969",
@@ -474,15 +471,6 @@
       "link": "https://www.pembinavalleyonline.com/events/235610",
       "source": "pembinavalleyonline.com",
       "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/235757",
-      "title": "Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome",
-      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-17",
-      "link": "https://www.pembinavalleyonline.com/events/235757",
-      "source": "pembinavalleyonline.com",
-      "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
     },
     {
       "id": "/events/235431",
@@ -997,6 +985,15 @@
       "description": "Winkler Centennial Arena"
     },
     {
+      "id": "/events/243056",
+      "title": "Piece it Together - Puzzle Competition",
+      "time": "2:00 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
+      "date": "2027-01-10",
+      "link": "https://www.pembinavalleyonline.com/events/243056",
+      "source": "pembinavalleyonline.com",
+      "description": "Manitou Opera House Puzzle Competition Put your puzzling skills to the test! Gather your team of four and join us for a fun and friendly puzzle competition at the Manitou Opera House. Teams will compete to complete a mystery puzzle the fastest — starting with a warm-up round featuring an easier puzzle to get those brains working! Adult Teams: $40 Youth Teams: $20 Observers: $5 observation from the balcony A cash concession will be open throughout the event with treats, snacks, and cozy beverages to keep you fuelled and focused. Call or text 204-242-4287 to register your team today!"
+    },
+    {
       "id": "/events/242634",
       "title": "LUNGtivity",
       "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
@@ -1071,6 +1068,15 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "/events/243048",
+      "title": "Boston and Beyond",
+      "time": "7:30 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
+      "date": "2027-01-15",
+      "link": "https://www.pembinavalleyonline.com/events/243048",
+      "source": "pembinavalleyonline.com",
+      "description": "Classic rock fans are in for a memorable night as Boston &amp; Beyond makes their on-stage debut at the Manitou Opera House Friday, January 15, 2027, bringing the iconic sound of one of rock music’s most recognizable bands to southern Manitoba. Featuring seven talented musicians from Morden, Winkler, and Manitou, Boston &amp; Beyond celebrates the music of Boston’s legendary debut album. Known for its soaring guitar riffs, powerful vocals, rich harmonies, and unmistakable sound, the group brings together exceptional local musicians to recreate the songs that have become classics for generations of rock fans. With three guitarists trading and layering Boston’s signature riffs, complemented by dynamic keyboards and a tight rhythm section, audiences can expect an evening filled with nostalgia, impressive musicianship, and the songs they know and love. Opening the evening are special guests The Asters, a rising group of four young musicians from the surrounding area. Featuring Hallie Loutchan of Morden on drums, Olivia Bamford of La Rivière on bass, Delaney Smith of Manitou on vocals, and Denise Howatt of Manitou on guitar, the group first connected through a local musical theatre program. Their shared passion for music has since grown into a collaborative project, and they are excited to bring their talents to the Manitou Opera House stage. The evening promises to be a celebration of live music, local talent, and classic rock, bringing together musicians from across the region for one unforgettable performance. The Boston &amp; Beyond concert takes place Friday, January 15, 2027, at the Manitou Opera House (325 Main Street, Manitou, Manitoba). Doors open at 6:30 p.m., with the show beginning at 7:30 p.m. This is an all-ages event. Tickets are available through Eventbrite at https://bostonandbeyondMOH.eventbrite.ca or call/text Lindy 204-242-4287. A big thank you to our concert sponsor, Manitou Thrift Store! The support of local businesses and community members makes it possible for us to continue bringing live music, entertainment, and memorable experiences to our community. We are so grateful to have your support in helping keep the arts alive in Manitou! Thank you for being part of what makes our Opera House so special!"
     },
     {
       "id": "flyers-7537",
@@ -1303,11 +1309,11 @@
       "description": "Swan River Centennial Arena"
     },
     {
-      "id": "/events/242852",
+      "id": "/events/241412",
       "title": "Watercolour Paint & Sip with Olga Krahn",
       "time": "7:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-09",
-      "link": "https://www.pembinavalleyonline.com/events/242852",
+      "link": "https://www.pembinavalleyonline.com/events/241412",
       "source": "pembinavalleyonline.com",
       "description": "Join us at Winkler Arts &amp; Culture for a relaxing evening of watercolour painting with Olga Krahn! Whether you’re new to watercolour or have painted before, Olga will guide you through a fun and relaxing painting session. Enjoy an evening of creativity, learn some new techniques, and create your own artwork to take home. Your ticket includes: Admission to the workshop All watercolour painting supplies One glass of wine per participant Ticket Pricing: $50 for one ticket $80 for two tickets Grab a friend, enjoy a glass of wine, and spend your evening getting creative with us! No previous painting experience is needed. We provide everything you need!"
     },
@@ -1390,6 +1396,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "winkler-arts-sketch-class-with-scott-bell",
+      "title": "Sketch Class with Scott Bell",
+      "time": "4:00 pm - 5:30 pm",
+      "date": "2027-02-24",
+      "link": "https://winklerarts.com/events/sketch-class-with-scott-bell/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7625",
