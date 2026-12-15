@@ -1,63 +1,68 @@
 {
-  "last_updated": "2026-12-14T11:01:35.743441+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-15T11:01:33.211903+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/241014",
-      "title": "Waffles at Winkler Senior Centre",
-      "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
-      "date": "2026-12-14",
-      "link": "https://www.pembinavalleyonline.com/events/241014",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us for our FAMOUS Waffles.⁠ Monday , DECEMBER 14th 10:00am - 12:00pm⁠ Everyone Welcome"
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/232173",
-      "title": "Cribbage Tournament",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-14",
-      "link": "https://www.pembinavalleyonline.com/events/232173",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
+      "category": "community",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/235619",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-14",
-      "link": "https://www.pembinavalleyonline.com/events/235619",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/235692",
-      "title": "18+ Hockey - Icon Arena - $5 drop in fee",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-14",
-      "link": "https://www.pembinavalleyonline.com/events/235692",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "/events/235643",
-      "title": "Ice for Tots sponsored by Sawatzky&amp;#39;s Furniture &amp;amp; Appliances",
-      "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-14",
-      "link": "https://www.pembinavalleyonline.com/events/235643",
-      "source": "pembinavalleyonline.com",
-      "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
       "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-12-14",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
       "source": "local_curation"
+    },
+    {
+      "id": "scrl-10004921-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona - Fines for Food",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-fines-for-food/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Pay your fines between December 9th and December 19th, and all funds collected will be donated to the Rhineland & Area Food Bank! This does not apply to lost or damaged items. Please note, we are not taking food donations at this time."
+    },
+    {
+      "id": "scrl-10003998-1796774400-1797724799@scrl.mb.libraries.coop",
+      "title": "Altona Branch Book Sale!",
+      "time": "Altona Branch",
+      "date": "2026-12-09",
+      "link": "https://scrl.mb.libraries.coop/event/altona-share-the-warmth-clothing-drive/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Stop in to the Altona Branch and grab some holiday reads!"
     },
     {
       "id": "/events/235680",
@@ -142,6 +147,17 @@
       "link": "https://www.pembinavalleyonline.com/events/235732",
       "source": "pembinavalleyonline.com",
       "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "morden-open-pickleball",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "date": "2026-12-15",
+      "source": "local_curation"
     },
     {
       "id": "morden-youth-pickleball",
@@ -229,6 +245,15 @@
       "link": "https://www.pembinavalleyonline.com/events/241005",
       "source": "pembinavalleyonline.com",
       "description": "Join us for FREE Lego Club. Every GVSD Early Dismissal Day from 2:30PM - 3:30PM! We will provide the Lego, and you can just drop in! No registration needed."
+    },
+    {
+      "id": "/events/240710",
+      "title": "Intro to Freestyle Wrestling",
+      "time": "7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
+      "date": "2026-12-16",
+      "link": "https://www.pembinavalleyonline.com/events/240710",
+      "source": "pembinavalleyonline.com",
+      "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec"
     },
     {
       "id": "/events/241568",
@@ -786,6 +811,15 @@
       "description": "Southeast Event Centre"
     },
     {
+      "id": "/events/243112",
+      "title": "Pickleball Clinic - Learn to Play",
+      "time": "6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-01-06",
+      "link": "https://www.pembinavalleyonline.com/events/243112",
+      "source": "pembinavalleyonline.com",
+      "description": "Dive into the exciting world of pickleball with our Learn to Play Clinic! Whether you&#39;re a seasoned athlete or a complete beginner, this clinic is designed to introduce you to the fastest-growing sport in North America and have you playing like a pro in no time. Join us for a dynamic and engaging session where our experienced instructors will guide you through the fundamentals of pickleball. From mastering the basic rules and scoring to developing essential techniques like dinking, volleying, and smashing, our clinic provides a comprehensive introduction to this exhilarating sport. What to Expect: Warm-Up and Introduction: Start the day with a fun warm-up to get your muscles ready for action. Meet your fellow pickleball enthusiasts and get to know our skilled instructors. Basic Rules and Etiquette: Learn the rules of the game and understand the importance of good sportsmanship and court etiquette. We&#39;ll cover scoring, court dimensions, and essential regulations to ensure a smooth and enjoyable gameplay experience. Fundamental Techniques: Dive into the core techniques that make pickleball a unique and exciting sport. Our instructors will break down the proper grip, body positioning, and movement on the court, giving you the foundation to build your skills. Hands-On Drills: Practice makes perfect! Engage in hands-on drills designed to reinforce the techniques learned. Develop your ability to control the ball, make precise shots, and anticipate your opponent&#39;s moves. Gameplay Strategies: Understand basic gameplay strategies, including positioning, shot selection, and teamwork. Whether you&#39;re playing singles or doubles, these insights will give you a competitive edge on the court. Question and Answers: Have burning questions about pickleball? Our instructors are here to provide answers and share valuable tips to enhance your game. Take advantage of this interactive session to fine-tune your skills. Friendly Matches: Put your newfound skills to the test in friendly matches with fellow participants. Experience the thrill of playing pickleball in a supportive and encouraging environment. By the end of the Learn to Play Clinic, you&#39;ll leave with a solid understanding of the game, improved skills, and the confidence to enjoy pickleball with friends and family. Don&#39;t miss this fantastic opportunity to join the pickleball community and embark on a journey of fun, fitness, and camaraderie! $45/participant Register at bisonpickleball.ca"
+    },
+    {
       "id": "/events/240711",
       "title": "Intro to Freestyle Wrestling",
       "time": "7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
@@ -889,6 +923,15 @@
       "description": "Winkler Centennial Arena"
     },
     {
+      "id": "/events/243111",
+      "title": "Vision Board Workshop",
+      "time": "6:30 PM · Pembina Hills Arts Council, 352 Stephen St, Morden, MB",
+      "date": "2027-01-14",
+      "link": "https://www.pembinavalleyonline.com/events/243111",
+      "source": "pembinavalleyonline.com",
+      "description": "✨ Dream it. Plan it. Make it happen! ✨ The City of Morden and Pembina Hills Arts Council are partnering to bring you an inspiring evening of creativity, goal-setting and big dreams! Join us for our 2027 Vision Board Workshop, led by instructor Anita Froese! Take time to reflect, set intentions, dream about the year ahead and create a vision board to help bring those dreams to life. Whether you&#39;re setting personal goals, dreaming about new adventures or simply looking for a little inspiration, this is a great opportunity to get creative and start the new year with purpose! $25/participant Register at morden.ca/rec!"
+    },
+    {
       "id": "scrl-10004930-1799951400-1799956800@scrl.mb.libraries.coop",
       "title": "WINKLER - Cookbook Club",
       "time": "6:30 PM · Winkler Branch",
@@ -974,6 +1017,25 @@
       "description": "Curious about how Home Care works? Join us for an information session at the Morden Activity Centre on Wednesday, January 20th, 2027 at 1:00 PM Everyone is welcome - admission is free For more information: Call: 204-822-5663, Ext. 3 Email: mordensfs@gmail.com"
     },
     {
+      "id": "scrl-10004932-1800455400-1800459000@scrl.mb.libraries.coop",
+      "title": "MORDEN - Hot Wheels/Lego Club",
+      "time": "2:30 PM · Morden Branch",
+      "date": "2027-01-20",
+      "link": "https://scrl.mb.libraries.coop/event/morden-hot-wheels-lego-club/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "LEGO Club and Hot Wheels Club are coming up Wednesday, January 20th! Join us at the Morden Library from 2:30 to 3:30 pm for a morning of building, racing, and creative fun. No registration is required, so just drop in and enjoy both activities! Adult supervision is required for preschool-aged children. We hope to see you there!"
+    },
+    {
+      "id": "/events/243113",
+      "title": "Pickleball Clinic - Dinking Skills (Mini Series)",
+      "time": "6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-01-20",
+      "link": "https://www.pembinavalleyonline.com/events/243113",
+      "source": "pembinavalleyonline.com",
+      "description": "Take control of the kitchen line and build a more consistent soft game. Through high-repetition drills and live-ball rallies, this clinic focuses on proper dink mechanics, footwork, and directional control. You’ll learn how to stay patient in extended exchanges, move your opponents out of position, and recognize when to safely attack a high ball. Ideal for players looking to reduce unforced errors at the net and gain confidence in the soft game. $45/participant Register at bisonpickleball.ca"
+    },
+    {
       "id": "/events/240731",
       "title": "Paint Your Own Pottery!",
       "time": "6:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
@@ -981,6 +1043,15 @@
       "link": "https://www.pembinavalleyonline.com/events/240731",
       "source": "pembinavalleyonline.com",
       "description": "Join us for a fun evening of pottery painting at Winkler Arts &amp; Culture! Choose your own pottery piece and make it your own with your choice of colours and designs. Whether you prefer something simple or want to get creative, you’ll have the chance to create a piece that’s uniquely yours! Your admission includes: One pottery piece (choose between a dessert dish or soy sauce dish) One glass of wine or beer Charcuterie Non-alcoholic drink options will also be available. Event Details: Date: Wednesday, January 20, 2027 Time: 6:00 PM Cost: $40 per person Location: Winkler Arts &amp; Culture Come enjoy a relaxing evening of creativity, good food, and great company!"
+    },
+    {
+      "id": "/events/243117",
+      "title": "Intro to Spanish (Beginners)",
+      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-01-20",
+      "link": "https://www.pembinavalleyonline.com/events/243117",
+      "source": "pembinavalleyonline.com",
+      "description": "Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation, greetings, introductions, and everyday phrases to help them begin communicating in Spanish. Whether you&#39;re planning to travel, interested in another culture, or simply looking to learn a new skill, this class offers a welcoming environment to build your confidence and get started. Age: 16+ Instructor: Cecilia Gil $170 for 9 sessions Register at morden.ca/rec!"
     },
     {
       "id": "flyers-7545",
@@ -1040,6 +1111,16 @@
       "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
     },
     {
+      "id": "scrl-10004934-1800903600-1800907200@scrl.mb.libraries.coop",
+      "title": "MORDEN - Nerf Battles",
+      "time": "7:00 PM · Morden Branch",
+      "date": "2027-01-25",
+      "link": "https://scrl.mb.libraries.coop/event/morden-nerf-battles-6/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Gear up for an epic Nerf Battle at the Morden Library on January 25th. All ages are welcome. The action starts at 7:00 pm and doors open at 6:45 pm. Bring your own blaster and safety gear. We will supply standard darts. All equipment is checked at the door and modded gear is not allowed. Participants under 16 need a waiver signed by a parent or guardian. Space is limited to only 20 players. Everyone must register ahead of time to save their spot. *A parent or guardian must be present for the duration of the battle.* Email mordencirc@gmail.com or call 204-822-4092 to register. Do not forget your water bottle!"
+    },
+    {
       "id": "flyers-7559",
       "title": "Winkler Flyers @ Virden",
       "time": "7:30 pm CDT · Tundra Oil & Gas Place",
@@ -1048,6 +1129,25 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Tundra Oil & Gas Place"
+    },
+    {
+      "id": "/events/243118",
+      "title": "Intro to Spanish (Beginners)",
+      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-01-27",
+      "link": "https://www.pembinavalleyonline.com/events/243118",
+      "source": "pembinavalleyonline.com",
+      "description": "Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation, greetings, introductions, and everyday phrases to help them begin communicating in Spanish. Whether you&#39;re planning to travel, interested in another culture, or simply looking to learn a new skill, this class offers a welcoming environment to build your confidence and get started. Age: 16+ Instructor: Cecilia Gil $170 for 9 sessions Register at morden.ca/rec!"
+    },
+    {
+      "id": "scrl-10004933-1801162800-1801166400@scrl.mb.libraries.coop",
+      "title": "MORDEN - Book Club",
+      "time": "7:00 PM · Morden Branch",
+      "date": "2027-01-28",
+      "link": "https://scrl.mb.libraries.coop/event/morden-book-club-5/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Looking for your next great book discussion? Join us at the SCRL Morden Branch on Thursday, January 28, at 7:00 PM for Book Club! This month, we’ll be discussing Theo of Golden by Allen Levi, a heartwarming story about friendship, connection, and the power of small gestures to make a big difference. Request a copy at the front desk and come ready to share your thoughts! We’d love to have you join the conversation!"
     },
     {
       "id": "scrl-10004787-1801216800-1801220400@scrl.mb.libraries.coop",
@@ -1107,6 +1207,15 @@
       "link": "https://www.pembinavalleyonline.com/events/242850",
       "source": "pembinavalleyonline.com",
       "description": "A fun and creative after-school art program where kids ages 5-8 can explore different materials, projects and ways to create! Our new After School Art Club gives young artists the chance to explore, create, and build their art skills throughout the year! Each Tuesday from 4:00 PM – 5:30 PM will feature different projects and materials, giving kids plenty of opportunities to explore their creativity and make something of their own. Please note: There will be two Tuesdays with no class between the sessions (March 16, May 4). This season, we’re offering three 6-week sessions, or you can register for all and join us for the full 18 weeks! Tuesdays, February 2 – March 9 Session 1: Drawing &amp; Painting Adventures Learning to draw, paint and bring creative ideas to life. In this session, young artists will explore the exciting possibilities of drawing and painting! They will learn new ways to use lines, shapes, colours and patterns to create interesting pictures, while experimenting with different drawing and painting techniques. Through guided instruction, demonstrations and hands-on projects, students will build their artistic skills, develop confidence and discover new ways to bring their imagination to life. They will complete 6 unique artworks to take home. Tuesdays, March 23 – April 27 Session 2: Creative Techniques Discovering new materials, experimenting with artistic techniques and exploring different ways to create. Art isn’t just about pencils and paintbrushes! In this session, students will explore a variety of creative techniques and discover how different materials can be used to make interesting and unexpected works of art. From printmaking and resist techniques to collage and mixed media, each week introduces a new way of creating and a new opportunity to experiment. Students will learn new skills, explore different artistic processes and create 6 unique artworks to take home. Tuesdays, May 11 – June 15 Session 3: Imagine, Build &amp; Create Exploring construction, creative design and imaginative ways to make art. What happens when art meets imagination and a little bit of engineering? In this session, students will discover that art doesn’t have to stay on the page! Through hands-on projects, they will explore paper engineering, three-dimensional construction, and creative design. Students will learn how to turn simple materials into exciting creations while developing their problem-solving skills, spatial awareness and confidence as young artists. They will complete 6 imaginative creations to take home. Register for all Sessions &amp; Save 10%! Session 1: February 2 – March 9 No Class: March 16 Session 2: March 23 – April 27 No Class: May 4 Session 2: May 11 – June 15 18 Weeks of Classes | $162 All supplies are included. Space is limited! Registration is now open!"
+    },
+    {
+      "id": "/events/243119",
+      "title": "Intro to Spanish (Beginners)",
+      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-02-03",
+      "link": "https://www.pembinavalleyonline.com/events/243119",
+      "source": "pembinavalleyonline.com",
+      "description": "Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation, greetings, introductions, and everyday phrases to help them begin communicating in Spanish. Whether you&#39;re planning to travel, interested in another culture, or simply looking to learn a new skill, this class offers a welcoming environment to build your confidence and get started. Age: 16+ Instructor: Cecilia Gil $170 for 9 sessions Register at morden.ca/rec!"
     },
     {
       "id": "/events/242851",
@@ -1176,13 +1285,22 @@
       "description": "Swan River Centennial Arena"
     },
     {
-      "id": "/events/242852",
+      "id": "/events/241412",
       "title": "Watercolour Paint & Sip with Olga Krahn",
       "time": "7:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-09",
-      "link": "https://www.pembinavalleyonline.com/events/242852",
+      "link": "https://www.pembinavalleyonline.com/events/241412",
       "source": "pembinavalleyonline.com",
       "description": "Join us at Winkler Arts &amp; Culture for a relaxing evening of watercolour painting with Olga Krahn! Whether you’re new to watercolour or have painted before, Olga will guide you through a fun and relaxing painting session. Enjoy an evening of creativity, learn some new techniques, and create your own artwork to take home. Your ticket includes: Admission to the workshop All watercolour painting supplies One glass of wine per participant Ticket Pricing: $50 for one ticket $80 for two tickets Grab a friend, enjoy a glass of wine, and spend your evening getting creative with us! No previous painting experience is needed. We provide everything you need!"
+    },
+    {
+      "id": "/events/243120",
+      "title": "Intro to Spanish (Beginners)",
+      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-02-10",
+      "link": "https://www.pembinavalleyonline.com/events/243120",
+      "source": "pembinavalleyonline.com",
+      "description": "Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation, greetings, introductions, and everyday phrases to help them begin communicating in Spanish. Whether you&#39;re planning to travel, interested in another culture, or simply looking to learn a new skill, this class offers a welcoming environment to build your confidence and get started. Age: 16+ Instructor: Cecilia Gil $170 for 9 sessions Register at morden.ca/rec!"
     },
     {
       "id": "scrl-10004789-1802426400-1802430000@scrl.mb.libraries.coop",
@@ -1233,6 +1351,15 @@
       "description": "Selkirk Recreational Complex"
     },
     {
+      "id": "/events/242768",
+      "title": "Country Gospel Show",
+      "time": "7:30 PM · Pw Enns Centennial Concert Hall, 8 street and mountain ave, Winkler, Mb",
+      "date": "2027-02-13",
+      "link": "https://www.pembinavalleyonline.com/events/242768",
+      "source": "pembinavalleyonline.com",
+      "description": "2 hours of country gospel music by some of the most talented musicians from the area"
+    },
+    {
       "id": "flyers-7605",
       "title": "Winkler Flyers @ Portage",
       "time": "3:30 pm CDT · Stride Place",
@@ -1251,16 +1378,6 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
-    },
-    {
-      "id": "scrl-10004790-1803031200-1803034800@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-02-19",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
     },
     {
       "id": "flyers-7614",
@@ -1303,16 +1420,6 @@
       "description": "Winkler Centennial Arena"
     },
     {
-      "id": "scrl-10004791-1803636000-1803639600@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-02-26",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-26/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
-    },
-    {
       "id": "flyers-7628",
       "title": "Winkler Flyers vs Waywayseecappo",
       "time": "7:00 pm CDT · Winkler Centennial Arena",
@@ -1333,16 +1440,6 @@
       "description": "RINK Training Centre"
     },
     {
-      "id": "scrl-10004792-1804240800-1804244400@scrl.mb.libraries.coop",
-      "title": "Altona Story Time",
-      "time": "10:00 AM · Altona Branch",
-      "date": "2027-03-05",
-      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-03-05/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
-    },
-    {
       "id": "flyers-7643",
       "title": "Winkler Flyers vs Northern Manitoba",
       "time": "7:00 pm CDT · Winkler Centennial Arena",
@@ -1361,6 +1458,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Southeast Event Centre"
+    },
+    {
+      "id": "winkler-arts-home-routes-ryan-young",
+      "title": "Home Routes: Ryan Young",
+      "time": "7:00 pm - 9:00 pm",
+      "date": "2027-03-10",
+      "link": "https://winklerarts.com/events/home-routes-ryan-young/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7660",
