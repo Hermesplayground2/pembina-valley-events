@@ -236,7 +236,7 @@ function combineDateTime(dateStr, timeStr) {
       if (d <= today || d > rangeEnd) return false;
       // Town filter
       if (selectedTown !== 'all') {
-        const loc = (ev.time || '').toLowerCase();
+        const loc = ((ev.time || '') + ' ' + (ev.location || '')).toLowerCase();
         if (!loc.includes(selectedTown.toLowerCase())) return false;
       }
       // Search filter
@@ -1429,7 +1429,7 @@ if (document.readyState === 'loading') {
     };
 
     const fallback = (code) => {
-      apply('--°', 'Weather unavailable', 'Pembina, MB', '');
+      apply('--°', 'Weather unavailable', 'Pembina Valley', '');
       updateActivities(15, 10, 3);
       updateWeatherPlan(15, 3);
       setWeatherVideo(3, 15);
@@ -1461,7 +1461,7 @@ if (document.readyState === 'loading') {
       if (weatherCache && (Date.now() - weatherCacheTime) < WEATHER_CACHE_TTL) {
         console.log('Using cached weather data');
         const cw = weatherCache.current_weather;
-        apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina, MB', 'Updated: ' + new Date(weatherCacheTime).toLocaleTimeString());
+        apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina Valley', 'Updated: ' + new Date(weatherCacheTime).toLocaleTimeString());
         updateActivities(cw.temperature, cw.windspeed, cw.weathercode, todaySummary(weatherCache.daily));
         updateWeatherPlan(cw.temperature, cw.weathercode);
         if (weatherCache.daily) renderWeekly(weatherCache.daily);
@@ -1484,7 +1484,7 @@ if (document.readyState === 'loading') {
       weatherCache = data;
       weatherCacheTime = Date.now();
       const cw = data.current_weather;
-      apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina, MB', 'Updated: ' + new Date().toLocaleTimeString());
+      apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina Valley', 'Updated: ' + new Date().toLocaleTimeString());
       updateActivities(cw.temperature, cw.windspeed, cw.weathercode, todaySummary(data.daily));
       updateWeatherPlan(cw.temperature, cw.weathercode);
       if (data.daily) renderWeekly(data.daily);

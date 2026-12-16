@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altona Events · Pembina Valley, Manitoba</title>
+  <meta name="description" content="Upcoming events in Altona, Manitoba: concerts, community programs, and family activities. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <link rel="canonical" href="https://pembinaevents.ca/altona/">
+  <meta property="og:title" content="Altona Events · Pembina Valley, Manitoba">
+  <meta property="og:description" content="Upcoming events in Altona, Manitoba: concerts, community programs, and family activities. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pembinaevents.ca/altona/">
+  <meta property="og:image" content="https://pembinaevents.ca/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Altona Events · Pembina Valley, Manitoba">
+  <meta name="twitter:description" content="Upcoming events in Altona, Manitoba: concerts, community programs, and family activities. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <meta name="twitter:image" content="https://pembinaevents.ca/og-image.jpg">
+  <meta name="twitter:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/og-image.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #0b1220;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold-2: #fbbf24;
+    --navy: #0f172a;
+    --line: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: var(--gold-2); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px; }
+  .site-header {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 0 14px;
+  }
+  .brand {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+  .brand:hover { color: var(--gold-2); }
+  .places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .places a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #f8fafc;
+    border: 1px solid rgba(245,158,11,0.45);
+    background: transparent;
+  }
+  .places a:hover { background: rgba(245,158,11,0.16); color: var(--gold-2); }
+  .places a[aria-current="page"] {
+    background: #1e3a8a;
+    color: var(--gold);
+    border-color: #1e3a8a;
+  }
+  .banner {
+    display: block;
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+    object-position: center 42%;
+    border-radius: 18px;
+    margin: 22px 0 8px;
+    border: 1px solid var(--line);
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 18px 0 10px;
+    color: #f8fafc;
+  }
+  .intro { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 8px; }
+  .window, .updated { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
+  .share-btn, .signup button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: var(--gold);
+    color: #1e3a8a;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .share-btn:hover, .signup button:hover { background: var(--gold-2); }
+  [hidden] { display: none !important; }
+  .day { margin: 0 0 22px; }
+  .day h2 {
+    font-size: 1.05rem;
+    color: var(--gold-2);
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .event {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .event h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
+  .event h3 a { color: #f8fafc; text-decoration: none; }
+  .event h3 a:hover { color: var(--gold-2); text-decoration: underline; }
+  .meta { margin: 0; color: #e2e8f0; }
+  .desc { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .source { margin: 6px 0 0; color: #64748b; font-size: 0.8rem; }
+  .empty {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    color: #cbd5e1;
+  }
+  .signup {
+    margin: 28px 0 10px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #0f172a;
+    border: 1px solid rgba(245,158,11,0.28);
+  }
+  .signup h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--gold-2); }
+  .signup p { margin: 0 0 12px; color: #cbd5e1; }
+  .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .signup label { font-weight: 700; }
+  .signup input[type="email"] {
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 10px 14px;
+    width: min(100%, 280px);
+  }
+  .signup-status { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+  .site-footer {
+    margin-top: 28px;
+    padding: 22px 0 32px;
+    text-align: center;
+    color: #cbd5e1;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .site-footer a { font-weight: 700; text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <!-- Generated by generate_town_pages.py from events.json. Do not edit by hand. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Pembina Valley Events</a>
+      <nav class="places" aria-label="Places">
+        <a href="/">Home</a>
+        <a href="/winkler/">Winkler</a>
+        <a href="/morden/">Morden</a>
+        <a href="/altona/" aria-current="page">Altona</a>
+        <a href="/carman/">Carman</a>
+        <a href="/plum-coulee/">Plum Coulee</a>
+        <a href="/this-weekend/">This weekend</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <img class="banner" src="/og-image.jpg" width="1200" height="630" alt="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+    <h1>Events in Altona</h1>
+    <p class="intro">Altona&#x27;s page gathers upcoming concerts, community programs, and other events held in town. It is generated every day from the same calendar as the rest of Pembina Valley Events.</p>
+    
+    <p class="window">11 upcoming events.</p>
+        <div class="share" role="group" aria-label="Share this page">
+      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Faltona%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Faltona%2F&amp;text=Altona%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
+      <button type="button" class="share-btn" data-share="copy" data-url="https://pembinaevents.ca/altona/">Copy link</button>
+      <button type="button" class="share-btn" data-share="native" data-url="https://pembinaevents.ca/altona/" data-text="Altona Events · Pembina Valley, Manitoba" hidden>Share</button>
+    </div>
+          <section class="day">
+        <h2>Friday, December 18, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-18/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, December 23, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242606">Light Has Come - Christmas Program</a></h3>
+          <p class="meta">6:30 PM · The Community Exchange, 116 Main Street, Altona, MB</p>
+          <p class="desc">Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, December 24, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242607">Light Has Come - Christmas Program</a></h3>
+          <p class="meta">6:30 PM · The Community Exchange, 116 Main Street, Altona, MB</p>
+          <p class="desc">Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, December 25, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241693">Altona Community Christmas Day Dinner</a></h3>
+          <p class="meta">11:22 AM · Rhineland Pioneer Centre, Altona, MB</p>
+          <p class="desc">December 25, 2026</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 8, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-08/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 15, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-15/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 22, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-22/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 29, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-29/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 5, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-05/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 12, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-12/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 19, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/">Altona Story Time</a></h3>
+          <p class="meta">10:00 AM · Altona Branch</p>
+          <p class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+        <section class="signup" id="weekend-email" aria-labelledby="signup-heading">
+      <h2 id="signup-heading">This weekend by email</h2>
+      <p>A weekly note of what's on Friday through Sunday in the Pembina Valley.</p>
+      <!-- SIGNUP PLACEHOLDER: https://example.com/pembina-weekend-signup
+           Signups are not connected yet. This form emails boomsecure@protonmail.com.
+           To turn it on, set SIGNUP_CONFIGURED and SIGNUP_ACTION in generate_town_pages.py
+           (Buttondown: https://buttondown.com/api/emails/embed-subscribe/USERNAME)
+           and regenerate this page. Do not post addresses to the placeholder. -->
+      <form id="weekend-signup" method="post" enctype="text/plain" action="mailto:boomsecure@protonmail.com?subject=Add%20me%20to%20the%20Pembina%20Valley%20weekend%20list" data-signup-configured="false" data-signup-endpoint="https://example.com/pembina-weekend-signup">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <button type="submit">Email me the list</button>
+      </form>
+      <p class="signup-status" id="signup-status" role="status">Signups are coming soon. Sending your address opens an email to the site owner so you can ask to be added. Nothing is stored by this page.</p>
+    </section>
+    <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="/">Pembina Valley Events</a> · Pembina Valley, Manitoba</p>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var owner = "boomsecure@protonmail.com";
+  document.querySelectorAll('[data-share="copy"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-url') || window.location.href;
+      var done = function () {
+        var prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      };
+      var fallback = function () {
+        var area = document.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (err) {
+          var status = document.getElementById('signup-status');
+          if (status) status.textContent = url;
+        }
+        document.body.removeChild(area);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+  var nativeBtn = document.querySelector('[data-share="native"]');
+  if (nativeBtn && navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', function () {
+      navigator.share({
+        title: document.title,
+        text: nativeBtn.getAttribute('data-text') || document.title,
+        url: nativeBtn.getAttribute('data-url') || window.location.href
+      }).catch(function () {});
+    });
+  }
+  var form = document.getElementById('weekend-signup');
+  if (!form || form.getAttribute('data-signup-configured') === 'true') return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = form.querySelector('input[name="email"]');
+    var email = input && input.value ? input.value.trim() : '';
+    var status = document.getElementById('signup-status');
+    if (status) {
+      status.textContent = 'Signups are coming soon. Your email app should open so you can ask to be added.';
+    }
+    var body = 'Please add this address to the weekly This Weekend in the Pembina Valley email.\n\n' + email;
+    window.location.href = 'mailto:' + owner + '?subject=' + encodeURIComponent('Add me to the Pembina Valley weekend list') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+
+</body>
+</html>

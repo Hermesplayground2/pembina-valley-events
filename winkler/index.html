@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winkler Events · Pembina Valley, Manitoba</title>
+  <meta name="description" content="Upcoming events in Winkler, Manitoba, from arenas, the library, and town halls. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <link rel="canonical" href="https://pembinaevents.ca/winkler/">
+  <meta property="og:title" content="Winkler Events · Pembina Valley, Manitoba">
+  <meta property="og:description" content="Upcoming events in Winkler, Manitoba, from arenas, the library, and town halls. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pembinaevents.ca/winkler/">
+  <meta property="og:image" content="https://pembinaevents.ca/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Winkler Events · Pembina Valley, Manitoba">
+  <meta name="twitter:description" content="Upcoming events in Winkler, Manitoba, from arenas, the library, and town halls. See what&#x27;s on this weekend and beyond in the Pembina Valley.">
+  <meta name="twitter:image" content="https://pembinaevents.ca/og-image.jpg">
+  <meta name="twitter:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/og-image.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #0b1220;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold-2: #fbbf24;
+    --navy: #0f172a;
+    --line: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: var(--gold-2); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px; }
+  .site-header {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 0 14px;
+  }
+  .brand {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+  .brand:hover { color: var(--gold-2); }
+  .places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .places a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #f8fafc;
+    border: 1px solid rgba(245,158,11,0.45);
+    background: transparent;
+  }
+  .places a:hover { background: rgba(245,158,11,0.16); color: var(--gold-2); }
+  .places a[aria-current="page"] {
+    background: #1e3a8a;
+    color: var(--gold);
+    border-color: #1e3a8a;
+  }
+  .banner {
+    display: block;
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+    object-position: center 42%;
+    border-radius: 18px;
+    margin: 22px 0 8px;
+    border: 1px solid var(--line);
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 18px 0 10px;
+    color: #f8fafc;
+  }
+  .intro { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 8px; }
+  .window, .updated { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
+  .share-btn, .signup button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: var(--gold);
+    color: #1e3a8a;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .share-btn:hover, .signup button:hover { background: var(--gold-2); }
+  [hidden] { display: none !important; }
+  .day { margin: 0 0 22px; }
+  .day h2 {
+    font-size: 1.05rem;
+    color: var(--gold-2);
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .event {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .event h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
+  .event h3 a { color: #f8fafc; text-decoration: none; }
+  .event h3 a:hover { color: var(--gold-2); text-decoration: underline; }
+  .meta { margin: 0; color: #e2e8f0; }
+  .desc { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .source { margin: 6px 0 0; color: #64748b; font-size: 0.8rem; }
+  .empty {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    color: #cbd5e1;
+  }
+  .signup {
+    margin: 28px 0 10px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #0f172a;
+    border: 1px solid rgba(245,158,11,0.28);
+  }
+  .signup h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--gold-2); }
+  .signup p { margin: 0 0 12px; color: #cbd5e1; }
+  .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .signup label { font-weight: 700; }
+  .signup input[type="email"] {
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 10px 14px;
+    width: min(100%, 280px);
+  }
+  .signup-status { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+  .site-footer {
+    margin-top: 28px;
+    padding: 22px 0 32px;
+    text-align: center;
+    color: #cbd5e1;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .site-footer a { font-weight: 700; text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <!-- Generated by generate_town_pages.py from events.json. Do not edit by hand. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Pembina Valley Events</a>
+      <nav class="places" aria-label="Places">
+        <a href="/">Home</a>
+        <a href="/winkler/" aria-current="page">Winkler</a>
+        <a href="/morden/">Morden</a>
+        <a href="/altona/">Altona</a>
+        <a href="/carman/">Carman</a>
+        <a href="/plum-coulee/">Plum Coulee</a>
+        <a href="/this-weekend/">This weekend</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <img class="banner" src="/og-image.jpg" width="1200" height="630" alt="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
+    <h1>Events in Winkler</h1>
+    <p class="intro">Winkler is the largest town in the Pembina Valley. This page lists upcoming events whose venue is in Winkler — skating, library programs, concerts, and community gatherings — and it is rebuilt every day.</p>
+    
+    <p class="window">121 upcoming events.</p>
+        <div class="share" role="group" aria-label="Share this page">
+      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Fwinkler%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Fwinkler%2F&amp;text=Winkler%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
+      <button type="button" class="share-btn" data-share="copy" data-url="https://pembinaevents.ca/winkler/">Copy link</button>
+      <button type="button" class="share-btn" data-share="native" data-url="https://pembinaevents.ca/winkler/" data-text="Winkler Events · Pembina Valley, Manitoba" hidden>Share</button>
+    </div>
+          <section class="day">
+        <h2>Wednesday, December 16, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235705">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235660">Ice for Tots sponsored by Sawatzky&#x27;s Furniture &amp; Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/240996">Story Time at the Winkler Library</a></h3>
+          <p class="meta">11:00 AM · Winkler Library, 160 Main St, Winkler, MB</p>
+          <p class="desc">Join us every Wednesday morning at 11:00 AM for Storytime (note the change in time from 10:00)! Each week, we will read new stories and have a fun craft/activity planned for after (3.5 - 5 years old level)!</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-storytime-5/">WINKLER - Storytime</a></h3>
+          <p class="meta">11:00 AM · Winkler Branch</p>
+          <p class="desc">Join us every Wednesday morning at 11:00 AM for Storytime! Each week, we will read new stories and have a fun craft/activity planned for after! For ages 3.5-5</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242791">Come &amp; Go Christmas Coffee</a></h3>
+          <p class="meta">12:00 PM · Carrie Hiebert, MLA Morden - Winkler Constituency Office, 367-4th Street, Winkler, R6W 0M5</p>
+          <p class="desc">Annual MLA Christmas Coffee Join me for my annual MLA Christmas Coffee on December 16th from 12:00 PM to 3:00 PM at my office in Winkler. Stop in anytime to enjoy a coffee, connect with your neighbours, and celebrate…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/239924">Senior Swim/Aquafit @ Days Inn Winkler</a></h3>
+          <p class="meta">12:30 PM · Days Inn Winkler, 395 Boundary Trail, Winkler, MB</p>
+          <p class="desc">Stay active, connect with others, and enjoy a comfortable, low-impact swim in a warm indoor pool! 📍 Days Inn Pool 📅Wednesdays| 12:30-2:00pm 💲 $3 per person (payable at the session) 👥 Ages 50+ 🛟 Lifeguard/aquafit…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241005">Lego Club at the Winkler Library</a></h3>
+          <p class="meta">2:30 PM · Winkler Library, 160 Main St, Winkler, MB</p>
+          <p class="desc">Join us for FREE Lego Club. Every GVSD Early Dismissal Day from 2:30PM - 3:30PM! We will provide the Lego, and you can just drop in! No registration needed.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-lego-club-4/">WINKLER - Lego Club</a></h3>
+          <p class="meta">2:30 PM · Winkler Branch</p>
+          <p class="desc">Join us for FREE Lego Club. Every GVSD Early Dismissal from 2:30PM – 3:30PM Lego is provided, and no registration required.</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, December 17, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235610">$2 Sticks and Pucks - Icon Arena - Winkler</a></h3>
+          <p class="meta">7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235757">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235431">Senior Walking Group at the Meridian Exhibition Centre</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Avenue, Winkler, MB</p>
+          <p class="desc">Walking Group Thursdays 9am - 10:30am October 22- December 17 Weather Permitting Meet at Meridian Exhibition Centre All abilities welcome, bring your walkers, canes or walking poles or come without.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, December 18, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/239231">BTHC Foundation 50/50 Final Jackpot Draw</a></h3>
+          <p class="meta">2:00 PM · BTHC Foundation, Box 2000 Stn Main, Winkler, Manitoba</p>
+          <p class="desc">The BTHC Foundation live! Every ticket you purchase supports exceptional care close to home at Boundary Trails Health Centre. Last year&#x27;s jackpot was an amazing $214,000 and one lucky winner took home half. This year…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/240883">Beginner Kung Fu Classes at WAC!</a></h3>
+          <p class="meta">8:46 PM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba</p>
+          <p class="desc">Something new is starting at WA+C later this month. Sifu Neil Froese is leading a four-week introduction to Wing Chun, a southern Chinese style of kung fu focused on direct movement and close-range self defense. These…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Saturday, December 19, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/240998">Christmas concert</a></h3>
+          <p class="meta">7:00 PM · Winkler Bergthaler Mennonite Church, 252 6th Ave., Winkler, Mb.</p>
+          <p class="desc">Winkler Men&#x27;s Community choir under the direction of Ray Giesbrecht will be presenting an evening of Christmas music with the offering going to the &#x27;Singin&#x27; in the Grain&#x27; Cdn. Foodgrains Bank project.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7499">Winkler Flyers vs Selkirk</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Sunday, December 20, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235779">Public Skating - ICON ARENA - 6:15-7:45pm</a></h3>
+          <p class="meta">6:15 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">⛸️ Free Public Skating at the ICON Arena! Looking for a fun way to spend your Sunday evening? Join us for FREE public skating at the ICON Arena every Sunday from 6:15 PM to 7:45 PM. Bring your family and friends, enjoy…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, December 21, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235693">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235644">Ice for Tots sponsored by Sawatzky&#x27;s Furniture &amp; Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241006">Nerf Battle at the Winkler Library</a></h3>
+          <p class="meta">7:00 PM · Winkler Library, 160 Main St, Winkler, MB</p>
+          <p class="desc">Get ready to unleash your inner action hero at the library on December 21st at 7 PM for an epic Nerf battle! Everyone&#x27;s invited, but if you&#x27;re under 16, make sure your trusty parent or guardian signs a waiver. Pack your…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-nerf-battle-5/">WINKLER - Nerf Battle</a></h3>
+          <p class="meta">7:00 PM · Winkler Branch</p>
+          <p class="desc">Come to our Nerf Battle on December 21st at the Winkler Library! All ages are welcome, however if you’re under 16 your parent/guardian will need to sign a waiver. Come for 6:30PM if you need to do that, otherwise, the…</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, December 22, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235733">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, December 23, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235706">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/239925">Senior Swim/Aquafit @ Days Inn Winkler</a></h3>
+          <p class="meta">12:30 PM · Days Inn Winkler, 395 Boundary Trail, Winkler, MB</p>
+          <p class="desc">Stay active, connect with others, and enjoy a comfortable, low-impact swim in a warm indoor pool! 📍 Days Inn Pool 📅Wednesdays| 12:30-2:00pm 💲 $3 per person (payable at the session) 👥 Ages 50+ 🛟 Lifeguard/aquafit…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241435">Junior Dungeons &amp; Dragons at the Winkler Library</a></h3>
+          <p class="meta">1:00 PM · Winkler Library, 160 Main St, Winkler, MB</p>
+          <p class="desc">Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Join us on December 23rd at 1:00 PM for one session of Dungeons and Dragons open for ages 10-14. You will play with pre-made…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-junior-dungeons-dragons-7/">WINKLER - Junior Dungeons &amp; Dragons</a></h3>
+          <p class="meta">1:00 PM · Winkler Branch</p>
+          <p class="desc">Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Join us on December 23rd at 1:00 PM for one session of Dungeons and Dragons open for ages 10-14. You will play with pre-made…</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, December 25, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241331">Christmas Day Service at the Pembina Valley Baptist Church</a></h3>
+          <p class="meta">10:30 AM · 120 Manitoba Road, Winkler, Manitoba</p>
+          <p class="desc">Celebrate the joy of Christmas with us! Join us on Christmas morning at 10:30 AM for a special Christmas Day Service filled with uplifting carols, beautiful music, and an encouraging message as we remember the greatest…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Sunday, December 27, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235780">Public Skating - ICON ARENA - 6:15-7:45pm</a></h3>
+          <p class="meta">6:15 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">⛸️ Free Public Skating at the ICON Arena! Looking for a fun way to spend your Sunday evening? Join us for FREE public skating at the ICON Arena every Sunday from 6:15 PM to 7:45 PM. Bring your family and friends, enjoy…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, December 28, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235694">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, December 29, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235734">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, December 30, 2026</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/235707">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241439">Teen Dungeons and Dragons at the Winkler Library</a></h3>
+          <p class="meta">1:00 PM · Winkler Library, 160 Main St., Winkler, MB</p>
+          <p class="desc">Sharpen your swords and polish your wands! On December 30th at 1:00 PM, prepare to embark on a 3-hour whirlwind adventure in the world of Dungeons and Dragons (ages 15-18) To secure your place in this epic quest, you…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-teen-dungeons-dragons-2/">Winkler - Teen Dungeons &amp; Dragons</a></h3>
+          <p class="meta">1:00 PM · Winkler Branch</p>
+          <p class="desc">Get ready to unleash your inner hero on December 30th with a Dungeons &amp; Dragons extravaganza! What’s D&amp;D, you ask? It’s a whimsical wonderland where you craft epic characters, team up for legendary quests under the…</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, January 4, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243285">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243335">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243311">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, January 5, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243298">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243249">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, January 6, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243273">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243347">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, January 7, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243323">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242780">Scrappy Hour at the Winkler Library</a></h3>
+          <p class="meta">7:00 PM · Winkler Library, 160 Main St, Winkler, Manitoba</p>
+          <p class="desc">Join us every first Thursday of the Month for Scrappy Hour! This is a low-key drop-in evening of junk journaling, scrapbooking, or other journaling projects. Bring your supplies and let&#x27;s get crafty! Starter kits of a…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-scrappy-hour/">WINKLER - Scrappy Hour</a></h3>
+          <p class="meta">7:00 PM · Winkler Branch</p>
+          <p class="desc">Join us every first Thursday of the Month for Scrappy Hour! This is a low-key drop-in evening of junk journaling, scrapbooking, or other journaling projects. Bring your supplies and let’s get crafty! Starter kits of a…</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 8, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/229776">Art Hive at WAC</a></h3>
+          <p class="meta">1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba</p>
+          <p class="desc">Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7515">Winkler Flyers vs WPG Blues</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Saturday, January 9, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243401">FREE Kids [4-7] Muay Thai Workshop</a></h3>
+          <p class="meta">1:00 PM · RISE, 245 Kimberly Road, Winkler, Manitoba</p>
+          <p class="desc">An introduction to Muay Thai that will equip your child with the fundamentals. This FREE workshop is for any kids (age 4 - 7) interested in trying out Muay Thai. No equipment needed. Must pre-register. Follow the link…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243402">FREE Youth [8-13] Muay Thai Workshop</a></h3>
+          <p class="meta">2:00 PM · RISE, 245 Kimberly Road, Winkler, Manitoba</p>
+          <p class="desc">An introduction to Muay Thai that will equip your child with the fundamentals. This FREE workshop is for any youth (age 8 - 13) interested in trying out Muay Thai. No equipment needed. Must pre-register. Follow the link…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, January 11, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243286">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243336">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243312">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, January 12, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243299">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243250">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243262">Homeschool Turf - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, January 13, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243274">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243348">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-storytime-8/">WINKLER - Storytime</a></h3>
+          <p class="meta">11:00 AM · Winkler Branch</p>
+          <p class="desc">Join us every Wednesday morning at 11:00 AM for Storytime! Each week, we will read new stories and have a fun craft/activity planned for after! For ages 3.5-5</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7527">Winkler Flyers vs Neepawa</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, January 14, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243324">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242828">Cookbook Club at the Winkler Library</a></h3>
+          <p class="meta">6:30 PM · Winkler Library, 160 Main St, Winkler, MB</p>
+          <p class="desc">Get ready for some amazing eats at Cookbook Club on January 14th! This month’s delicious theme? Vintage Recipes - find a retro Cookbook and get cooking! If you’ve never joined us, but would like to, here’s how it works…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://scrl.mb.libraries.coop/event/winkler-cookbook-club-12/">WINKLER - Cookbook Club</a></h3>
+          <p class="meta">6:30 PM · Winkler Branch</p>
+          <p class="desc">Get ready for some amazing eats at Cookbook Club on January 14th. This month’s delicious theme? Vintage Recipes! If you’ve never joined us, but would like to, here’s how it works: – Each month has a specific theme –…</p>
+          <p class="source">South Central Regional Library</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 15, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7531">Winkler Flyers vs Swan Valley</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, January 18, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243287">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243337">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243313">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, January 19, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243300">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243251">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243263">Homeschool Turf - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, January 20, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243275">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243349">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/240731">Paint Your Own Pottery!</a></h3>
+          <p class="meta">6:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba</p>
+          <p class="desc">Join us for a fun evening of pottery painting at Winkler Arts &amp; Culture! Choose your own pottery piece and make it your own with your choice of colours and designs. Whether you prefer something simple or want to get…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7545">Winkler Flyers vs WPG Monarchs</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243404">Womens Self Defence Seminar</a></h3>
+          <p class="meta">7:30 PM · RISE, 245 Kimberly Road, Winkler, MB</p>
+          <p class="desc">This is a beginner friendly seminar with no prior experience needed to participate. Must pre-register at link provided, entry fee is $39. Grab a friend and come have some fun! ‍ PROGRAM HIGHLIGHTS: Women&#x27;s only Ages 15+…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, January 21, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243325">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 22, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/229777">Art Hive at WAC</a></h3>
+          <p class="meta">1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba</p>
+          <p class="desc">Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, January 25, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243288">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243338">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243314">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, January 26, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243301">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243252">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243264">Homeschool Turf - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, January 27, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243276">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243350">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, January 28, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243326">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, January 29, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7560">Winkler Flyers vs Virden</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Saturday, January 30, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243405">FREE Fitness Class</a></h3>
+          <p class="meta">10:30 AM · RISE Athletics, 245 Kimberly Road, Winkler, MB</p>
+          <p class="desc">Curious what our Strength &amp; Conditioning classes are all about? Join us for a FREE trial class and experience expert coaching, a supportive community, and a workout designed to make you stronger—no matter your starting…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7567">Winkler Flyers vs Portage</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, February 1, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243289">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243339">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243315">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, February 2, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243302">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243253">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243265">Homeschool Turf - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242850">After School Art Club | Ages 5-8</a></h3>
+          <p class="meta">4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba</p>
+          <p class="desc">A fun and creative after-school art program where kids ages 5-8 can explore different materials, projects and ways to create! Our new After School Art Club gives young artists the chance to explore, create, and build…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, February 3, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243277">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243351">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, February 4, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243327">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242851">After School Art Club | Ages 9-12</a></h3>
+          <p class="meta">4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba</p>
+          <p class="desc">A fun and creative after-school art program where kids ages 9-12 can explore different materials, projects and ways to create! Our new After School Art Club gives young artists the chance to explore, create, and build…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 5, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/232487">PD Day Art Camp at WAC!</a></h3>
+          <p class="meta">8:30 AM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba</p>
+          <p class="desc">Looking for something fun for the kids to do on their day off from school? Our PD Day Art Camps give kids ages 5–12 a full day of creativity at Winkler Arts + Culture! Throughout the day, kids will work on a variety of…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243403">School PD Day Camp</a></h3>
+          <p class="meta">8:45 AM · RISE Athletics, 245 Kimberly Road, Winkler, MB</p>
+          <p class="desc">Combat Sports &amp; Fun Games All Day! Open to all kids - zero experience needed!</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/232866">Home Routes Concerts at WAC: Nicolas Pellerin</a></h3>
+          <p class="meta">7:00 PM · Winkler Arts and Culture, 547 Park St,, Winkler, Manitoba</p>
+          <p class="desc">We’ll start the 2027 portion of our concert series with Québec singer, songwriter and multi-instrumentalist Nicolas Pellerin. Nicolas is well known as the frontman of acclaimed progressive-traditional folk group Les…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Monday, February 8, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243290">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243340">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243316">Ice for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Tuesday, February 9, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243303">Senior Skate - FREE - ICON Arena</a></h3>
+          <p class="meta">8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243254">Homeschool Skate - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243266">Homeschool Turf - Winkler</a></h3>
+          <p class="meta">1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/241412">Watercolour Paint &amp; Sip with Olga Krahn</a></h3>
+          <p class="meta">7:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba</p>
+          <p class="desc">Join us at Winkler Arts &amp; Culture for a relaxing evening of watercolour painting with Olga Krahn! Whether you’re new to watercolour or have painted before, Olga will guide you through a fun and relaxing painting…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, February 10, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243278">18+ Hockey - Icon Arena - $5 drop in fee</a></h3>
+          <p class="meta">8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243352">Turf for Tots sponsored by Sawatzky&#x27;s Furniture and Appliances</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Thursday, February 11, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243328">Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome</a></h3>
+          <p class="meta">9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</p>
+          <p class="desc">Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 12, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/229778">Art Hive at WAC</a></h3>
+          <p class="meta">1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba</p>
+          <p class="desc">Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/243406">Parents Night Out</a></h3>
+          <p class="meta">5:00 PM · RISE Athletics, 245 Kimberly Road, Winkler, MB</p>
+          <p class="desc">Send Your Kids for a Night of Fun While You Enjoy a Child-Free Evening! Parents, this one&#x27;s for you! Whether you&#x27;re planning a date night, catching up on errands, getting some Christmas shopping done, or simply enjoying…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7594">Winkler Flyers vs Waywayseecappo</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242767">Country Gospel Show</a></h3>
+          <p class="meta">7:30 PM · Pw Enns Centennial Concert Hall, 8st and Mountain Ave, Winkler, Mb</p>
+          <p class="desc">An evening of gospel music country style performed by very talented local musicians! This years performers are, Kayla Elias, Curt Penner, Jeff Wiebe, Presley (Shroeder) Peters and Rockford Penner. Plus all the talented…</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Saturday, February 13, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.pembinavalleyonline.com/events/242768">Country Gospel Show</a></h3>
+          <p class="meta">7:30 PM · Pw Enns Centennial Concert Hall, 8 street and mountain ave, Winkler, Mb</p>
+          <p class="desc">2 hours of country gospel music by some of the most talented musicians from the area</p>
+          <p class="source">pembinavalleyonline.com</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, February 17, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7609">Winkler Flyers vs WPG Monarchs</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Saturday, February 20, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7617">Winkler Flyers vs Steinbach</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, February 24, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7625">Winkler Flyers vs Portage</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, February 26, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7628">Winkler Flyers vs Waywayseecappo</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Friday, March 5, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7643">Winkler Flyers vs Northern Manitoba</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Wednesday, March 10, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7660">Winkler Flyers vs Portage</a></h3>
+          <p class="meta">7:00 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+      <section class="day">
+        <h2>Sunday, March 14, 2027</h2>
+        <ol class="events">
+        <li class="event">
+          <h3><a href="https://www.winklerflyers.com/game-center/?game_id=7671">Winkler Flyers vs Niverville</a></h3>
+          <p class="meta">3:30 pm CDT · Winkler Centennial Arena</p>
+          <p class="desc">Winkler Centennial Arena</p>
+          <p class="source">Winkler Flyers</p>
+        </li>
+        </ol>
+      </section>
+        <section class="signup" id="weekend-email" aria-labelledby="signup-heading">
+      <h2 id="signup-heading">This weekend by email</h2>
+      <p>A weekly note of what's on Friday through Sunday in the Pembina Valley.</p>
+      <!-- SIGNUP PLACEHOLDER: https://example.com/pembina-weekend-signup
+           Signups are not connected yet. This form emails boomsecure@protonmail.com.
+           To turn it on, set SIGNUP_CONFIGURED and SIGNUP_ACTION in generate_town_pages.py
+           (Buttondown: https://buttondown.com/api/emails/embed-subscribe/USERNAME)
+           and regenerate this page. Do not post addresses to the placeholder. -->
+      <form id="weekend-signup" method="post" enctype="text/plain" action="mailto:boomsecure@protonmail.com?subject=Add%20me%20to%20the%20Pembina%20Valley%20weekend%20list" data-signup-configured="false" data-signup-endpoint="https://example.com/pembina-weekend-signup">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <button type="submit">Email me the list</button>
+      </form>
+      <p class="signup-status" id="signup-status" role="status">Signups are coming soon. Sending your address opens an email to the site owner so you can ask to be added. Nothing is stored by this page.</p>
+    </section>
+    <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="/">Pembina Valley Events</a> · Pembina Valley, Manitoba</p>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var owner = "boomsecure@protonmail.com";
+  document.querySelectorAll('[data-share="copy"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-url') || window.location.href;
+      var done = function () {
+        var prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      };
+      var fallback = function () {
+        var area = document.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (err) {
+          var status = document.getElementById('signup-status');
+          if (status) status.textContent = url;
+        }
+        document.body.removeChild(area);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+  var nativeBtn = document.querySelector('[data-share="native"]');
+  if (nativeBtn && navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', function () {
+      navigator.share({
+        title: document.title,
+        text: nativeBtn.getAttribute('data-text') || document.title,
+        url: nativeBtn.getAttribute('data-url') || window.location.href
+      }).catch(function () {});
+    });
+  }
+  var form = document.getElementById('weekend-signup');
+  if (!form || form.getAttribute('data-signup-configured') === 'true') return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = form.querySelector('input[name="email"]');
+    var email = input && input.value ? input.value.trim() : '';
+    var status = document.getElementById('signup-status');
+    if (status) {
+      status.textContent = 'Signups are coming soon. Your email app should open so you can ask to be added.';
+    }
+    var body = 'Please add this address to the weekly This Weekend in the Pembina Valley email.\n\n' + email;
+    window.location.href = 'mailto:' + owner + '?subject=' + encodeURIComponent('Add me to the Pembina Valley weekend list') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+
+</body>
+</html>

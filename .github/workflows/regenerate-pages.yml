@@ -1,0 +1,54 @@
+# Rebuild the town and weekend pages whenever events.json changes on main,
+# and once each morning so the Friday–Sunday window moves even if the
+# event file is unchanged. The live site is GitHub Pages from main.
+name: Regenerate town pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "events.json"
+      - "generate_town_pages.py"
+  schedule:
+    # 12:30 UTC is morning in Manitoba (06:30 CST / 07:30 CDT).
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-town-pages
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    # A push from this workflow only changes HTML and sitemap.xml, so it
+    # does not match the paths above. The actor check is a second guard.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate pages from events.json
+        run: python3 generate_town_pages.py
+
+      - name: Commit regenerated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            sitemap.xml \
+            winkler/index.html \
+            morden/index.html \
+            altona/index.html \
+            carman/index.html \
+            plum-coulee/index.html \
+            this-weekend/index.html
+          if git diff --staged --quiet; then
+            echo "Pages already current."
+            exit 0
+          fi
+          git commit -m "auto: regenerate town and weekend pages"
+          git push
