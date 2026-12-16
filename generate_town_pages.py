@@ -646,6 +646,7 @@ def signup_block() -> str:
 
 
 def share_block(page_url: str, title: str) -> str:
+    """Generic share controls for the town and weekend pages."""
     facebook = "https://www.facebook.com/sharer/sharer.php?u=" + quote(page_url, safe="")
     tweet = "https://twitter.com/intent/tweet?url=" + quote(page_url, safe="") + "&text=" + quote(title, safe="")
     return f"""    <div class="share" role="group" aria-label="Share this page">
@@ -653,6 +654,86 @@ def share_block(page_url: str, title: str) -> str:
       <a class="town-btn" href="{esc(tweet)}" target="_blank" rel="noopener noreferrer">X</a>
       <button type="button" class="town-btn" data-share="copy" data-url="{esc(page_url)}">Copy link</button>
       <button type="button" class="town-btn" data-share="native" data-url="{esc(page_url)}" data-text="{esc(title)}" hidden>Share</button>
+    </div>"""
+
+
+_SOCIAL_URL_RE = re.compile(
+    r"(?:https?://)?(?:www\.|m\.|mobile\.|l\.)?"
+    r"(?:facebook\.com|fb\.me|fb\.com|x\.com|twitter\.com)"
+    r"(?:/[^\s<>\"']*)?",
+    re.I,
+)
+
+
+def _clean_social_url(raw: str) -> str:
+    url = raw.strip().rstrip(").,;]>\"'")
+    if not url.lower().startswith("http"):
+        url = "https://" + url
+    return url
+
+
+def _social_kind(url: str) -> str:
+    """'facebook', 'x', or '' when the URL is not that event's own page."""
+    lowered = url.lower()
+    host = lowered.split("/", 3)[2] if lowered.startswith("http") else ""
+    if host.startswith("www."):
+        host = host[4:]
+    path = "/" + lowered.split("/", 3)[-1] if lowered.count("/") >= 3 else "/"
+    if host in {"facebook.com", "m.facebook.com", "l.facebook.com", "fb.me", "fb.com"}:
+        if path in {"", "/"} or path.startswith(("/sharer", "/share", "/dialog")):
+            return ""
+        return "facebook"
+    if host in {"x.com", "twitter.com", "mobile.twitter.com"}:
+        if path in {"", "/"} or path.startswith(("/intent", "/share")):
+            return ""
+        return "x"
+    return ""
+
+
+def event_social_urls(event: dict) -> tuple[str, str]:
+    """Facebook and X URLs that belong to this event. Empty strings when absent."""
+    facebook = ""
+    xtwitter = ""
+    found_fb: list[str] = []
+    found_x: list[str] = []
+    for value in event.values():
+        if not isinstance(value, str):
+            continue
+        for match in _SOCIAL_URL_RE.findall(value):
+            url = _clean_social_url(match)
+            kind = _social_kind(url)
+            if kind == "facebook":
+                found_fb.append(url)
+            elif kind == "x":
+                found_x.append(url)
+    for url in found_fb:
+        if "/events/" in url.lower():
+            facebook = url
+            break
+    if not facebook and found_fb:
+        facebook = found_fb[0]
+    if found_x:
+        xtwitter = found_x[0]
+    return facebook, xtwitter
+
+
+def event_social_block(event: dict) -> str:
+    """Buttons for the event's own Facebook or X page. Nothing when it has neither."""
+    facebook, xtwitter = event_social_urls(event)
+    links: list[str] = []
+    if facebook:
+        links.append(
+            f'<a class="town-btn" href="{esc(facebook)}" target="_blank" rel="noopener noreferrer">Event on Facebook</a>'
+        )
+    if xtwitter:
+        links.append(
+            f'<a class="town-btn" href="{esc(xtwitter)}" target="_blank" rel="noopener noreferrer">Event on X</a>'
+        )
+    if not links:
+        return ""
+    inner = "\n      ".join(links)
+    return f"""    <div class="share" role="group" aria-label="This event elsewhere">
+      {inner}
     </div>"""
 
 
@@ -1168,7 +1249,7 @@ def render_event_page(event: dict, today: datetime.date, indexable: bool) -> str
       </dl>
       {body_html}
       {ticket_html}
-      {share_block(page_url, page_title)}
+      {event_social_block(event)}
     </section>
     {event_back_links(town)}
   </main>
@@ -1276,6 +1357,21 @@ def _self_test() -> None:
     assert linked["location"]["address"]["addressCountry"] == "CA"
     assert linked["image"] == OG_IMAGE
     assert saved == SLUGS_PATH
+    owned = {
+        "title": "Market",
+        "link": "https://example.com/tickets",
+        "description": "See https://www.facebook.com/events/12345 and https://x.com/pembina/status/9",
+    }
+    assert event_social_urls(owned) == (
+        "https://www.facebook.com/events/12345",
+        "https://x.com/pembina/status/9",
+    )
+    assert event_social_urls({"link": "https://facebook.com/sharer/sharer.php?u=https://pembinaevents.ca"}) == ("", "")
+    assert event_social_urls({"link": "https://www.pembinavalleyonline.com/events/1"}) == ("", "")
+    assert event_social_block({"title": "Quiet"}) == ""
+    block = event_social_block(owned)
+    assert "Event on Facebook" in block and "Event on X" in block
+    assert "Copy link" not in block
 
 
 def write_text(path: Path, text: str) -> None:
