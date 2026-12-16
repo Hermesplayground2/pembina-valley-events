@@ -6,23 +6,28 @@
   
   <!-- End Cloudflare Web Analytics -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Pembina Valley Events — local events, activities, and community happenings in Winkler, Morden, Altona, Plum Coulee, and surrounding Manitoba. Find things to do, local sports, family activities, community schedules, and hope.">
-<meta name="keywords" content="Pembina Valley events, Winkler events, Morden events, Altona events, Manitoba community events, local activities, Winkler weather, Pembina Valley calendar, things to do Manitoba">
+<meta name="description" content="What's on this weekend in Winkler, Morden, and Altona, Manitoba. Local events, family activities, and community schedules across the Pembina Valley.">
+<meta name="keywords" content="Pembina Valley events, Winkler events, Morden events, Altona events, Carman events, Plum Coulee events, Manitoba community events, this weekend Pembina Valley, local activities, Pembina Valley calendar">
 <link rel="canonical" href="https://pembinaevents.ca/">
-<title>Pembina Valley Events · Pembina, MB</title><!-- deploy:1791662200 -->
+<title>Pembina Valley Events · Winkler, Morden, Altona, Manitoba</title><!-- deploy:1794432016 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 
-<meta property="og:title" content="Pembina Valley Events">
-<meta property="og:description" content="Local events, activities, and community happenings in the Pembina Valley region of Manitoba.">
+<meta property="og:title" content="Pembina Valley Events · Winkler, Morden, Altona, Manitoba">
+<meta property="og:description" content="What's on this weekend in Winkler, Morden, and Altona, Manitoba. Local events, family activities, and community schedules across the Pembina Valley.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://pembinaevents.ca/logo.png">
+<meta property="og:image" content="https://pembinaevents.ca/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
 <meta property="og:url" content="https://pembinaevents.ca/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pembina Valley Events">
-<meta name="twitter:description" content="Local events, activities, and community happenings in the Pembina Valley region of Manitoba.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pembina Valley Events · Winkler, Morden, Altona, Manitoba">
+<meta name="twitter:description" content="What's on this weekend in Winkler, Morden, and Altona, Manitoba. Local events, family activities, and community schedules across the Pembina Valley.">
+<meta name="twitter:image" content="https://pembinaevents.ca/og-image.jpg">
+<meta name="twitter:image:alt" content="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
 <meta http-equiv="Cache-Control" content="max-age=3600, public">
 <meta http-equiv="Pragma" content="cache">
 <meta http-equiv="Expires" content="3600">
@@ -108,6 +113,34 @@
   }
   .logo-header { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 1160px; margin: 0 auto; }
   .logo-img { width: 100%; max-width: 100%; height: auto; display: block; }
+  .site-heading { max-width: 40rem; }
+  .site-heading h1 {
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #f8fafc;
+    margin: 0;
+  }
+  .site-heading h1 span { color: #f59e0b; }
+  .site-kicker {
+    margin-top: 8px;
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .week-title-link { color: #f59e0b; text-decoration: none; }
+  .week-title-link:hover { text-decoration: underline; }
+  .see-all-town {
+    display: inline-block;
+    margin-top: 12px;
+    color: #f59e0b;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .see-all-town:hover { text-decoration: underline; }
+  .see-all-town[hidden] { display: none; }
   nav {
     background: rgba(15, 23, 42, 0.82);
     padding: 14px 18px;
@@ -306,9 +339,26 @@
   }
   .export-btn:hover { background: #1e3a8a; }
   /* Town filter buttons */
-  .town-btn { transition: all 0.2s ease; }
-  .town-btn:hover { background: rgba(245, 158, 11, 0.15) !important; border-color: #f59e0b !important; color: #f59e0b !important; }
-  .town-btn.active { background: #f59e0b !important; color: #0b1220 !important; border-color: #f59e0b !important; font-weight: 700; }
+  .town-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    margin: 0 4px 4px 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .town-btn:hover { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #f59e0b; }
+  .town-btn.active { background: #f59e0b; color: #0b1220; border-color: #f59e0b; font-weight: 700; }
   /* Last updated styling */
   #last-updated { color: #64748b; }
   .event-date {
@@ -1267,6 +1317,10 @@
 
 <header class="logo-header header">
   <img src="logo.png" alt="Pembina Valley Events" class="logo-img">
+  <div class="site-heading">
+    <h1>Events in <span>Winkler, Morden, and Altona</span></h1>
+    <p class="site-kicker">Pembina Valley, Manitoba</p>
+  </div>
 </header>
 
 <nav>
@@ -1456,7 +1510,7 @@
         <div id="heroWeatherOverlay" style="position:absolute;left:16px;bottom:16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
           <div id="heroTemp" style="font-size:3rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
           <div id="heroCondition" style="font-size:1.05rem;font-weight:700;margin-top:6px;">Loading...</div>
-          <div id="heroLocation" style="font-size:0.85rem;opacity:0.9;margin-top:2px;">Pembina, MB</div>
+          <div id="heroLocation" style="font-size:0.85rem;opacity:0.9;margin-top:2px;">Pembina Valley</div>
         </div>
       </div>
     </section>
@@ -1489,14 +1543,16 @@
 
     <section class="section">
       <div class="card card-landscape-calendar">
-        <h2 style="color:#f59e0b;">📅 This Week's Events</h2>
+        <h2 style="color:#f59e0b;"><a class="week-title-link" href="/this-weekend/">📅 This Week's Events →</a></h2>
         <div style="margin-bottom:8px;">
-          <button class="town-btn active" data-town="all" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">All</button>
-          <button class="town-btn" data-town="Winkler" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Winkler</button>
-          <button class="town-btn" data-town="Morden" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Morden</button>
-          <button class="town-btn" data-town="Altona" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;">Altona</button>
+          <button class="town-btn active" data-town="all" type="button">All</button>
+          <button class="town-btn" data-town="Winkler" type="button">Winkler</button>
+          <button class="town-btn" data-town="Morden" type="button">Morden</button>
+          <button class="town-btn" data-town="Altona" type="button">Altona</button>
+          <button class="town-btn" data-town="Carman" type="button">Carman</button>
         </div>
         <div id="daily-events"></div>
+        <a id="open-town-page" class="see-all-town" hidden href="/winkler/">See all Winkler events →</a>
       </div>
     </section>
 
@@ -1553,7 +1609,14 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 Activities</h2>
-        <div class="spacer"></div>
+        <p class="muted">Open a town's full list, or browse every date below.</p>
+        <div class="town-nav" style="margin:10px 0 14px;">
+          <a class="town-btn" href="/winkler/">Winkler</a>
+          <a class="town-btn" href="/morden/">Morden</a>
+          <a class="town-btn" href="/altona/">Altona</a>
+          <a class="town-btn" href="/carman/">Carman</a>
+          <a class="town-btn" href="/plum-coulee/">Plum Coulee</a>
+        </div>
         <div id="act-days"></div>
       </div>
       <div class="cta-row" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
@@ -2087,7 +2150,7 @@
 </div>
 
 <footer>
-  <strong>Pembina Valley Events</strong> · Pembina, MB<br>
+  <strong>Pembina Valley Events</strong> · Pembina Valley, Manitoba<br>
   Local events, activities, weather, and community connections.<br>
   <a class="footer-support" href="#page-fundraiser" data-page="fundraiser">☕️ appreatiating this site - maybe want to buy me a coffe</a>
 </footer>
@@ -2111,6 +2174,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=1794432009"></script>
+<script src="/app.js?v=1794432022"></script>
 </body>
 </html>
