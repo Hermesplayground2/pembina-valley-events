@@ -50,7 +50,7 @@
   }
   a { color: var(--gold-2); }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
-  .back-row { margin: 0 0 14px; }
+  .back-row { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .back-main {
     display: inline-flex;
     align-items: center;
@@ -157,6 +157,12 @@
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
   .empty { color: var(--muted); margin: 8px 0; }
+  .facts { margin: 0 0 14px; }
+  .facts div { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  .facts dt { margin: 0; min-width: 5.5rem; font-weight: 800; color: #f59e0b; }
+  .facts dd { margin: 0; color: #e2e8f0; }
+  .event-body { margin: 0 0 14px; color: #e2e8f0; }
+  a.ticket { margin-top: 4px; }
   .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
   .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -230,40 +236,40 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">6</span><time datetime="2026-12-18">Friday, Dec 18</time><span class="event-count">6</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-18/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2026-12-18-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-18/">South Central Regional Library</a>
           </li>
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-18/">MORDEN - Patron Appreciation Days</a>
+            <a class="title" href="/events/morden-patron-appreciation-days-2026-12-18-morden/">MORDEN - Patron Appreciation Days</a>
             <span class="time">10:00 AM · Morden Branch</span>
             <span class="desc">Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday…</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-18/">South Central Regional Library</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/239231">BTHC Foundation 50/50 Final Jackpot Draw</a>
+            <a class="title" href="/events/bthc-foundation-50-50-final-jackpot-draw-2026-12-18-winkler/">BTHC Foundation 50/50 Final Jackpot Draw</a>
             <span class="time">2:00 PM · BTHC Foundation, Box 2000 Stn Main, Winkler, Manitoba</span>
             <span class="desc">The BTHC Foundation live! Every ticket you purchase supports exceptional care close to home at Boundary Trails Health Centre. Last year&#x27;s jackpot was an amazing $214,000 and one lucky winner took home half. This year…</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/239231">pembinavalleyonline.com</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/241145">Sing We Now of Christmas</a>
+            <a class="title" href="/events/sing-we-now-of-christmas-2026-12-18-morden/">Sing We Now of Christmas</a>
             <span class="time">7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb</span>
             <span class="desc">An evening of festive music by St Paul’s choir and friends, admission by goodwill donation</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/241145">pembinavalleyonline.com</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242753">Steve Bell Advent Concert</a>
+            <a class="title" href="/events/steve-bell-advent-concert-2026-12-18/">Steve Bell Advent Concert</a>
             <span class="time">7:30 PM · Grant Church, 877 Wilkes Avenue, Winnipeg, MB</span>
             <span class="desc">December 18, 2026</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242753">pembinavalleyonline.com</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/240883">Beginner Kung Fu Classes at WAC!</a>
+            <a class="title" href="/events/beginner-kung-fu-classes-at-wac-2026-12-18-winkler/">Beginner Kung Fu Classes at WAC!</a>
             <span class="time">8:46 PM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba</span>
             <span class="desc">Something new is starting at WA+C later this month. Sifu Neil Froese is leading a four-week introduction to Wing Chun, a southern Chinese style of kung fu focused on direct movement and close-range self defense. These…</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/240883">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
@@ -271,22 +277,22 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">3</span><time datetime="2026-12-19">Saturday, Dec 19</time><span class="event-count">3</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/240998">Christmas concert</a>
+            <a class="title" href="/events/christmas-concert-2026-12-19-winkler/">Christmas concert</a>
             <span class="time">7:00 PM · Winkler Bergthaler Mennonite Church, 252 6th Ave., Winkler, Mb.</span>
             <span class="desc">Winkler Men&#x27;s Community choir under the direction of Ray Giesbrecht will be presenting an evening of Christmas music with the offering going to the &#x27;Singin&#x27; in the Grain&#x27; Cdn. Foodgrains Bank project.</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/240998">pembinavalleyonline.com</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242809">Sinj Stunde Low German singing evening</a>
+            <a class="title" href="/events/sinj-stunde-low-german-singing-evening-2026-12-19-plum-coulee/">Sinj Stunde Low German singing evening</a>
             <span class="time">7:00 PM · Redekop Family Centre, Highway 14 - 1 mile west of Plum Coulee, Plum Coulee, Manitoba</span>
             <span class="desc">Come for a time of music, singing, fellowship, coffee and goodie bags for the children</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242809">pembinavalleyonline.com</a>
           </li>
           <li class="day-event" data-category="community">
-            <a class="title" href="https://www.winklerflyers.com/game-center/?game_id=7499">Winkler Flyers vs Selkirk</a>
+            <a class="title" href="/events/winkler-flyers-vs-selkirk-2026-12-19-winkler/">Winkler Flyers vs Selkirk</a>
             <span class="time">7:00 pm CDT · Winkler Centennial Arena</span>
             <span class="desc">Winkler Centennial Arena</span>
-            <span class="source">Winkler Flyers</span>
+            <a class="source" href="https://www.winklerflyers.com/game-center/?game_id=7499">Winkler Flyers</a>
           </li>
         </ul>
       </section>
@@ -294,28 +300,28 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">4</span><time datetime="2026-12-20">Sunday, Dec 20</time><span class="event-count">4</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="family">
-            <a class="title" href="https://morden.ca/public-skating">Free Public Skating</a>
+            <a class="title" href="/events/free-public-skating-2026-12-20-morden/">Free Public Skating</a>
             <span class="time">Sundays 12:15–1:45 PM · Access Event Centre, Morden</span>
             <span class="desc">Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.</span>
-            <span class="source">local_curation</span>
+            <a class="source" href="https://morden.ca/public-skating">local_curation</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242977">Christmas is not fun for Everyone</a>
+            <a class="title" href="/events/christmas-is-not-fun-for-everyone-2026-12-20/">Christmas is not fun for Everyone</a>
             <span class="time">6:00 PM · Buttercup Cafe &amp; Celebration Hall, 21067 Rd 14 N, Stanley, MB</span>
             <span class="desc">The holidays are not joyful for everyone. If you are navigating grief, lonliness, or simply dont celebrate, you dont have to sit with it alone. Bring a tealight, votive or pillar (if possible). Come join, watch the…</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242977">pembinavalleyonline.com</a>
           </li>
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/235779">Public Skating - ICON ARENA - 6:15-7:45pm</a>
+            <a class="title" href="/events/public-skating-icon-arena-6-15-7-45pm-2026-12-20-winkler/">Public Skating - ICON ARENA - 6:15-7:45pm</a>
             <span class="time">6:15 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB</span>
             <span class="desc">⛸️ Free Public Skating at the ICON Arena! Looking for a fun way to spend your Sunday evening? Join us for FREE public skating at the ICON Arena every Sunday from 6:15 PM to 7:45 PM. Bring your family and friends, enjoy…</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/235779">pembinavalleyonline.com</a>
           </li>
           <li class="day-event" data-category="sports">
-            <a class="title" href="https://morden.ca/rec-programs">Ice Programs</a>
+            <a class="title" href="/events/ice-programs-2026-12-20-morden/">Ice Programs</a>
             <span class="time">Access Event Centre, Morden</span>
             <span class="desc">55+ Skate &amp; Stick &amp; Puck (FREE), Parent &amp; Tot (FREE), Morning Skate ($5), Stick &amp; Puck ($5), Homeschool Skate &amp; Stick &amp; Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.</span>
-            <span class="source">local_curation</span>
+            <a class="source" href="https://morden.ca/rec-programs">local_curation</a>
           </li>
         </ul>
       </section>
