@@ -50,7 +50,7 @@
   }
   a { color: var(--gold-2); }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
-  .back-row { margin: 0 0 14px; }
+  .back-row { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .back-main {
     display: inline-flex;
     align-items: center;
@@ -157,6 +157,12 @@
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
   .empty { color: var(--muted); margin: 8px 0; }
+  .facts { margin: 0 0 14px; }
+  .facts div { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  .facts dt { margin: 0; min-width: 5.5rem; font-weight: 800; color: #f59e0b; }
+  .facts dd { margin: 0; color: #e2e8f0; }
+  .event-body { margin: 0 0 14px; color: #e2e8f0; }
+  a.ticket { margin-top: 4px; }
   .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
   .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -230,10 +236,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-30">Wednesday, Dec 30</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/239919">Carman Wellness Connections 5-Pin Bowling</a>
+            <a class="title" href="/events/carman-wellness-connections-5-pin-bowling-2026-12-30-carman/">Carman Wellness Connections 5-Pin Bowling</a>
             <span class="time">2:00 PM · Carman 5-Pin Bowl, 120 Main Street S, Carman, MB</span>
             <span class="desc">December 30, 2026</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/239919">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
@@ -241,10 +247,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-15">Friday, Jan 15</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/239920">Carman Wellness Connections 5-Pin Bowling</a>
+            <a class="title" href="/events/carman-wellness-connections-5-pin-bowling-2027-01-15-carman/">Carman Wellness Connections 5-Pin Bowling</a>
             <span class="time">6:30 PM · Carman 5-Pin Bowl, 120 Main Street S, Carman, MB</span>
             <span class="desc">January 15, 2027</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/239920">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>

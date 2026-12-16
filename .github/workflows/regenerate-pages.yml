@@ -40,6 +40,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
             sitemap.xml \
+            event-slugs.json \
+            events \
             winkler/index.html \
             morden/index.html \
             altona/index.html \
@@ -50,5 +52,5 @@ jobs:
             echo "Pages already current."
             exit 0
           fi
-          git commit -m "auto: regenerate town and weekend pages"
+          git commit -m "auto: regenerate town, weekend, and event pages"
           git push

@@ -50,7 +50,7 @@
   }
   a { color: var(--gold-2); }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
-  .back-row { margin: 0 0 14px; }
+  .back-row { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .back-main {
     display: inline-flex;
     align-items: center;
@@ -157,6 +157,12 @@
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
   .empty { color: var(--muted); margin: 8px 0; }
+  .facts { margin: 0 0 14px; }
+  .facts div { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  .facts dt { margin: 0; min-width: 5.5rem; font-weight: 800; color: #f59e0b; }
+  .facts dd { margin: 0; color: #e2e8f0; }
+  .event-body { margin: 0 0 14px; color: #e2e8f0; }
+  a.ticket { margin-top: 4px; }
   .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
   .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -230,10 +236,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-18">Friday, Dec 18</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-18/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2026-12-18-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2026-12-18/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -241,10 +247,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-23">Wednesday, Dec 23</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242606">Light Has Come - Christmas Program</a>
+            <a class="title" href="/events/light-has-come-christmas-program-2026-12-23-altona/">Light Has Come - Christmas Program</a>
             <span class="time">6:30 PM · The Community Exchange, 116 Main Street, Altona, MB</span>
             <span class="desc">Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242606">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
@@ -252,10 +258,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-24">Thursday, Dec 24</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242607">Light Has Come - Christmas Program</a>
+            <a class="title" href="/events/light-has-come-christmas-program-2026-12-24-altona/">Light Has Come - Christmas Program</a>
             <span class="time">6:30 PM · The Community Exchange, 116 Main Street, Altona, MB</span>
             <span class="desc">Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242607">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
@@ -263,10 +269,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-25">Friday, Dec 25</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/241693">Altona Community Christmas Day Dinner</a>
+            <a class="title" href="/events/altona-community-christmas-day-dinner-2026-12-25-altona/">Altona Community Christmas Day Dinner</a>
             <span class="time">11:22 AM · Rhineland Pioneer Centre, Altona, MB</span>
             <span class="desc">December 25, 2026</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/241693">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
@@ -274,10 +280,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-08">Friday, Jan 8</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-08/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-01-08-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-08/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -285,10 +291,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-15">Friday, Jan 15</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-15/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-01-15-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-15/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -296,10 +302,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-22">Friday, Jan 22</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-22/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-01-22-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-22/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -307,10 +313,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-29">Friday, Jan 29</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-29/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-01-29-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-01-29/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -318,10 +324,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-05">Friday, Feb 5</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-05/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-02-05-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-05/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -329,10 +335,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-12">Friday, Feb 12</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-12/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-02-12-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-12/">South Central Regional Library</a>
           </li>
         </ul>
       </section>
@@ -340,10 +346,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-19">Friday, Feb 19</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event" data-category="community">
-            <a class="title" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/">Altona Story Time</a>
+            <a class="title" href="/events/altona-story-time-2027-02-19-altona/">Altona Story Time</a>
             <span class="time">10:00 AM · Altona Branch</span>
             <span class="desc">Come for stories in the Altona branch on Friday’s @ 10am!</span>
-            <span class="source">South Central Regional Library</span>
+            <a class="source" href="https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-19/">South Central Regional Library</a>
           </li>
         </ul>
       </section>

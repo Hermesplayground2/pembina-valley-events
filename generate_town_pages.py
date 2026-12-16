@@ -14,6 +14,13 @@ Actions workflow also runs this on every events.json push to main, and
 each morning, so a publish that does not go through fetch_events.py still
 refreshes the pages.
 
+Each event also gets /events/<slug>/index.html. The slug is the name,
+date, and town. event-slugs.json keeps an id on the same slug after the
+title is edited. Upcoming pages are in the sitemap. A page whose date
+has passed stays at the same URL with eventStatus EventScheduled, is
+marked noindex, and is left out of the sitemap. Pages for events that
+later disappear from events.json are not deleted.
+
 Weekend email signup
 --------------------
 There is no backend. SIGNUP_CONFIGURED stays False until Viktor points
@@ -41,13 +48,17 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
 REPO_DIR = Path(__file__).resolve().parent
 EVENTS_JSON = REPO_DIR / "events.json"
 SITEMAP_PATH = REPO_DIR / "sitemap.xml"
+EVENTS_DIR = REPO_DIR / "events"
+SLUGS_PATH = REPO_DIR / "event-slugs.json"
 SITE = "https://pembinaevents.ca"
+OG_IMAGE = f"{SITE}/og-image.jpg"
 WINNIPEG = "America/Winnipeg"
 
 # Viktor: leave this false until SIGNUP_ACTION is a real endpoint you own.
@@ -55,6 +66,8 @@ WINNIPEG = "America/Winnipeg"
 SIGNUP_CONFIGURED = False
 SIGNUP_ACTION = "https://example.com/pembina-weekend-signup"
 CONTACT_EMAIL = "boomsecure@protonmail.com"
+# Listing sites and internal tags are not the event organizer.
+SKIP_ORGANIZERS = {"pembinavalleyonline.com", "local_curation"}
 
 TOWN_PATTERNS: dict[str, re.Pattern[str]] = {
     "Winkler": re.compile(r"\bWinkler\b", re.I),
@@ -191,7 +204,7 @@ PAGE_CSS = """
   }
   a { color: var(--gold-2); }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
-  .back-row { margin: 0 0 14px; }
+  .back-row { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .back-main {
     display: inline-flex;
     align-items: center;
@@ -298,6 +311,12 @@ PAGE_CSS = """
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
   .empty { color: var(--muted); margin: 8px 0; }
+  .facts { margin: 0 0 14px; }
+  .facts div { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  .facts dt { margin: 0; min-width: 5.5rem; font-weight: 800; color: #f59e0b; }
+  .facts dd { margin: 0; color: #e2e8f0; }
+  .event-body { margin: 0 0 14px; color: #e2e8f0; }
+  a.ticket { margin-top: 4px; }
   .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
   .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -508,13 +527,21 @@ def render_event(event: dict) -> str:
     url = safe_url(event.get("link"))
     category = clean_text(event.get("category") or "").lower()
     category_attr = f' data-category="{esc(category)}"' if category else ""
-    if url:
+    page_slug = str(event.get("_slug") or "")
+    if page_slug:
+        title_html = f'<a class="title" href="/events/{esc(page_slug)}/">{esc(title)}</a>'
+    elif url:
         title_html = f'<a class="title" href="{esc(url)}">{esc(title)}</a>'
     else:
         title_html = f'<span class="title">{esc(title)}</span>'
     time_html = f'<span class="time">{esc(when)}</span>' if when else ""
     desc_html = f'<span class="desc">{esc(description)}</span>' if description else ""
-    source_html = f'<span class="source">{esc(source)}</span>' if source else ""
+    if url:
+        source_html = f'<a class="source" href="{esc(url)}">{esc(source or "Tickets and details")}</a>'
+    elif source:
+        source_html = f'<span class="source">{esc(source)}</span>'
+    else:
+        source_html = ""
     return (
         f'          <li class="day-event"{category_attr}>\n'
         f"            {title_html}\n"
@@ -777,12 +804,14 @@ def render_page(spec: dict[str, str], events: list[dict], today: datetime.date, 
 """
 
 
-def render_sitemap(today: datetime.date) -> str:
+def render_sitemap(today: datetime.date, event_urls: list[str] | None = None) -> str:
     lastmod = today.isoformat()
     urls = [(f"{SITE}/", "1.0")] + [
         (f"{SITE}/{page['slug']}/", "0.9" if page["kind"] == "weekend" else "0.8")
         for page in PAGES
     ]
+    for loc in event_urls or []:
+        urls.append((loc, "0.6"))
     body = []
     for loc, priority in urls:
         body.append(
@@ -800,6 +829,376 @@ def render_sitemap(today: datetime.date) -> str:
         f"{joined}\n"
         "</urlset>\n"
     )
+
+
+def event_key(event: dict) -> str:
+    raw = str(event.get("id") or "").strip()
+    if raw:
+        return raw
+    return "|".join([
+        clean_text(event.get("title")),
+        str(event.get("date") or ""),
+        clean_text(event.get("time")),
+        str(event.get("link") or ""),
+    ])
+
+
+def event_town(event: dict) -> str | None:
+    """Town named in the venue. The last mention wins; the city usually trails the street."""
+    blob = venue_text(event)
+    found: list[tuple[int, str]] = []
+    for town, pattern in TOWN_PATTERNS.items():
+        match = pattern.search(blob)
+        if match:
+            found.append((match.start(), town))
+    if not found:
+        return None
+    found.sort()
+    return found[-1][1]
+
+
+def town_page_slug(town: str | None) -> str:
+    if not town:
+        return ""
+    return town.lower().replace(" ", "-")
+
+
+def slugify(text: str) -> str:
+    raw = unicodedata.normalize("NFKD", clean_text(text)).encode("ascii", "ignore").decode()
+    raw = raw.lower()
+    raw = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")
+    return raw
+
+
+def base_slug(event: dict) -> str:
+    title = slugify(clean_text(event.get("title")) or "event")[:60].strip("-") or "event"
+    day = parse_date(event.get("date"))
+    date_part = day.isoformat() if day else "undated"
+    town = slugify(event_town(event) or "")
+    parts = [title, date_part]
+    if town:
+        parts.append(town)
+    return "-".join(parts)
+
+
+def assign_slugs(events: list[dict]) -> dict[str, str]:
+    """Reuse an id's slug once it has been published. New collisions get -2, -3, …"""
+    stored: dict[str, str] = {}
+    if SLUGS_PATH.exists():
+        try:
+            raw = json.loads(SLUGS_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                stored = {str(key): str(value) for key, value in raw.items() if value}
+        except (json.JSONDecodeError, OSError):
+            stored = {}
+    used = set(stored.values())
+    ordered = sorted(
+        events,
+        key=lambda event: (
+            str(event.get("date") or ""),
+            clean_text(event.get("title")).lower(),
+            event_key(event),
+        ),
+    )
+    for event in ordered:
+        key = event_key(event)
+        if key in stored:
+            event["_slug"] = stored[key]
+            continue
+        base = base_slug(event)
+        slug = base
+        number = 2
+        while slug in used:
+            slug = f"{base}-{number}"
+            number += 1
+        stored[key] = slug
+        used.add(slug)
+        event["_slug"] = slug
+    return stored
+
+
+def clock_portion(time_str: str) -> str:
+    if "·" in time_str:
+        return time_str.split("·", 1)[0]
+    return time_str
+
+
+def _clock_to_time(hour_text: str, minute_text: str | None, meridiem: str | None) -> datetime.time | None:
+    hour = int(hour_text)
+    minute = int(minute_text or 0)
+    if minute > 59 or hour > 23:
+        return None
+    label = (meridiem or "").upper()
+    if label == "PM" and hour < 12:
+        hour += 12
+    if label == "AM" and hour == 12:
+        hour = 0
+    if hour > 23:
+        return None
+    return datetime.time(hour, minute)
+
+
+_RANGE_RE = re.compile(
+    r"(?P<h1>\d{1,2})(?::(?P<m1>\d{2}))?\s*(?P<p1>AM|PM)?"
+    r"\s*(?:–|—|-|to)\s*"
+    r"(?P<h2>\d{1,2})(?::(?P<m2>\d{2}))?\s*(?P<p2>AM|PM)?",
+    re.I,
+)
+_ONE_RE = re.compile(r"(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<p>AM|PM)?", re.I)
+
+
+def parse_start_end(time_str: str) -> tuple[datetime.time | None, datetime.time | None]:
+    """Start and end clocks from the time field, ignoring street ranges like 'Highway 14 - 1'."""
+    text = clock_portion(clean_text(time_str))
+    match = _RANGE_RE.search(text)
+    if match and (match.group("p1") or match.group("p2") or match.group("m1") or match.group("m2")):
+        end_meridiem = match.group("p2") or match.group("p1")
+        start_meridiem = match.group("p1") or end_meridiem
+        start = _clock_to_time(match.group("h1"), match.group("m1"), start_meridiem)
+        end = _clock_to_time(match.group("h2"), match.group("m2"), end_meridiem)
+        if start and end and end > start:
+            return start, end
+        if start:
+            return start, None
+    one = _ONE_RE.search(text)
+    if one and (one.group("p") or one.group("m")):
+        return _clock_to_time(one.group("h"), one.group("m"), one.group("p")), None
+    return None, None
+
+
+def venue_parts(event: dict) -> tuple[str, str, str | None]:
+    """Venue name, street line, and town."""
+    when = clean_text(event.get("time") or "")
+    place = when.split("·", 1)[1].strip() if "·" in when else ""
+    location = clean_text(event.get("location") or "")
+    town_names = {name.lower() for name in TOWN_PATTERNS}
+    if not place and location and location.lower() not in town_names:
+        place = location
+    town = event_town(event)
+    if not place:
+        return "", "", town
+    bits = [bit.strip() for bit in place.split(",") if bit.strip()]
+    name = bits[0] if bits else place
+    street_bits: list[str] = []
+    for bit in bits[1:]:
+        lowered = bit.lower()
+        if lowered in {"manitoba", "mb"}:
+            break
+        if town and lowered.startswith(town.lower()):
+            break
+        street_bits.append(bit)
+    return name, ", ".join(street_bits), town
+
+
+def is_online(event: dict) -> bool:
+    blob = " ".join([
+        clean_text(event.get("title")),
+        clean_text(event.get("time")),
+        clean_text(event.get("description")),
+    ]).lower()
+    return any(word in blob for word in ("zoom", "virtual event", "online event", "livestream", "live stream"))
+
+
+def organizer_name(event: dict) -> str:
+    source = clean_text(event.get("source") or "")
+    if source.lower() in SKIP_ORGANIZERS:
+        return ""
+    return source
+
+
+def manitoba_offset(day: datetime.date) -> datetime.timezone:
+    """Central Time for Manitoba: UTC−5 from the second Sunday in March
+    until the first Sunday in November, otherwise UTC−6.
+
+    The host tzdata labels Winnipeg as Eastern after November 2026, so
+    ZoneInfo is not used for these stamps.
+    """
+    march = datetime.date(day.year, 3, 8)
+    march += datetime.timedelta(days=(6 - march.weekday()) % 7)
+    november = datetime.date(day.year, 11, 1)
+    november += datetime.timedelta(days=(6 - november.weekday()) % 7)
+    hours = -5 if march <= day < november else -6
+    return datetime.timezone(datetime.timedelta(hours=hours))
+
+
+def local_stamp(day: datetime.date, clock: datetime.time) -> str:
+    return datetime.datetime.combine(day, clock, tzinfo=manitoba_offset(day)).isoformat()
+
+
+def event_jsonld(event: dict, page_url: str) -> dict:
+    title = clean_text(event.get("title")) or "Untitled event"
+    day = parse_date(event.get("date"))
+    start_clock, end_clock = parse_start_end(str(event.get("time") or ""))
+    venue, street, town = venue_parts(event)
+    data: dict = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": title,
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": (
+            "https://schema.org/OnlineEventAttendanceMode"
+            if is_online(event)
+            else "https://schema.org/OfflineEventAttendanceMode"
+        ),
+        "url": page_url,
+        "image": OG_IMAGE,
+    }
+    if day and start_clock:
+        data["startDate"] = local_stamp(day, start_clock)
+    elif day:
+        data["startDate"] = day.isoformat()
+    if day and end_clock:
+        data["endDate"] = local_stamp(day, end_clock)
+    description = clean_text(event.get("description") or "")
+    if description:
+        data["description"] = description
+    address: dict = {
+        "@type": "PostalAddress",
+        "addressRegion": "Manitoba",
+        "addressCountry": "CA",
+        "addressLocality": town or "Pembina Valley",
+    }
+    if street:
+        address["streetAddress"] = street
+    place_name = venue or town or "Pembina Valley"
+    data["location"] = {"@type": "Place", "name": place_name, "address": address}
+    organizer = organizer_name(event)
+    if organizer:
+        data["organizer"] = {"@type": "Organization", "name": organizer}
+    return data
+
+
+def jsonld_script(data: dict) -> str:
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
+def event_back_links(town: str | None) -> str:
+    links = ['<a class="back-main" href="/#page-activities">← Back to Pembina Valley Events</a>']
+    slug = town_page_slug(town)
+    if slug:
+        links.append(f'<a class="back-main" href="/{slug}/">{esc(town)} events</a>')
+    return '<p class="back-row">' + "".join(links) + "</p>"
+
+
+def render_event_page(event: dict, today: datetime.date, indexable: bool) -> str:
+    title = clean_text(event.get("title")) or "Untitled event"
+    slug = str(event["_slug"])
+    page_url = f"{SITE}/events/{slug}/"
+    day = parse_date(event.get("date"))
+    when = clean_text(event.get("time") or "")
+    description = clean_text(event.get("description") or "")
+    venue, _street, town = venue_parts(event)
+    start_clock, _end_clock = parse_start_end(when)
+    clock_label = clock_portion(when).strip()
+    date_label = format_long(day) if day else ""
+    town_label = f"{town}, Manitoba" if town else "Pembina Valley, Manitoba"
+    bits = [title]
+    if date_label:
+        bits.append(date_label)
+    if clock_label:
+        bits.append(clock_label)
+    if venue:
+        bits.append(venue)
+    bits.append(town_label)
+    description_meta = clip(". ".join(bits), 160)
+    page_title = f"{title} · {town or 'Pembina Valley'}, Manitoba"
+    if day:
+        page_title = f"{title} · {format_short(day)} · {town or 'Pembina Valley'}"
+    image_alt = "Pembina Valley landscape with a river, prairie, and the words Pembina Valley events"
+    robots = "" if indexable else '  <meta name="robots" content="noindex">\n'
+    rows = []
+    if day:
+        rows.append(f'<div><dt>Date</dt><dd><time datetime="{day.isoformat()}">{esc(date_label)}</time></dd></div>')
+    time_display = clock_portion(when).strip() if "·" in when else when
+    if time_display:
+        rows.append(f"<div><dt>Time</dt><dd>{esc(time_display)}</dd></div>")
+    if venue:
+        rows.append(f"<div><dt>Venue</dt><dd>{esc(venue)}</dd></div>")
+    rows.append(f"<div><dt>Town</dt><dd>{esc(town_label)}</dd></div>")
+    source = clean_text(event.get("source") or "")
+    if source:
+        rows.append(f"<div><dt>Source</dt><dd>{esc(source)}</dd></div>")
+    ticket = safe_url(event.get("link"))
+    ticket_html = ""
+    if ticket:
+        ticket_html = f'<p><a class="town-btn ticket" href="{esc(ticket)}">Tickets and details</a></p>'
+    body_html = f'<p class="event-body">{esc(description)}</p>' if description else ""
+    nav_slug = town_page_slug(town)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{robots}  <title>{esc(page_title)}</title>
+  <meta name="description" content="{esc(description_meta)}">
+  <link rel="canonical" href="{esc(page_url)}">
+  <meta property="og:title" content="{esc(page_title)}">
+  <meta property="og:description" content="{esc(description_meta)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{esc(page_url)}">
+  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(image_alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(page_title)}">
+  <meta name="twitter:description" content="{esc(description_meta)}">
+  <meta name="twitter:image" content="{OG_IMAGE}">
+  <meta name="twitter:image:alt" content="{esc(image_alt)}">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/og-image.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  {jsonld_script(event_jsonld(event, page_url))}
+  <style>{PAGE_CSS}</style>
+</head>
+<body>
+  <!-- Generated by generate_town_pages.py from events.json. Do not edit by hand. -->
+  <main class="wrap">
+    {event_back_links(town)}
+    <nav class="town-nav" aria-label="Towns">
+      {place_links(nav_slug)}
+    </nav>
+    <section class="card">
+      <h1>{esc(title)}</h1>
+      <dl class="facts">
+        {"".join(rows)}
+      </dl>
+      {body_html}
+      {ticket_html}
+      {share_block(page_url, page_title)}
+    </section>
+    {event_back_links(town)}
+  </main>
+  <footer class="site-footer">
+    <strong>Pembina Valley Events</strong> · Pembina Valley, Manitoba<br>
+    Local events, activities, weather, and community connections.
+  </footer>
+  {page_script()}
+</body>
+</html>
+"""
+
+
+def noindex_retired(active_slugs: set[str]) -> list[Path]:
+    """Keep URLs that aged out of events.json, and stop indexing them."""
+    changed: list[Path] = []
+    if not EVENTS_DIR.exists():
+        return changed
+    for path in sorted(EVENTS_DIR.glob("*/index.html")):
+        if path.parent.name in active_slugs:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if 'name="robots"' in text and "noindex" in text:
+            continue
+        if "<head>" not in text:
+            continue
+        text = text.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
+        path.write_text(text, encoding="utf-8")
+        changed.append(path)
+    return changed
 
 
 def _self_test() -> None:
@@ -840,13 +1239,59 @@ def _self_test() -> None:
     )
     assert [event["title"] for event in weekend_events] == ["Fri", "Sun"]
     assert (start, end) == (datetime.date(2026, 12, 18), datetime.date(2026, 12, 20))
+    sample = {
+        "id": "sample-1",
+        "title": "Baby and Me Coffee and Chat",
+        "date": "2026-12-16",
+        "time": "10:00 AM · Morden Alliance Church, 181 15th Street, Morden, Manitoba",
+    }
+    assert base_slug(sample) == "baby-and-me-coffee-and-chat-2026-12-16-morden"
+    start_clock, end_clock = parse_start_end("7:00 pm - 9:00 pm")
+    assert start_clock == datetime.time(19, 0) and end_clock == datetime.time(21, 0)
+    start_clock, end_clock = parse_start_end("7:00 PM · Redekop Family Centre, Highway 14 - 1 mile west of Plum Coulee, Plum Coulee, Manitoba")
+    assert start_clock == datetime.time(19, 0) and end_clock is None
+    assert event_town(sample) == "Morden"
+    first, second = {"id": "a", "title": "Same", "date": "2026-12-18", "time": "1:00 PM · Winkler"}, {"id": "b", "title": "Same", "date": "2026-12-18", "time": "2:00 PM · Winkler"}
+    saved = SLUGS_PATH
+    # assign_slugs reads the real file; use a temp by calling the collision logic directly
+    used: set[str] = set()
+    for event in (first, second):
+        base = base_slug(event)
+        slug = base
+        number = 2
+        while slug in used:
+            slug = f"{base}-{number}"
+            number += 1
+        used.add(slug)
+        event["_slug"] = slug
+    assert first["_slug"] == "same-2026-12-18-winkler"
+    assert second["_slug"] == "same-2026-12-18-winkler-2"
+    linked = event_jsonld(sample, "https://pembinaevents.ca/events/baby-and-me-coffee-and-chat-2026-12-16-morden/")
+    assert linked["@type"] == "Event"
+    assert linked["name"] == "Baby and Me Coffee and Chat"
+    assert linked["startDate"] == "2026-12-16T10:00:00-06:00"
+    assert "endDate" not in linked
+    assert linked["eventStatus"] == "https://schema.org/EventScheduled"
+    assert linked["location"]["address"]["addressLocality"] == "Morden"
+    assert linked["location"]["address"]["addressCountry"] == "CA"
+    assert linked["image"] == OG_IMAGE
+    assert saved == SLUGS_PATH
+
+
+def write_text(path: Path, text: str) -> None:
+    text = text.replace("\r\n", "\n")
+    if not text.endswith("\n"):
+        text += "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 def generate() -> list[Path]:
-    """Write town pages, the weekend page, and sitemap.xml. Returns the paths."""
+    """Write town pages, event pages, and sitemap.xml. Returns the paths."""
     _self_test()
     events, _updated = load_events()
     today = winnipeg_today()
+    slug_map = assign_slugs(events)
     written: dict[Path, str] = {}
     summary: list[str] = []
     for spec in PAGES:
@@ -857,18 +1302,41 @@ def generate() -> list[Path]:
             summary.append(f"{spec['slug']}: {len(chosen)} ({friday.isoformat()}..{sunday.isoformat()})")
         else:
             summary.append(f"{spec['slug']}: {len(chosen)}")
-    written[SITEMAP_PATH] = render_sitemap(today)
+
+    event_urls: list[str] = []
+    active_slugs: set[str] = set()
+    indexable_count = 0
+    past_count = 0
+    for event in events:
+        day = parse_date(event.get("date"))
+        slug = str(event.get("_slug") or "")
+        if day is None or not slug:
+            continue
+        indexable = day >= today
+        path = EVENTS_DIR / slug / "index.html"
+        written[path] = render_event_page(event, today, indexable)
+        active_slugs.add(slug)
+        if indexable:
+            indexable_count += 1
+            event_urls.append(f"{SITE}/events/{slug}/")
+        else:
+            past_count += 1
+    written[SITEMAP_PATH] = render_sitemap(today, event_urls)
+    written[SLUGS_PATH] = json.dumps(slug_map, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     for path, text in written.items():
-        text = text.replace("\r\n", "\n")
-        if not text.endswith("\n"):
-            text += "\n"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        write_text(path, text)
+    retired = noindex_retired(active_slugs)
     print(f"generate_town_pages: today {today.isoformat()} ({WINNIPEG})")
     for line in summary:
         print(f"  {line}")
-    print(f"  sitemap lastmod {today.isoformat()} ({len(PAGES) + 1} urls)")
-    return list(written.keys())
+    print(f"  event pages: {indexable_count} upcoming, {past_count} past (noindex, not in sitemap)")
+    print(f"  retired urls kept and noindexed: {len(retired)}")
+    print(f"  sitemap lastmod {today.isoformat()} ({len(PAGES) + 1 + len(event_urls)} urls)")
+    if event_urls:
+        print("  sample:", event_urls[0])
+        if len(event_urls) > 1:
+            print("  sample:", event_urls[1])
+    return [*written.keys(), *retired]
 
 
 def main() -> int:

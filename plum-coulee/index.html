@@ -50,7 +50,7 @@
   }
   a { color: var(--gold-2); }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
-  .back-row { margin: 0 0 14px; }
+  .back-row { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .back-main {
     display: inline-flex;
     align-items: center;
@@ -157,6 +157,12 @@
   .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
   .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
   .empty { color: var(--muted); margin: 8px 0; }
+  .facts { margin: 0 0 14px; }
+  .facts div { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  .facts dt { margin: 0; min-width: 5.5rem; font-weight: 800; color: #f59e0b; }
+  .facts dd { margin: 0; color: #e2e8f0; }
+  .event-body { margin: 0 0 14px; color: #e2e8f0; }
+  a.ticket { margin-top: 4px; }
   .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
   .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -230,10 +236,10 @@
         <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-19">Saturday, Dec 19</time><span class="event-count">1</span></h2>
         <ul class="event-list">
           <li class="day-event">
-            <a class="title" href="https://www.pembinavalleyonline.com/events/242809">Sinj Stunde Low German singing evening</a>
+            <a class="title" href="/events/sinj-stunde-low-german-singing-evening-2026-12-19-plum-coulee/">Sinj Stunde Low German singing evening</a>
             <span class="time">7:00 PM · Redekop Family Centre, Highway 14 - 1 mile west of Plum Coulee, Plum Coulee, Manitoba</span>
             <span class="desc">Come for a time of music, singing, fellowship, coffee and goodie bags for the children</span>
-            <span class="source">pembinavalleyonline.com</span>
+            <a class="source" href="https://www.pembinavalleyonline.com/events/242809">pembinavalleyonline.com</a>
           </li>
         </ul>
       </section>
