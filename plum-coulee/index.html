@@ -29,137 +29,136 @@
     --bg: #0b1220;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    --accent: #f59e0b;
     --gold: #f59e0b;
     --gold-2: #fbbf24;
     --navy: #0f172a;
     --line: rgba(255,255,255,0.1);
+    --radius: 20px;
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font);
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--gold-2); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px; }
-  .site-header {
-    background: var(--navy);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 18px 0 14px;
-  }
-  .brand {
-    display: inline-block;
-    color: var(--gold);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    font-size: 1.05rem;
-  }
-  .brand:hover { color: var(--gold-2); }
-  .places {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .places a {
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
+  .back-row { margin: 0 0 14px; }
+  .back-main {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #e2e8f0;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: #f8fafc;
-    border: 1px solid rgba(245,158,11,0.45);
-    background: transparent;
   }
-  .places a:hover { background: rgba(245,158,11,0.16); color: var(--gold-2); }
-  .places a[aria-current="page"] {
-    background: #1e3a8a;
-    color: var(--gold);
-    border-color: #1e3a8a;
+  .back-main:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-color: rgba(255,255,255,0.25);
   }
-  .banner {
-    display: block;
-    width: 100%;
-    height: 168px;
-    object-fit: cover;
-    object-position: center 42%;
-    border-radius: 18px;
-    margin: 22px 0 8px;
-    border: 1px solid var(--line);
-  }
-  h1 {
-    font-size: clamp(1.7rem, 4vw, 2.35rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin: 18px 0 10px;
-    color: #f8fafc;
-  }
-  .intro { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 8px; }
-  .window, .updated { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
-  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
-  .share-btn, .signup button {
+  .town-nav { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 16px; }
+  .town-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 8px 14px;
+    padding: 4px 10px;
+    margin: 0 4px 4px 0;
     border-radius: 999px;
-    border: 1px solid rgba(0,0,0,0.06);
-    background: var(--gold);
-    color: #1e3a8a;
-    font: inherit;
-    font-weight: 800;
-    font-size: 0.92rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .share-btn:hover, .signup button:hover { background: var(--gold-2); }
-  [hidden] { display: none !important; }
-  .day { margin: 0 0 22px; }
-  .day h2 {
-    font-size: 1.05rem;
-    color: var(--gold-2);
-    margin: 0 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--line);
-  }
-  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .event {
+  .town-btn:hover { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #f59e0b; }
+  .town-btn.active { background: #f59e0b; color: #0b1220; border-color: #f59e0b; font-weight: 700; }
+  .card {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 14px 16px;
-  }
-  .event h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
-  .event h3 a { color: #f8fafc; text-decoration: none; }
-  .event h3 a:hover { color: var(--gold-2); text-decoration: underline; }
-  .meta { margin: 0; color: #e2e8f0; }
-  .desc { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
-  .source { margin: 6px 0 0; color: #64748b; font-size: 0.8rem; }
-  .empty {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    color: #cbd5e1;
-  }
-  .signup {
-    margin: 28px 0 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
     padding: 18px;
-    border-radius: 18px;
-    background: #0f172a;
-    border: 1px solid rgba(245,158,11,0.28);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+    margin-bottom: 18px;
   }
-  .signup h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--gold-2); }
-  .signup p { margin: 0 0 12px; color: #cbd5e1; }
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    color: #f59e0b;
+  }
+  .intro, .window { color: #e2e8f0; font-size: 0.95rem; margin: 0 0 8px; }
+  .window { color: var(--muted); }
+  .share { display: flex; flex-wrap: wrap; margin: 12px 0 16px; }
+  .share .town-btn { min-height: 36px; padding: 8px 12px; font-size: 0.82rem; }
+  [hidden] { display: none !important; }
+  .day-section { margin-bottom: 14px; }
+  .day-header time { flex: 1; text-align: center; }
+  .day-pad { visibility: hidden; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .event-count {
+    background: var(--accent);
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 10px;
+    flex-shrink: 0;
+  }
+  .event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .day-event {
+    border-radius: 999px;
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+    color: #e2e8f0;
+    text-align: center;
+  }
+  .day-event .title { font-weight: 900; font-size: 1rem; display: block; margin: 0 auto 4px; color: inherit; text-decoration: none; }
+  .day-event .title:hover { text-decoration: underline; }
+  .day-event .time { color: inherit; opacity: 0.85; font-size: 0.82rem; display: block; }
+  .day-event .desc, .day-event .source { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 500; margin-top: 6px; }
+  .day-event[data-category="community"] { border-left: 4px solid #3b82f6; color: #3b82f6; }
+  .day-event[data-category="family"] { border-left: 4px solid #a855f7; color: #a855f7; }
+  .day-event[data-category="sports"] { border-left: 4px solid #10b981; color: #10b981; }
+  .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
+  .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
+  .empty { color: var(--muted); margin: 8px 0; }
+  .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
+  .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .signup label { font-weight: 700; }
   .signup input[type="email"] {
@@ -173,59 +172,74 @@
     padding: 10px 14px;
     width: min(100%, 280px);
   }
-  .signup-status { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+  .signup button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #f59e0b;
+    background: #f59e0b;
+    color: #0b1220;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .signup button:hover { background: #fbbf24; }
+  .signup-status { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
   .site-footer {
-    margin-top: 28px;
-    padding: 22px 0 32px;
     text-align: center;
-    color: #cbd5e1;
-    background: var(--navy);
+    padding: 28px 18px;
+    color: #ffffff;
+    font-size: 0.92rem;
+    margin-top: 18px;
+    background: #0f172a;
     border-top: 1px solid rgba(255,255,255,0.08);
   }
-  .site-footer a { font-weight: 700; text-decoration: none; }
+  .site-footer a { color: #fbbf24; font-weight: 700; text-decoration: none; }
   .site-footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
   <!-- Generated by generate_town_pages.py from events.json. Do not edit by hand. -->
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Pembina Valley Events</a>
-      <nav class="places" aria-label="Places">
-        <a href="/">Home</a>
-        <a href="/winkler/">Winkler</a>
-        <a href="/morden/">Morden</a>
-        <a href="/altona/">Altona</a>
-        <a href="/carman/">Carman</a>
-        <a href="/plum-coulee/" aria-current="page">Plum Coulee</a>
-        <a href="/this-weekend/">This weekend</a>
-      </nav>
-    </div>
-  </header>
   <main class="wrap">
-    <img class="banner" src="/og-image.jpg" width="1200" height="630" alt="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
-    <h1>Events in Plum Coulee</h1>
-    <p class="intro">Plum Coulee is smaller, so this list is short on purpose. When a venue in Plum Coulee is on the Pembina Valley calendar, the upcoming date appears here the same day.</p>
-    
-    <p class="window">1 upcoming event.</p>
-        <div class="share" role="group" aria-label="Share this page">
-      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Fplum-coulee%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Fplum-coulee%2F&amp;text=Plum%20Coulee%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
-      <button type="button" class="share-btn" data-share="copy" data-url="https://pembinaevents.ca/plum-coulee/">Copy link</button>
-      <button type="button" class="share-btn" data-share="native" data-url="https://pembinaevents.ca/plum-coulee/" data-text="Plum Coulee Events · Pembina Valley, Manitoba" hidden>Share</button>
+    <p class="back-row"><a class="back-main" href="/#page-activities">← Back to Pembina Valley Events</a></p>
+    <nav class="town-nav" aria-label="Towns">
+      <a href="/this-weekend/" class="town-btn">This weekend</a>
+        <a href="/winkler/" class="town-btn">Winkler</a>
+        <a href="/morden/" class="town-btn">Morden</a>
+        <a href="/altona/" class="town-btn">Altona</a>
+        <a href="/carman/" class="town-btn">Carman</a>
+        <a href="/plum-coulee/" class="town-btn active" aria-current="page">Plum Coulee</a>
+    </nav>
+    <section class="card">
+      <h1>Events in Plum Coulee</h1>
+      <p class="intro">Plum Coulee is smaller, so this list is short on purpose. When a venue in Plum Coulee is on the Pembina Valley calendar, the upcoming date appears here the same day.</p>
+      
+      <p class="window">1 upcoming event.</p>
+          <div class="share" role="group" aria-label="Share this page">
+      <a class="town-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Fplum-coulee%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="town-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Fplum-coulee%2F&amp;text=Plum%20Coulee%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
+      <button type="button" class="town-btn" data-share="copy" data-url="https://pembinaevents.ca/plum-coulee/">Copy link</button>
+      <button type="button" class="town-btn" data-share="native" data-url="https://pembinaevents.ca/plum-coulee/" data-text="Plum Coulee Events · Pembina Valley, Manitoba" hidden>Share</button>
     </div>
-          <section class="day">
-        <h2>Saturday, December 19, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242809">Sinj Stunde Low German singing evening</a></h3>
-          <p class="meta">7:00 PM · Redekop Family Centre, Highway 14 - 1 mile west of Plum Coulee, Plum Coulee, Manitoba</p>
-          <p class="desc">Come for a time of music, singing, fellowship, coffee and goodie bags for the children</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+            <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-19">Saturday, Dec 19</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242809">Sinj Stunde Low German singing evening</a>
+            <span class="time">7:00 PM · Redekop Family Centre, Highway 14 - 1 mile west of Plum Coulee, Plum Coulee, Manitoba</span>
+            <span class="desc">Come for a time of music, singing, fellowship, coffee and goodie bags for the children</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-        <section class="signup" id="weekend-email" aria-labelledby="signup-heading">
+      <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+    </section>
+        <section class="card signup" id="weekend-email" aria-labelledby="signup-heading">
       <h2 id="signup-heading">This weekend by email</h2>
       <p>A weekly note of what's on Friday through Sunday in the Pembina Valley.</p>
       <!-- SIGNUP PLACEHOLDER: https://example.com/pembina-weekend-signup
@@ -240,12 +254,11 @@
       </form>
       <p class="signup-status" id="signup-status" role="status">Signups are coming soon. Sending your address opens an email to the site owner so you can ask to be added. Nothing is stored by this page.</p>
     </section>
-    <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+    <p class="back-row"><a class="back-main" href="/#page-activities">← Back to Pembina Valley Events</a></p>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <p><a href="/">Pembina Valley Events</a> · Pembina Valley, Manitoba</p>
-    </div>
+    <strong>Pembina Valley Events</strong> · Pembina Valley, Manitoba<br>
+    Local events, activities, weather, and community connections.
   </footer>
   <script>
 (function () {

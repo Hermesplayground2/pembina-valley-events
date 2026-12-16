@@ -129,42 +129,18 @@
     font-size: 1rem;
     font-weight: 600;
   }
-  .place-nav { margin-top: 10px; }
-  .place-nav .nav-link {
-    background: transparent;
-    color: #f8fafc;
-    border: 1px solid rgba(245,158,11,0.45);
-  }
-  .place-nav .nav-link:hover { background: rgba(245,158,11,0.16); color: #fbbf24; }
-  .town-page-links {
-    margin: 10px 0 0;
-    font-size: 0.92rem;
-    line-height: 1.7;
-  }
-  .town-page-links a {
-    color: #fbbf24;
-    font-weight: 700;
-    text-decoration: none;
+  .week-title-link { color: #f59e0b; text-decoration: none; }
+  .week-title-link:hover { text-decoration: underline; }
+  .see-all-town {
     display: inline-block;
-    padding: 6px 2px;
-  }
-  .town-page-links a:hover { text-decoration: underline; }
-  .footer-places {
-    margin: 12px auto 4px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    justify-content: center;
-  }
-  .footer-places a {
-    color: #fbbf24;
-    font-weight: 700;
+    margin-top: 12px;
+    color: #f59e0b;
+    font-weight: 800;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+    font-size: 0.95rem;
   }
-  .footer-places a:hover { text-decoration: underline; }
+  .see-all-town:hover { text-decoration: underline; }
+  .see-all-town[hidden] { display: none; }
   nav {
     background: rgba(15, 23, 42, 0.82);
     padding: 14px 18px;
@@ -363,9 +339,26 @@
   }
   .export-btn:hover { background: #1e3a8a; }
   /* Town filter buttons */
-  .town-btn { transition: all 0.2s ease; }
-  .town-btn:hover { background: rgba(245, 158, 11, 0.15) !important; border-color: #f59e0b !important; color: #f59e0b !important; }
-  .town-btn.active { background: #f59e0b !important; color: #0b1220 !important; border-color: #f59e0b !important; font-weight: 700; }
+  .town-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    margin: 0 4px 4px 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .town-btn:hover { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #f59e0b; }
+  .town-btn.active { background: #f59e0b; color: #0b1220; border-color: #f59e0b; font-weight: 700; }
   /* Last updated styling */
   #last-updated { color: #64748b; }
   .event-date {
@@ -1344,14 +1337,6 @@
     <a href="#page-bargains" class="nav-link" data-page="bargains">Bargains</a>
 <a href="#page-contact" class="nav-link" data-page="contact">Contact</a>
   </div>
-  <div class="nav-inner place-nav">
-    <a href="/this-weekend/" class="nav-link">This Weekend</a>
-    <a href="/winkler/" class="nav-link">Winkler</a>
-    <a href="/morden/" class="nav-link">Morden</a>
-    <a href="/altona/" class="nav-link">Altona</a>
-    <a href="/carman/" class="nav-link">Carman</a>
-    <a href="/plum-coulee/" class="nav-link">Plum Coulee</a>
-  </div>
 </nav>
 
 <div id="js-error-banner" style="display:none;position:fixed;top:0;left:0;right:0;background:#ef4444;color:#fff;padding:10px;z-index:9999;font-weight:700;">Site error — please refresh or open browser console for details.</div>
@@ -1558,16 +1543,16 @@
 
     <section class="section">
       <div class="card card-landscape-calendar">
-        <h2 style="color:#f59e0b;">📅 This Week's Events</h2>
+        <h2 style="color:#f59e0b;"><a class="week-title-link" href="/this-weekend/">📅 This Week's Events →</a></h2>
         <div style="margin-bottom:8px;">
-          <button class="town-btn active" data-town="all" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">All</button>
-          <button class="town-btn" data-town="Winkler" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Winkler</button>
-          <button class="town-btn" data-town="Morden" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Morden</button>
-          <button class="town-btn" data-town="Altona" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;margin-right:4px;">Altona</button>
-          <button class="town-btn" data-town="Carman" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:0.75rem;cursor:pointer;">Carman</button>
+          <button class="town-btn active" data-town="all" type="button">All</button>
+          <button class="town-btn" data-town="Winkler" type="button">Winkler</button>
+          <button class="town-btn" data-town="Morden" type="button">Morden</button>
+          <button class="town-btn" data-town="Altona" type="button">Altona</button>
+          <button class="town-btn" data-town="Carman" type="button">Carman</button>
         </div>
-        <p class="town-page-links">Town pages: <a href="/winkler/">Winkler</a> · <a href="/morden/">Morden</a> · <a href="/altona/">Altona</a> · <a href="/carman/">Carman</a> · <a href="/plum-coulee/">Plum Coulee</a> · <a href="/this-weekend/">This weekend</a></p>
         <div id="daily-events"></div>
+        <a id="open-town-page" class="see-all-town" hidden href="/winkler/">See all Winkler events →</a>
       </div>
     </section>
 
@@ -1624,7 +1609,14 @@
     <section class="section">
       <div class="card card-landscape-calendar">
         <h2 style="color:#f59e0b;">📅 Activities</h2>
-        <div class="spacer"></div>
+        <p class="muted">Open a town's full list, or browse every date below.</p>
+        <div class="town-nav" style="margin:10px 0 14px;">
+          <a class="town-btn" href="/winkler/">Winkler</a>
+          <a class="town-btn" href="/morden/">Morden</a>
+          <a class="town-btn" href="/altona/">Altona</a>
+          <a class="town-btn" href="/carman/">Carman</a>
+          <a class="town-btn" href="/plum-coulee/">Plum Coulee</a>
+        </div>
         <div id="act-days"></div>
       </div>
       <div class="cta-row" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
@@ -2160,14 +2152,6 @@
 <footer>
   <strong>Pembina Valley Events</strong> · Pembina Valley, Manitoba<br>
   Local events, activities, weather, and community connections.<br>
-  <nav class="footer-places" aria-label="Towns">
-    <a href="/this-weekend/">This weekend</a>
-    <a href="/winkler/">Winkler</a>
-    <a href="/morden/">Morden</a>
-    <a href="/altona/">Altona</a>
-    <a href="/carman/">Carman</a>
-    <a href="/plum-coulee/">Plum Coulee</a>
-  </nav>
   <a class="footer-support" href="#page-fundraiser" data-page="fundraiser">☕️ appreatiating this site - maybe want to buy me a coffe</a>
 </footer>
 
@@ -2190,6 +2174,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=1794432016"></script>
+<script src="/app.js?v=1794432022"></script>
 </body>
 </html>

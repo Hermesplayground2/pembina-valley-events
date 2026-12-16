@@ -287,6 +287,18 @@ function combineDateTime(dateStr, timeStr) {
     if (!upcoming.length) {
       body.innerHTML = '<div class="muted" style="padding:10px;">No events in the next 6 days.</div>';
     }
+
+    const openTown = document.getElementById('open-town-page');
+    if (openTown) {
+      if (selectedTown && selectedTown !== 'all') {
+        const slug = String(selectedTown).toLowerCase().replace(/\s+/g, '-');
+        openTown.hidden = false;
+        openTown.setAttribute('href', '/' + slug + '/');
+        openTown.textContent = 'See all ' + selectedTown + ' events →';
+      } else {
+        openTown.hidden = true;
+      }
+    }
   }
   function buildActivityWeek() {
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1274,15 +1286,14 @@ function combineDateTime(dateStr, timeStr) {
 
   // Town filter button delegation
   document.addEventListener('click', (e) => {
-    if (e.target.classList.contains('town-btn')) {
-      const town = e.target.dataset.town;
-      window._selectedTown = town;
-      // Update active state
-      document.querySelectorAll('.town-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.town === town);
-      });
-      buildUpcoming();
-    }
+    const btn = e.target.closest('button.town-btn');
+    if (!btn) return;
+    const town = btn.dataset.town;
+    window._selectedTown = town;
+    document.querySelectorAll('button.town-btn').forEach(item => {
+      item.classList.toggle('active', item.dataset.town === town);
+    });
+    buildUpcoming();
   });
 
   // Search bar wiring

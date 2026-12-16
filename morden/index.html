@@ -29,137 +29,136 @@
     --bg: #0b1220;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    --accent: #f59e0b;
     --gold: #f59e0b;
     --gold-2: #fbbf24;
     --navy: #0f172a;
     --line: rgba(255,255,255,0.1);
+    --radius: 20px;
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font);
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--gold-2); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px; }
-  .site-header {
-    background: var(--navy);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 18px 0 14px;
-  }
-  .brand {
-    display: inline-block;
-    color: var(--gold);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    font-size: 1.05rem;
-  }
-  .brand:hover { color: var(--gold-2); }
-  .places {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .places a {
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 8px; }
+  .back-row { margin: 0 0 14px; }
+  .back-main {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #e2e8f0;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: #f8fafc;
-    border: 1px solid rgba(245,158,11,0.45);
-    background: transparent;
   }
-  .places a:hover { background: rgba(245,158,11,0.16); color: var(--gold-2); }
-  .places a[aria-current="page"] {
-    background: #1e3a8a;
-    color: var(--gold);
-    border-color: #1e3a8a;
+  .back-main:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-color: rgba(255,255,255,0.25);
   }
-  .banner {
-    display: block;
-    width: 100%;
-    height: 168px;
-    object-fit: cover;
-    object-position: center 42%;
-    border-radius: 18px;
-    margin: 22px 0 8px;
-    border: 1px solid var(--line);
-  }
-  h1 {
-    font-size: clamp(1.7rem, 4vw, 2.35rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin: 18px 0 10px;
-    color: #f8fafc;
-  }
-  .intro { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 8px; }
-  .window, .updated { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
-  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
-  .share-btn, .signup button {
+  .town-nav { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 16px; }
+  .town-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 8px 14px;
+    padding: 4px 10px;
+    margin: 0 4px 4px 0;
     border-radius: 999px;
-    border: 1px solid rgba(0,0,0,0.06);
-    background: var(--gold);
-    color: #1e3a8a;
-    font: inherit;
-    font-weight: 800;
-    font-size: 0.92rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .share-btn:hover, .signup button:hover { background: var(--gold-2); }
-  [hidden] { display: none !important; }
-  .day { margin: 0 0 22px; }
-  .day h2 {
-    font-size: 1.05rem;
-    color: var(--gold-2);
-    margin: 0 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--line);
-  }
-  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .event {
+  .town-btn:hover { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #f59e0b; }
+  .town-btn.active { background: #f59e0b; color: #0b1220; border-color: #f59e0b; font-weight: 700; }
+  .card {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 14px 16px;
-  }
-  .event h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
-  .event h3 a { color: #f8fafc; text-decoration: none; }
-  .event h3 a:hover { color: var(--gold-2); text-decoration: underline; }
-  .meta { margin: 0; color: #e2e8f0; }
-  .desc { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
-  .source { margin: 6px 0 0; color: #64748b; font-size: 0.8rem; }
-  .empty {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    color: #cbd5e1;
-  }
-  .signup {
-    margin: 28px 0 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
     padding: 18px;
-    border-radius: 18px;
-    background: #0f172a;
-    border: 1px solid rgba(245,158,11,0.28);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+    margin-bottom: 18px;
   }
-  .signup h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--gold-2); }
-  .signup p { margin: 0 0 12px; color: #cbd5e1; }
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    color: #f59e0b;
+  }
+  .intro, .window { color: #e2e8f0; font-size: 0.95rem; margin: 0 0 8px; }
+  .window { color: var(--muted); }
+  .share { display: flex; flex-wrap: wrap; margin: 12px 0 16px; }
+  .share .town-btn { min-height: 36px; padding: 8px 12px; font-size: 0.82rem; }
+  [hidden] { display: none !important; }
+  .day-section { margin-bottom: 14px; }
+  .day-header time { flex: 1; text-align: center; }
+  .day-pad { visibility: hidden; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .event-count {
+    background: var(--accent);
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 10px;
+    flex-shrink: 0;
+  }
+  .event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .day-event {
+    border-radius: 999px;
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+    color: #e2e8f0;
+    text-align: center;
+  }
+  .day-event .title { font-weight: 900; font-size: 1rem; display: block; margin: 0 auto 4px; color: inherit; text-decoration: none; }
+  .day-event .title:hover { text-decoration: underline; }
+  .day-event .time { color: inherit; opacity: 0.85; font-size: 0.82rem; display: block; }
+  .day-event .desc, .day-event .source { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 500; margin-top: 6px; }
+  .day-event[data-category="community"] { border-left: 4px solid #3b82f6; color: #3b82f6; }
+  .day-event[data-category="family"] { border-left: 4px solid #a855f7; color: #a855f7; }
+  .day-event[data-category="sports"] { border-left: 4px solid #10b981; color: #10b981; }
+  .day-event[data-category="outdoors"] { border-left: 4px solid #14b8a6; color: #14b8a6; }
+  .day-event[data-category="faith"] { border-left: 4px solid #a855f7; color: #a855f7; }
+  .empty { color: var(--muted); margin: 8px 0; }
+  .signup h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #f59e0b; }
+  .signup p { margin: 0 0 12px; color: #e2e8f0; }
   .signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .signup label { font-weight: 700; }
   .signup input[type="email"] {
@@ -173,403 +172,418 @@
     padding: 10px 14px;
     width: min(100%, 280px);
   }
-  .signup-status { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+  .signup button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #f59e0b;
+    background: #f59e0b;
+    color: #0b1220;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .signup button:hover { background: #fbbf24; }
+  .signup-status { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
   .site-footer {
-    margin-top: 28px;
-    padding: 22px 0 32px;
     text-align: center;
-    color: #cbd5e1;
-    background: var(--navy);
+    padding: 28px 18px;
+    color: #ffffff;
+    font-size: 0.92rem;
+    margin-top: 18px;
+    background: #0f172a;
     border-top: 1px solid rgba(255,255,255,0.08);
   }
-  .site-footer a { font-weight: 700; text-decoration: none; }
+  .site-footer a { color: #fbbf24; font-weight: 700; text-decoration: none; }
   .site-footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
   <!-- Generated by generate_town_pages.py from events.json. Do not edit by hand. -->
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Pembina Valley Events</a>
-      <nav class="places" aria-label="Places">
-        <a href="/">Home</a>
-        <a href="/winkler/">Winkler</a>
-        <a href="/morden/" aria-current="page">Morden</a>
-        <a href="/altona/">Altona</a>
-        <a href="/carman/">Carman</a>
-        <a href="/plum-coulee/">Plum Coulee</a>
-        <a href="/this-weekend/">This weekend</a>
-      </nav>
-    </div>
-  </header>
   <main class="wrap">
-    <img class="banner" src="/og-image.jpg" width="1200" height="630" alt="Pembina Valley landscape with a river, prairie, and the words Pembina Valley events">
-    <h1>Events in Morden</h1>
-    <p class="intro">Morden&#x27;s calendar covers the Access Event Centre, school gyms, and local halls. These are the upcoming events that name Morden in the venue, refreshed every day from the Pembina Valley list.</p>
-    
-    <p class="window">40 upcoming events.</p>
-        <div class="share" role="group" aria-label="Share this page">
-      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Fmorden%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Fmorden%2F&amp;text=Morden%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
-      <button type="button" class="share-btn" data-share="copy" data-url="https://pembinaevents.ca/morden/">Copy link</button>
-      <button type="button" class="share-btn" data-share="native" data-url="https://pembinaevents.ca/morden/" data-text="Morden Events · Pembina Valley, Manitoba" hidden>Share</button>
+    <p class="back-row"><a class="back-main" href="/#page-activities">← Back to Pembina Valley Events</a></p>
+    <nav class="town-nav" aria-label="Towns">
+      <a href="/this-weekend/" class="town-btn">This weekend</a>
+        <a href="/winkler/" class="town-btn">Winkler</a>
+        <a href="/morden/" class="town-btn active" aria-current="page">Morden</a>
+        <a href="/altona/" class="town-btn">Altona</a>
+        <a href="/carman/" class="town-btn">Carman</a>
+        <a href="/plum-coulee/" class="town-btn">Plum Coulee</a>
+    </nav>
+    <section class="card">
+      <h1>Events in Morden</h1>
+      <p class="intro">Morden&#x27;s calendar covers the Access Event Centre, school gyms, and local halls. These are the upcoming events that name Morden in the venue, refreshed every day from the Pembina Valley list.</p>
+      
+      <p class="window">40 upcoming events.</p>
+          <div class="share" role="group" aria-label="Share this page">
+      <a class="town-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpembinaevents.ca%2Fmorden%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="town-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpembinaevents.ca%2Fmorden%2F&amp;text=Morden%20Events%20%C2%B7%20Pembina%20Valley%2C%20Manitoba" target="_blank" rel="noopener noreferrer">X</a>
+      <button type="button" class="town-btn" data-share="copy" data-url="https://pembinaevents.ca/morden/">Copy link</button>
+      <button type="button" class="town-btn" data-share="native" data-url="https://pembinaevents.ca/morden/" data-text="Morden Events · Pembina Valley, Manitoba" hidden>Share</button>
     </div>
-          <section class="day">
-        <h2>Wednesday, December 16, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://morden.ca/rec">Pickleball</a></h3>
-          <p class="meta">Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM &amp; 7:00–10:00 PM · Access Event Centre Community Hall, Morden</p>
-          <p class="desc">Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://morden.ca/rec">Table Tennis</a></h3>
-          <p class="meta">Wednesdays 7–9 PM · Access Event Centre, Morden</p>
-          <p class="desc">Casual recreational table tennis, all ages and skill levels. Season runs October 2026 – April 2027. No instruction. Reduced season rate or $3 drop-in.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://morden.ca/rec">12+ Basketball</a></h3>
-          <p class="meta">Wednesdays 9–10 PM (Oct–Nov), 8–10 PM (Dec–June) · École Morden Middle School</p>
-          <p class="desc">Drop-in basketball for ages 12+. Reduced season rate or $3 drop-in.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/236651">Baby and Me Coffee and Chat</a></h3>
-          <p class="meta">10:00 AM · Morden Alliance Church, 181 15th Street, Morden, Manitoba</p>
-          <p class="desc">A drop-in program for parents with babies aged 0-2 (2-3 year old siblings are welcome) Morden Alliance Church in the upstairs nursery. Connect with other parents and bring your little one for a casual drop-in coffee and…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242791">Come &amp; Go Christmas Coffee</a></h3>
-          <p class="meta">12:00 PM · Carrie Hiebert, MLA Morden - Winkler Constituency Office, 367-4th Street, Winkler, R6W 0M5</p>
-          <p class="desc">Annual MLA Christmas Coffee Join me for my annual MLA Christmas Coffee on December 16th from 12:00 PM to 3:00 PM at my office in Winkler. Stop in anytime to enjoy a coffee, connect with your neighbours, and celebrate…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/240710">Intro to Freestyle Wrestling</a></h3>
-          <p class="meta">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</p>
-          <p class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/241568">Morden Area Foundation Annual Meeting and Grant Awards Night</a></h3>
-          <p class="meta">7:00 PM · Morden Legion Hall, 285 North Railway, Morden, Mb</p>
-          <p class="desc">Morden Area Foundation Grant Awards Night and AGM Wednesday December 16,2026 7pm at Morden Legion Hall (Downstairs) Refreshments served. All Welcome</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+            <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">7</span><time datetime="2026-12-16">Wednesday, Dec 16</time><span class="event-count">7</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec">Pickleball</a>
+            <span class="time">Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM &amp; 7:00–10:00 PM · Access Event Centre Community Hall, Morden</span>
+            <span class="desc">Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec">Table Tennis</a>
+            <span class="time">Wednesdays 7–9 PM · Access Event Centre, Morden</span>
+            <span class="desc">Casual recreational table tennis, all ages and skill levels. Season runs October 2026 – April 2027. No instruction. Reduced season rate or $3 drop-in.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec">12+ Basketball</a>
+            <span class="time">Wednesdays 9–10 PM (Oct–Nov), 8–10 PM (Dec–June) · École Morden Middle School</span>
+            <span class="desc">Drop-in basketball for ages 12+. Reduced season rate or $3 drop-in.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/236651">Baby and Me Coffee and Chat</a>
+            <span class="time">10:00 AM · Morden Alliance Church, 181 15th Street, Morden, Manitoba</span>
+            <span class="desc">A drop-in program for parents with babies aged 0-2 (2-3 year old siblings are welcome) Morden Alliance Church in the upstairs nursery. Connect with other parents and bring your little one for a casual drop-in coffee and…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242791">Come &amp; Go Christmas Coffee</a>
+            <span class="time">12:00 PM · Carrie Hiebert, MLA Morden - Winkler Constituency Office, 367-4th Street, Winkler, R6W 0M5</span>
+            <span class="desc">Annual MLA Christmas Coffee Join me for my annual MLA Christmas Coffee on December 16th from 12:00 PM to 3:00 PM at my office in Winkler. Stop in anytime to enjoy a coffee, connect with your neighbours, and celebrate…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/240710">Intro to Freestyle Wrestling</a>
+            <span class="time">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</span>
+            <span class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/241568">Morden Area Foundation Annual Meeting and Grant Awards Night</a>
+            <span class="time">7:00 PM · Morden Legion Hall, 285 North Railway, Morden, Mb</span>
+            <span class="desc">Morden Area Foundation Grant Awards Night and AGM Wednesday December 16,2026 7pm at Morden Legion Hall (Downstairs) Refreshments served. All Welcome</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Thursday, December 17, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-17/">MORDEN - Patron Appreciation Days</a></h3>
-          <p class="meta">10:00 AM · Morden Branch</p>
-          <p class="desc">Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-17">Thursday, Dec 17</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-17/">MORDEN - Patron Appreciation Days</a>
+            <span class="time">10:00 AM · Morden Branch</span>
+            <span class="desc">Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Friday, December 18, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-18/">MORDEN - Patron Appreciation Days</a></h3>
-          <p class="meta">10:00 AM · Morden Branch</p>
-          <p class="desc">Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/241145">Sing We Now of Christmas</a></h3>
-          <p class="meta">7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb</p>
-          <p class="desc">An evening of festive music by St Paul’s choir and friends, admission by goodwill donation</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">2</span><time datetime="2026-12-18">Friday, Dec 18</time><span class="event-count">2</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-18/">MORDEN - Patron Appreciation Days</a>
+            <span class="time">10:00 AM · Morden Branch</span>
+            <span class="desc">Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/241145">Sing We Now of Christmas</a>
+            <span class="time">7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb</span>
+            <span class="desc">An evening of festive music by St Paul’s choir and friends, admission by goodwill donation</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Sunday, December 20, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://morden.ca/public-skating">Free Public Skating</a></h3>
-          <p class="meta">Sundays 12:15–1:45 PM · Access Event Centre, Morden</p>
-          <p class="desc">Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://morden.ca/rec-programs">Ice Programs</a></h3>
-          <p class="meta">Access Event Centre, Morden</p>
-          <p class="desc">55+ Skate &amp; Stick &amp; Puck (FREE), Parent &amp; Tot (FREE), Morning Skate ($5), Stick &amp; Puck ($5), Homeschool Skate &amp; Stick &amp; Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.</p>
-          <p class="source">local_curation</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">2</span><time datetime="2026-12-20">Sunday, Dec 20</time><span class="event-count">2</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="family">
+            <a class="title" href="https://morden.ca/public-skating">Free Public Skating</a>
+            <span class="time">Sundays 12:15–1:45 PM · Access Event Centre, Morden</span>
+            <span class="desc">Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec-programs">Ice Programs</a>
+            <span class="time">Access Event Centre, Morden</span>
+            <span class="desc">55+ Skate &amp; Stick &amp; Puck (FREE), Parent &amp; Tot (FREE), Morning Skate ($5), Stick &amp; Puck ($5), Homeschool Skate &amp; Stick &amp; Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.</span>
+            <span class="source">local_curation</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Monday, December 21, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/232174">Cribbage Tournament</a></h3>
-          <p class="meta">1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba</p>
-          <p class="desc">Members $4.00 Non-Members $7.00</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-21">Monday, Dec 21</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/232174">Cribbage Tournament</a>
+            <span class="time">1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba</span>
+            <span class="desc">Members $4.00 Non-Members $7.00</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Tuesday, December 22, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://morden.ca/rec">Youth Pickleball</a></h3>
-          <p class="meta">Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden</p>
-          <p class="desc">Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://morden.ca/rec">16+ Co-ed Volleyball</a></h3>
-          <p class="meta">Tuesdays 8:00–10:00 PM · École Morden Middle School</p>
-          <p class="desc">Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.</p>
-          <p class="source">local_curation</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-lego-hot-wheels-club-8/">MORDEN - Lego &amp; Hot Wheels Club</a></h3>
-          <p class="meta">10:00 AM · Morden Branch</p>
-          <p class="desc">Join us at the South Central Regional Library, Morden Branch, for Lego Club and Hot Wheels Club! Drop in anytime between 10:00 a.m. and 8:00 p.m. to enjoy building with LEGO and playing with Hot Wheels cars. No…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">3</span><time datetime="2026-12-22">Tuesday, Dec 22</time><span class="event-count">3</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec">Youth Pickleball</a>
+            <span class="time">Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden</span>
+            <span class="desc">Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event" data-category="sports">
+            <a class="title" href="https://morden.ca/rec">16+ Co-ed Volleyball</a>
+            <span class="time">Tuesdays 8:00–10:00 PM · École Morden Middle School</span>
+            <span class="desc">Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.</span>
+            <span class="source">local_curation</span>
+          </li>
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-lego-hot-wheels-club-8/">MORDEN - Lego &amp; Hot Wheels Club</a>
+            <span class="time">10:00 AM · Morden Branch</span>
+            <span class="desc">Join us at the South Central Regional Library, Morden Branch, for Lego Club and Hot Wheels Club! Drop in anytime between 10:00 a.m. and 8:00 p.m. to enjoy building with LEGO and playing with Hot Wheels cars. No…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, December 23, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-drop-in-craft-2/">MORDEN - Drop-in Craft</a></h3>
-          <p class="meta">10:00 AM · Morden Branch</p>
-          <p class="desc">Looking for a little creative fun over the holiday break? Join us on December 23 for a Drop-in Craft Day at the Morden Branch! Stop by, get creative, and make a craft to take home. Time: 10:00 AM – 5:00 PM Location…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-23">Wednesday, Dec 23</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-drop-in-craft-2/">MORDEN - Drop-in Craft</a>
+            <span class="time">10:00 AM · Morden Branch</span>
+            <span class="desc">Looking for a little creative fun over the holiday break? Join us on December 23 for a Drop-in Craft Day at the Morden Branch! Stop by, get creative, and make a craft to take home. Time: 10:00 AM – 5:00 PM Location…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Tuesday, December 29, 2026</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-holiday-storytime/">MORDEN - Holiday Storytime</a></h3>
-          <p class="meta">10:30 AM · Morden Branch</p>
-          <p class="desc">Get into the holiday spirit with a little seasonal magic! Join us for a cozy Holiday Storytime filled with festive stories, seasonal fun, and plenty of holiday cheer. Bring the little ones and enjoy a special morning of…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2026-12-29">Tuesday, Dec 29</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-holiday-storytime/">MORDEN - Holiday Storytime</a>
+            <span class="time">10:30 AM · Morden Branch</span>
+            <span class="desc">Get into the holiday spirit with a little seasonal magic! Join us for a cozy Holiday Storytime filled with festive stories, seasonal fun, and plenty of holiday cheer. Bring the little ones and enjoy a special morning of…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Friday, January 1, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242856">Community New Year&#x27;s Day Prayer Gathering</a></h3>
-          <p class="meta">10:00 AM · Christian Life Centre, 605 1st Street, Morden, MB</p>
-          <p class="desc">Join with other disciples of Jesus Christ as we begin 2027 by praying for our community, province and country. Pastries will be served along with coffee &amp; tea. Hosted by the Morden Christian Programs Committee</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/241147">Sing We Now of Christmas</a></h3>
-          <p class="meta">7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb</p>
-          <p class="desc">An evening of festive music by St Paul’s choir and friends, admission by goodwill donation</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">2</span><time datetime="2027-01-01">Friday, Jan 1</time><span class="event-count">2</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242856">Community New Year&#x27;s Day Prayer Gathering</a>
+            <span class="time">10:00 AM · Christian Life Centre, 605 1st Street, Morden, MB</span>
+            <span class="desc">Join with other disciples of Jesus Christ as we begin 2027 by praying for our community, province and country. Pastries will be served along with coffee &amp; tea. Hosted by the Morden Christian Programs Committee</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/241147">Sing We Now of Christmas</a>
+            <span class="time">7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb</span>
+            <span class="desc">An evening of festive music by St Paul’s choir and friends, admission by goodwill donation</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, January 6, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243112">Pickleball Clinic - Learn to Play</a></h3>
-          <p class="meta">6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Dive into the exciting world of pickleball with our Learn to Play Clinic! Whether you&#x27;re a seasoned athlete or a complete beginner, this clinic is designed to introduce you to the fastest-growing sport in North America…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/240711">Intro to Freestyle Wrestling</a></h3>
-          <p class="meta">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</p>
-          <p class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">2</span><time datetime="2027-01-06">Wednesday, Jan 6</time><span class="event-count">2</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243112">Pickleball Clinic - Learn to Play</a>
+            <span class="time">6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Dive into the exciting world of pickleball with our Learn to Play Clinic! Whether you&#x27;re a seasoned athlete or a complete beginner, this clinic is designed to introduce you to the fastest-growing sport in North America…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/240711">Intro to Freestyle Wrestling</a>
+            <span class="time">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</span>
+            <span class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Thursday, January 7, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242601">Confidence with Tech - Andrea Hiebert</a></h3>
-          <p class="meta">9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">Do you find yourself wishing you could use your phones/iPads/tablets/computers more confidently? We are excited to offer you Confidence with Tech sessions with Andrea Hiebert at the Centre! These are informal sessions…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-07">Thursday, Jan 7</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242601">Confidence with Tech - Andrea Hiebert</a>
+            <span class="time">9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">Do you find yourself wishing you could use your phones/iPads/tablets/computers more confidently? We are excited to offer you Confidence with Tech sessions with Andrea Hiebert at the Centre! These are informal sessions…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Monday, January 11, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242634">LUNGtivity</a></h3>
-          <p class="meta">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-11">Monday, Jan 11</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242634">LUNGtivity</a>
+            <span class="time">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, January 13, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/240712">Intro to Freestyle Wrestling</a></h3>
-          <p class="meta">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</p>
-          <p class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-13">Wednesday, Jan 13</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/240712">Intro to Freestyle Wrestling</a>
+            <span class="time">7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB</span>
+            <span class="desc">A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Thursday, January 14, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243111">Vision Board Workshop</a></h3>
-          <p class="meta">6:30 PM · Pembina Hills Arts Council, 352 Stephen St, Morden, MB</p>
-          <p class="desc">✨ Dream it. Plan it. Make it happen! ✨ The City of Morden and Pembina Hills Arts Council are partnering to bring you an inspiring evening of creativity, goal-setting and big dreams! Join us for our 2027 Vision Board…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-14">Thursday, Jan 14</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243111">Vision Board Workshop</a>
+            <span class="time">6:30 PM · Pembina Hills Arts Council, 352 Stephen St, Morden, MB</span>
+            <span class="desc">✨ Dream it. Plan it. Make it happen! ✨ The City of Morden and Pembina Hills Arts Council are partnering to bring you an inspiring evening of creativity, goal-setting and big dreams! Join us for our 2027 Vision Board…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Monday, January 18, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242716">LUNGtivity</a></h3>
-          <p class="meta">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-18">Monday, Jan 18</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242716">LUNGtivity</a>
+            <span class="time">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, January 20, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242429">Home Care &amp; Housing Overview</a></h3>
-          <p class="meta">1:00 PM · Morden Activity Centre, 306 North Railway Street, Morden, Manitoba</p>
-          <p class="desc">Curious about how Home Care works? Join us for an information session at the Morden Activity Centre on Wednesday, January 20th, 2027 at 1:00 PM Everyone is welcome - admission is free For more information: Call…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-hot-wheels-lego-club/">MORDEN - Hot Wheels/Lego Club</a></h3>
-          <p class="meta">2:30 PM · Morden Branch</p>
-          <p class="desc">LEGO Club and Hot Wheels Club are coming up Wednesday, January 20th! Join us at the Morden Library from 2:30 to 3:30 pm for a morning of building, racing, and creative fun. No registration is required, so just drop in…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243113">Pickleball Clinic - Dinking Skills (Mini Series)</a></h3>
-          <p class="meta">6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Take control of the kitchen line and build a more consistent soft game. Through high-repetition drills and live-ball rallies, this clinic focuses on proper dink mechanics, footwork, and directional control. You’ll learn…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243117">Intro to Spanish (Beginners)</a></h3>
-          <p class="meta">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">4</span><time datetime="2027-01-20">Wednesday, Jan 20</time><span class="event-count">4</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242429">Home Care &amp; Housing Overview</a>
+            <span class="time">1:00 PM · Morden Activity Centre, 306 North Railway Street, Morden, Manitoba</span>
+            <span class="desc">Curious about how Home Care works? Join us for an information session at the Morden Activity Centre on Wednesday, January 20th, 2027 at 1:00 PM Everyone is welcome - admission is free For more information: Call…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-hot-wheels-lego-club/">MORDEN - Hot Wheels/Lego Club</a>
+            <span class="time">2:30 PM · Morden Branch</span>
+            <span class="desc">LEGO Club and Hot Wheels Club are coming up Wednesday, January 20th! Join us at the Morden Library from 2:30 to 3:30 pm for a morning of building, racing, and creative fun. No registration is required, so just drop in…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243113">Pickleball Clinic - Dinking Skills (Mini Series)</a>
+            <span class="time">6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Take control of the kitchen line and build a more consistent soft game. Through high-repetition drills and live-ball rallies, this clinic focuses on proper dink mechanics, footwork, and directional control. You’ll learn…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243117">Intro to Spanish (Beginners)</a>
+            <span class="time">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Monday, January 25, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/231046">Care Partner Support Group - Alzheimer&#x27;s Society</a></h3>
-          <p class="meta">10:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">Support groups offer the opportunity for care partners to meet and share information about their experiences of caring for a person living with dementia. Drop-In: 8:30 am - 10:00 am Support Group Meeting: 10:00 am -…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242717">LUNGtivity</a></h3>
-          <p class="meta">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-nerf-battles-6/">MORDEN - Nerf Battles</a></h3>
-          <p class="meta">7:00 PM · Morden Branch</p>
-          <p class="desc">Gear up for an epic Nerf Battle at the Morden Library on January 25th. All ages are welcome. The action starts at 7:00 pm and doors open at 6:45 pm. Bring your own blaster and safety gear. We will supply standard darts…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">3</span><time datetime="2027-01-25">Monday, Jan 25</time><span class="event-count">3</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/231046">Care Partner Support Group - Alzheimer&#x27;s Society</a>
+            <span class="time">10:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">Support groups offer the opportunity for care partners to meet and share information about their experiences of caring for a person living with dementia. Drop-In: 8:30 am - 10:00 am Support Group Meeting: 10:00 am -…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242717">LUNGtivity</a>
+            <span class="time">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-nerf-battles-6/">MORDEN - Nerf Battles</a>
+            <span class="time">7:00 PM · Morden Branch</span>
+            <span class="desc">Gear up for an epic Nerf Battle at the Morden Library on January 25th. All ages are welcome. The action starts at 7:00 pm and doors open at 6:45 pm. Bring your own blaster and safety gear. We will supply standard darts…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, January 27, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243118">Intro to Spanish (Beginners)</a></h3>
-          <p class="meta">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-27">Wednesday, Jan 27</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243118">Intro to Spanish (Beginners)</a>
+            <span class="time">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Thursday, January 28, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://scrl.mb.libraries.coop/event/morden-book-club-5/">MORDEN - Book Club</a></h3>
-          <p class="meta">7:00 PM · Morden Branch</p>
-          <p class="desc">Looking for your next great book discussion? Join us at the SCRL Morden Branch on Thursday, January 28, at 7:00 PM for Book Club! This month, we’ll be discussing Theo of Golden by Allen Levi, a heartwarming story about…</p>
-          <p class="source">South Central Regional Library</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-28">Thursday, Jan 28</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="community">
+            <a class="title" href="https://scrl.mb.libraries.coop/event/morden-book-club-5/">MORDEN - Book Club</a>
+            <span class="time">7:00 PM · Morden Branch</span>
+            <span class="desc">Looking for your next great book discussion? Join us at the SCRL Morden Branch on Thursday, January 28, at 7:00 PM for Book Club! This month, we’ll be discussing Theo of Golden by Allen Levi, a heartwarming story about…</span>
+            <span class="source">South Central Regional Library</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Friday, January 29, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://morden.ca/rec-programs">Red Cross Babysitting Course</a></h3>
-          <p class="meta">Fri Jan 29 6–9 PM &amp; Sat Jan 30 5–9 PM · Morden</p>
-          <p class="desc">Canadian Red Cross Babysitting Course for youth ages 11–15. First aid, safety and caregiving essentials. $65.</p>
-          <p class="source">local_curation</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-01-29">Friday, Jan 29</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event" data-category="family">
+            <a class="title" href="https://morden.ca/rec-programs">Red Cross Babysitting Course</a>
+            <span class="time">Fri Jan 29 6–9 PM &amp; Sat Jan 30 5–9 PM · Morden</span>
+            <span class="desc">Canadian Red Cross Babysitting Course for youth ages 11–15. First aid, safety and caregiving essentials. $65.</span>
+            <span class="source">local_curation</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Monday, February 1, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/242718">LUNGtivity</a></h3>
-          <p class="meta">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</p>
-          <p class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-01">Monday, Feb 1</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/242718">LUNGtivity</a>
+            <span class="time">1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB</span>
+            <span class="desc">LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, February 3, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243119">Intro to Spanish (Beginners)</a></h3>
-          <p class="meta">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-03">Wednesday, Feb 3</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243119">Intro to Spanish (Beginners)</a>
+            <span class="time">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-      <section class="day">
-        <h2>Wednesday, February 10, 2027</h2>
-        <ol class="events">
-        <li class="event">
-          <h3><a href="https://www.pembinavalleyonline.com/events/243120">Intro to Spanish (Beginners)</a></h3>
-          <p class="meta">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</p>
-          <p class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</p>
-          <p class="source">pembinavalleyonline.com</p>
-        </li>
-        </ol>
+      <section class="day-section">
+        <h2 class="day-header"><span class="event-count day-pad" aria-hidden="true">1</span><time datetime="2027-02-10">Wednesday, Feb 10</time><span class="event-count">1</span></h2>
+        <ul class="event-list">
+          <li class="day-event">
+            <a class="title" href="https://www.pembinavalleyonline.com/events/243120">Intro to Spanish (Beginners)</a>
+            <span class="time">6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB</span>
+            <span class="desc">Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation…</span>
+            <span class="source">pembinavalleyonline.com</span>
+          </li>
+        </ul>
       </section>
-        <section class="signup" id="weekend-email" aria-labelledby="signup-heading">
+      <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+    </section>
+        <section class="card signup" id="weekend-email" aria-labelledby="signup-heading">
       <h2 id="signup-heading">This weekend by email</h2>
       <p>A weekly note of what's on Friday through Sunday in the Pembina Valley.</p>
       <!-- SIGNUP PLACEHOLDER: https://example.com/pembina-weekend-signup
@@ -584,12 +598,11 @@
       </form>
       <p class="signup-status" id="signup-status" role="status">Signups are coming soon. Sending your address opens an email to the site owner so you can ask to be added. Nothing is stored by this page.</p>
     </section>
-    <p class="updated">Updated <time datetime="2026-12-16">Wednesday, December 16, 2026</time>. Only events from today onward are listed.</p>
+    <p class="back-row"><a class="back-main" href="/#page-activities">← Back to Pembina Valley Events</a></p>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <p><a href="/">Pembina Valley Events</a> · Pembina Valley, Manitoba</p>
-    </div>
+    <strong>Pembina Valley Events</strong> · Pembina Valley, Manitoba<br>
+    Local events, activities, weather, and community connections.
   </footer>
   <script>
 (function () {
