@@ -1,54 +1,8 @@
 {
-  "last_updated": "2026-12-17T11:01:35.208074+00:00",
+  "last_updated": "2026-12-18T11:25:36.260519+00:00",
   "generated_by": "pembina_publish_guard.py",
   "source": "pembina_publish_guard.py",
   "events": [
-    {
-      "id": "scrl-10004925-1797501600-1797537600@scrl.mb.libraries.coop",
-      "title": "MORDEN - Patron Appreciation Days",
-      "time": "10:00 AM · Morden Branch",
-      "date": "2026-12-17",
-      "link": "https://scrl.mb.libraries.coop/event/morden-patron-appreciation-days/2026-12-17/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Patron Appreciation Days! We appreciate all that you do! Our patrons are at the heart of everything we do, and we couldn’t do it without you. Join us for a hot drink and some tasty treats as a small thank-you! Thursday, December 17: 10 AM–8 PM Friday, December 18: 10 AM–5 PM Treats and refreshments available while supplies last. We look forward to seeing you!"
-    },
-    {
-      "id": "/events/241404",
-      "title": "Elm Creek Santa Claus Parade",
-      "time": "6:30 PM · 194 Gordon ave, Elm Creek, Manitoba",
-      "date": "2026-12-17",
-      "link": "https://www.pembinavalleyonline.com/events/241404",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us for our annual Santa Claus Parade in Elm Creek on Dec 17th at 6:30pm! Stay for a bonfire at the curling rink where hot dogs and marshmallows will be provided with a steaming cup of hot chocolate. More parade entries are needed, contact Jacki at 204-750-2164 to register. Parade participants please meet at the school at 6pm. Parade route and bonfire location can be seen on the map attached. Ho-ho-hope to see you there!"
-    },
-    {
-      "id": "/events/235610",
-      "title": "$2 Sticks and Pucks - Icon Arena - Winkler",
-      "time": "7:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-17",
-      "link": "https://www.pembinavalleyonline.com/events/235610",
-      "source": "pembinavalleyonline.com",
-      "description": "$2 Sticks and Pucks at the Icon Arena - 7am - 8am. Open to all ages. No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended."
-    },
-    {
-      "id": "/events/235757",
-      "title": "Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome",
-      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-17",
-      "link": "https://www.pembinavalleyonline.com/events/235757",
-      "source": "pembinavalleyonline.com",
-      "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
-    },
-    {
-      "id": "/events/235431",
-      "title": "Senior Walking Group at the Meridian Exhibition Centre",
-      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Avenue, Winkler, MB",
-      "date": "2026-12-17",
-      "link": "https://www.pembinavalleyonline.com/events/235431",
-      "source": "pembinavalleyonline.com",
-      "description": "Walking Group Thursdays 9am - 10:30am October 22- December 17 Weather Permitting Meet at Meridian Exhibition Centre All abilities welcome, bring your walkers, canes or walking poles or come without."
-    },
     {
       "id": "scrl-10004781-1797588000-1797591600@scrl.mb.libraries.coop",
       "title": "Altona Story Time",
