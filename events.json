@@ -1,35 +1,48 @@
 {
-  "last_updated": "2026-12-24T11:02:32.883110+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-25T11:02:25.928639+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/242607",
-      "title": "Light Has Come - Christmas Program",
-      "time": "6:30 PM · The Community Exchange, 116 Main Street, Altona, MB",
-      "date": "2026-12-24",
-      "link": "https://www.pembinavalleyonline.com/events/242607",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us at 116 Main Street for the Christmas production - Light Has Come. Presented by Seeds Church. December 23rd &amp; 24th Doors open at 6:30pm for hot chocolate and apple cider. Program starts at 7pm"
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/243482",
-      "title": "Christmas Eve Candlelight Service",
-      "time": "9:00 PM · Covenant Mennonite Church, 363 8th Street, Winkler, MB",
-      "date": "2026-12-24",
-      "link": "https://www.pembinavalleyonline.com/events/243482",
-      "source": "pembinavalleyonline.com",
-      "description": "Join us at Covenant Mennonite Church’s annual Christmas Eve Candlelight service of song and scripture. All are welcome."
-    },
-    {
-      "id": "scrl-10004381-1798070400-1798156799@scrl.mb.libraries.coop",
-      "title": "All Branches are Closing Early at 3:00PM",
-      "time": "All day",
-      "date": "2026-12-24",
-      "link": "https://scrl.mb.libraries.coop/event/all-branches-are-closing-early-at-300pm/",
-      "source": "South Central Regional Library",
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
       "category": "community",
-      "description": ""
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
+      "source": "local_curation"
     },
     {
       "id": "/events/241331",
@@ -350,15 +363,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243249",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-05",
-      "link": "https://www.pembinavalleyonline.com/events/243249",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
       "id": "/events/243261",
       "title": "Homeschool Turf - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -366,6 +370,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243261",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
+    },
+    {
+      "id": "/events/243249",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-01-05",
+      "link": "https://www.pembinavalleyonline.com/events/243249",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "/events/243747",
@@ -422,15 +435,6 @@
       "link": "https://www.pembinavalleyonline.com/events/243112",
       "source": "pembinavalleyonline.com",
       "description": "Dive into the exciting world of pickleball with our Learn to Play Clinic! Whether you&#39;re a seasoned athlete or a complete beginner, this clinic is designed to introduce you to the fastest-growing sport in North America and have you playing like a pro in no time. Join us for a dynamic and engaging session where our experienced instructors will guide you through the fundamentals of pickleball. From mastering the basic rules and scoring to developing essential techniques like dinking, volleying, and smashing, our clinic provides a comprehensive introduction to this exhilarating sport. What to Expect: Warm-Up and Introduction: Start the day with a fun warm-up to get your muscles ready for action. Meet your fellow pickleball enthusiasts and get to know our skilled instructors. Basic Rules and Etiquette: Learn the rules of the game and understand the importance of good sportsmanship and court etiquette. We&#39;ll cover scoring, court dimensions, and essential regulations to ensure a smooth and enjoyable gameplay experience. Fundamental Techniques: Dive into the core techniques that make pickleball a unique and exciting sport. Our instructors will break down the proper grip, body positioning, and movement on the court, giving you the foundation to build your skills. Hands-On Drills: Practice makes perfect! Engage in hands-on drills designed to reinforce the techniques learned. Develop your ability to control the ball, make precise shots, and anticipate your opponent&#39;s moves. Gameplay Strategies: Understand basic gameplay strategies, including positioning, shot selection, and teamwork. Whether you&#39;re playing singles or doubles, these insights will give you a competitive edge on the court. Question and Answers: Have burning questions about pickleball? Our instructors are here to provide answers and share valuable tips to enhance your game. Take advantage of this interactive session to fine-tune your skills. Friendly Matches: Put your newfound skills to the test in friendly matches with fellow participants. Experience the thrill of playing pickleball in a supportive and encouraging environment. By the end of the Learn to Play Clinic, you&#39;ll leave with a solid understanding of the game, improved skills, and the confidence to enjoy pickleball with friends and family. Don&#39;t miss this fantastic opportunity to join the pickleball community and embark on a journey of fun, fitness, and camaraderie! $45/participant Register at bisonpickleball.ca"
-    },
-    {
-      "id": "/events/243441",
-      "title": "Free Pickleball Newcomer Night",
-      "time": "6:00 PM · Parkland School Gym, 1100 Roblin Blvd, Winkler, Manitoba",
-      "date": "2027-01-06",
-      "link": "https://www.pembinavalleyonline.com/events/243441",
-      "source": "pembinavalleyonline.com",
-      "description": "The Winkler Pickleball Association is having Newcomer Night on Jan 6th, 6pm at Parkland School. Free for first timers. Open to all, but space is limited so registration is required. If you have never played before, have played once or twice, or might like to get back into it, this night is for you. There will be volunteers to teach game basics and lead the participants through game play. Register here: https://forms.gle/7dAs1jWVGY6mCGp16"
     },
     {
       "id": "/events/240711",
@@ -650,15 +654,6 @@
       "link": "https://www.pembinavalleyonline.com/events/243262",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
-    },
-    {
-      "id": "/events/243748",
-      "title": "Floor Curling",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2027-01-12",
-      "link": "https://www.pembinavalleyonline.com/events/243748",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
     },
     {
       "id": "scrl-10004945-1799780400-1799785800@scrl.mb.libraries.coop",
@@ -931,15 +926,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243251",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-19",
-      "link": "https://www.pembinavalleyonline.com/events/243251",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
       "id": "/events/243263",
       "title": "Homeschool Turf - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -947,6 +933,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243263",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
+    },
+    {
+      "id": "/events/243251",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-01-19",
+      "link": "https://www.pembinavalleyonline.com/events/243251",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "/events/243749",
@@ -1033,6 +1028,16 @@
       "description": "Take control of the kitchen line and build a more consistent soft game. Through high-repetition drills and live-ball rallies, this clinic focuses on proper dink mechanics, footwork, and directional control. You’ll learn how to stay patient in extended exchanges, move your opponents out of position, and recognize when to safely attack a high ball. Ideal for players looking to reduce unforced errors at the net and gain confidence in the soft game. $45/participant Register at bisonpickleball.ca"
     },
     {
+      "id": "winkler-arts-paint-your-own-pottery",
+      "title": "Paint Your Own Pottery!",
+      "time": "6:00 pm - 8:00 pm",
+      "date": "2027-01-20",
+      "link": "https://winklerarts.com/events/paint-your-own-pottery/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
+    },
+    {
       "id": "/events/243117",
       "title": "Intro to Spanish (Beginners)",
       "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
@@ -1077,6 +1082,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243349",
       "source": "pembinavalleyonline.com",
       "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!"
+    },
+    {
+      "id": "/events/243725",
+      "title": "Fitness",
+      "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-01-20",
+      "link": "https://www.pembinavalleyonline.com/events/243725",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00"
     },
     {
       "id": "scrl-10004944-1800558000-1800561600@scrl.mb.libraries.coop",
@@ -1133,6 +1147,16 @@
       "link": "https://www.pembinavalleyonline.com/events/229777",
       "source": "pembinavalleyonline.com",
       "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side."
+    },
+    {
+      "id": "winkler-arts-art-hive-483",
+      "title": "Art Hive",
+      "time": "1:00 pm - 2:30 pm",
+      "date": "2027-01-22",
+      "link": "https://winklerarts.com/events/art-hive-483/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7547",
@@ -1237,15 +1261,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243252",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-26",
-      "link": "https://www.pembinavalleyonline.com/events/243252",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
       "id": "/events/243264",
       "title": "Homeschool Turf - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1255,13 +1270,13 @@
       "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
     },
     {
-      "id": "/events/243750",
-      "title": "Floor Curling",
-      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "id": "/events/243252",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-26",
-      "link": "https://www.pembinavalleyonline.com/events/243750",
+      "link": "https://www.pembinavalleyonline.com/events/243252",
       "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00"
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "scrl-10004949-1800990000-1800995400@scrl.mb.libraries.coop",
@@ -1535,15 +1550,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243265",
-      "title": "Homeschool Turf - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-02-02",
-      "link": "https://www.pembinavalleyonline.com/events/243265",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
-    },
-    {
       "id": "/events/243253",
       "title": "Homeschool Skate - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1551,6 +1557,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243253",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/243265",
+      "title": "Homeschool Turf - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-02",
+      "link": "https://www.pembinavalleyonline.com/events/243265",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
     },
     {
       "id": "/events/243751",
@@ -1687,6 +1702,16 @@
       "link": "https://www.pembinavalleyonline.com/events/232866",
       "source": "pembinavalleyonline.com",
       "description": "We’ll start the 2027 portion of our concert series with Québec singer, songwriter and multi-instrumentalist Nicolas Pellerin. Nicolas is well known as the frontman of acclaimed progressive-traditional folk group Les Grands Hurleurs, whose music brings traditional Québécois sounds together with influences from folk, rock, jazz and classical music. For this Home Routes performance, Nicolas joins us solo, giving us the opportunity to experience his musicianship in the intimate setting of our gallery. Buy your tickets for this concert, as well as others in the series at www.winklerarts.com/2026-27-concert-series/"
+    },
+    {
+      "id": "winkler-arts-home-routes-nicolas-pellerin",
+      "title": "Home Routes: Nicolas Pellerin",
+      "time": "7:00 pm - 9:00 pm",
+      "date": "2027-02-05",
+      "link": "https://winklerarts.com/events/home-routes-nicolas-pellerin/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7577",
@@ -1871,6 +1896,16 @@
       "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
     },
     {
+      "id": "scrl-10004789-1802426400-1802430000@scrl.mb.libraries.coop",
+      "title": "Altona Story Time",
+      "time": "10:00 AM · Altona Branch",
+      "date": "2027-02-12",
+      "link": "https://scrl.mb.libraries.coop/event/altona-story-time-4/2027-02-12/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": "Come for stories in the Altona branch on Friday’s @ 10am!"
+    },
+    {
       "id": "/events/243778",
       "title": "Cribbage Tournament",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
@@ -1887,6 +1922,16 @@
       "link": "https://www.pembinavalleyonline.com/events/229778",
       "source": "pembinavalleyonline.com",
       "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side."
+    },
+    {
+      "id": "winkler-arts-art-hive-483",
+      "title": "Art Hive",
+      "time": "1:00 pm - 2:30 pm",
+      "date": "2027-02-12",
+      "link": "https://winklerarts.com/events/art-hive-483/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "/events/243406",
@@ -2174,6 +2219,24 @@
       "description": "Support groups offer the opportunity for care partners to meet and share information about their experiences of caring for a person living with dementia. Drop-In: 8:30 am - 10:00 am Support Group Meeting: 10:00 am - 11:45 AM For more information and to register, contact Rebecca Atkinson, South Central Regional Coordinator at ratkinson@alzheimer.mb.ca or call 204-325-5634."
     },
     {
+      "id": "/events/243767",
+      "title": "Cribbage Tournament",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-02-22",
+      "link": "https://www.pembinavalleyonline.com/events/243767",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00"
+    },
+    {
+      "id": "/events/242719",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-02-22",
+      "link": "https://www.pembinavalleyonline.com/events/242719",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required."
+    },
+    {
       "id": "/events/243292",
       "title": "18+ Hockey - Icon Arena - $5 drop in fee",
       "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -2210,6 +2273,52 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
+      "id": "/events/243256",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-23",
+      "link": "https://www.pembinavalleyonline.com/events/243256",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/243268",
+      "title": "Homeschool Turf - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-23",
+      "link": "https://www.pembinavalleyonline.com/events/243268",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
+    },
+    {
+      "id": "/events/243754",
+      "title": "Floor Curling",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-02-23",
+      "link": "https://www.pembinavalleyonline.com/events/243754",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00"
+    },
+    {
+      "id": "/events/243305",
+      "title": "Senior Skate - FREE - ICON Arena",
+      "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-23",
+      "link": "https://www.pembinavalleyonline.com/events/243305",
+      "source": "pembinavalleyonline.com",
+      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "winkler-arts-sketch-class-with-scott-bell",
+      "title": "Sketch Class with Scott Bell",
+      "time": "4:00 pm - 5:30 pm",
+      "date": "2027-02-24",
+      "link": "https://winklerarts.com/events/sketch-class-with-scott-bell/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
+    },
+    {
       "id": "flyers-7625",
       "title": "Winkler Flyers vs Portage",
       "time": "7:00 pm CDT · Winkler Centennial Arena",
@@ -2218,6 +2327,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "winkler-arts-art-hive-483",
+      "title": "Art Hive",
+      "time": "1:00 pm - 2:30 pm",
+      "date": "2027-02-26",
+      "link": "https://winklerarts.com/events/art-hive-483/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7628",
@@ -2258,6 +2377,16 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Southeast Event Centre"
+    },
+    {
+      "id": "winkler-arts-home-routes-ryan-young",
+      "title": "Home Routes: Ryan Young",
+      "time": "7:00 pm - 9:00 pm",
+      "date": "2027-03-10",
+      "link": "https://winklerarts.com/events/home-routes-ryan-young/",
+      "source": "Winkler Arts + Culture",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "flyers-7660",
