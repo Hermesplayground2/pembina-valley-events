@@ -201,7 +201,7 @@ function combineDateTime(dateStr, timeStr) {
   let EVENTS = [];
   // Local businesses/shops are loaded from businesses.json by loadBusinesses().
   let BUSINESSES = [];
-  const isToday = (d) => new Date(d + 'T12:00:00').toDateString() === new Date().toDateString();
+  const isToday = (d) => d === winnipegTodayStr();
 
   const timeToSort = (timeStr) => {
     const t = String(timeStr).trim();
@@ -221,11 +221,8 @@ function combineDateTime(dateStr, timeStr) {
 
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const today = new Date();
-    today.setHours(0,0,0,0);
-    const todayStr = today.getFullYear() + '-' +
-      String(today.getMonth() + 1).padStart(2, '0') + '-' +
-      String(today.getDate()).padStart(2, '0');
+    const today = winnipegTodayDate();
+    const todayStr = winnipegTodayStr();
     const rangeEnd = new Date(today);
     rangeEnd.setDate(rangeEnd.getDate() + 6);
 
@@ -236,7 +233,7 @@ function combineDateTime(dateStr, timeStr) {
       if (d <= today || d > rangeEnd) return false;
       // Town filter
       if (selectedTown !== 'all') {
-        const loc = (ev.time || '').toLowerCase();
+        const loc = ((ev.time || '') + ' ' + (ev.location || '')).toLowerCase();
         if (!loc.includes(selectedTown.toLowerCase())) return false;
       }
       // Search filter
@@ -287,11 +284,23 @@ function combineDateTime(dateStr, timeStr) {
     if (!upcoming.length) {
       body.innerHTML = '<div class="muted" style="padding:10px;">No events in the next 6 days.</div>';
     }
+
+    const openTown = document.getElementById('open-town-page');
+    if (openTown) {
+      if (selectedTown && selectedTown !== 'all') {
+        const slug = String(selectedTown).toLowerCase().replace(/\s+/g, '-');
+        openTown.hidden = false;
+        openTown.setAttribute('href', '/' + slug + '/');
+        openTown.textContent = 'See all ' + selectedTown + ' events →';
+      } else {
+        openTown.hidden = true;
+      }
+    }
   }
   function buildActivityWeek() {
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const now = new Date();
+    const now = winnipegTodayDate();
     const year = now.getFullYear();
     const startMonth = now.getMonth();
     const today = new Date(year, startMonth, now.getDate());
@@ -377,8 +386,8 @@ function combineDateTime(dateStr, timeStr) {
 
     container.innerHTML = '';
 
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const now = winnipegTodayDate();
+    const todayStr = winnipegTodayStr();
     const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     if (label) {
       label.textContent = `${monthNames[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
@@ -441,8 +450,8 @@ function combineDateTime(dateStr, timeStr) {
   
   // ── Calendar ──────────────────────────────────────────────────────────────
   // Renders purely from EVENTS (loaded from events.json). No hardcoded data.
-  let CAL_YEAR = new Date().getFullYear();
-  let CAL_MONTH = new Date().getMonth();
+  let CAL_YEAR = winnipegTodayDate().getFullYear();
+  let CAL_MONTH = winnipegTodayDate().getMonth();
   let CAL_SELECTED = null;
 
   function buildCalendar(targetId) {
@@ -450,7 +459,7 @@ function combineDateTime(dateStr, timeStr) {
     if (!container) return;
     const scope = targetId || 'calendar-container';
 
-    const now = new Date();
+    const now = winnipegTodayDate();
     const monthNames = ['January','February','March','April','May','June','July',
                         'August','September','October','November','December'];
     const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -459,7 +468,7 @@ function combineDateTime(dateStr, timeStr) {
     const month = CAL_MONTH;
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const todayStr = winnipegTodayStr();
 
     // Build a date->events map from EVENTS
     const eventsByDate = {};
@@ -1274,15 +1283,14 @@ function combineDateTime(dateStr, timeStr) {
 
   // Town filter button delegation
   document.addEventListener('click', (e) => {
-    if (e.target.classList.contains('town-btn')) {
-      const town = e.target.dataset.town;
-      window._selectedTown = town;
-      // Update active state
-      document.querySelectorAll('.town-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.town === town);
-      });
-      buildUpcoming();
-    }
+    const btn = e.target.closest('button.town-btn');
+    if (!btn) return;
+    const town = btn.dataset.town;
+    window._selectedTown = town;
+    document.querySelectorAll('button.town-btn').forEach(item => {
+      item.classList.toggle('active', item.dataset.town === town);
+    });
+    buildUpcoming();
   });
 
   // Search bar wiring
@@ -1378,9 +1386,14 @@ const initPage = () => {
   function updateLastUpdated() {
     const el = document.getElementById('last-updated');
     if (!el) return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2,'0');
-    const mm = String(now.getMinutes()).padStart(2,'0');
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Winnipeg',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const hh = (parts.find((part) => part.type === 'hour') || {}).value || '00';
+    const mm = (parts.find((part) => part.type === 'minute') || {}).value || '00';
     el.textContent = 'Last updated ' + hh + ':' + mm;
   }
 
@@ -1400,13 +1413,126 @@ if (document.readyState === 'loading') {
     fallback: 'weather-media/day_frame.jpg'
   };
 
-  function pickWeatherImage(code, temp) {
-    const hour = new Date().getHours();
-    const isNight = hour < 6 || hour >= 20;
-    const isPrecip = code >= 51 && code <= 99;
-    if (isPrecip) return WEATHER_IMAGES.rain;
-    if (isNight) return WEATHER_IMAGES.night;
-    if (code <= 3) return WEATHER_IMAGES.clear;
+  // Every clip the hero may request. Missing seasonal files fall back to a
+  // clip that is actually in weather-media/, so the video never 404s.
+  const WEATHER_MEDIA_FILES = {
+    winter: 'winter.mp4',
+    winter_night: 'winter_night.mp4',
+    winter_midnight: 'winter_midnight.mp4',
+    winter_rain_dark: 'winter_rain_dark.mp4',
+    spring: 'spring.mp4',
+    spring_night: 'night.mp4',
+    spring_midnight: 'night.mp4',
+    spring_rain_dark: 'spring_rain_dark.mp4',
+    summer: 'summer.mp4',
+    summer_night: 'summer_night.mp4',
+    summer_midnight: 'summer_midnight.mp4',
+    summer_rain_dark: 'rain.mp4',
+    autumn: 'autumn.mp4',
+    autumn_night: 'autumn_night.mp4',
+    autumn_midnight: 'autumn_midnight.mp4',
+    autumn_rain_dark: 'autumn_rain_dark.mp4',
+    rain: 'rain.mp4',
+    snow: 'snow.mp4',
+    storm: 'storm.mp4',
+    fog: 'fog.mp4',
+    cloudy: 'cloudy.mp4',
+    day: 'day.mp4',
+    night: 'night.mp4'
+  };
+
+  const WEATHER_MEDIA_VERSION = '1798249001';
+  let lastWeatherContext = { isDay: true, hour: 12, month: 11, sunrise: '', sunset: '' };
+
+  function winnipegTodayStr() {
+    const parts = manitobaNowParts();
+    return parts.year + '-' + String(parts.month + 1).padStart(2, '0') + '-' + String(parts.day).padStart(2, '0');
+  }
+
+  function winnipegTodayDate() {
+    const parts = manitobaNowParts();
+    const day = new Date(parts.year, parts.month, parts.day);
+    day.setHours(0, 0, 0, 0);
+    return day;
+  }
+
+  function manitobaNowParts(date) {
+    const when = date || new Date();
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Winnipeg',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(when);
+      const pick = (type) => (parts.find((part) => part.type === type) || {}).value;
+      return {
+        year: Number(pick('year')),
+        month: Number(pick('month')) - 1,
+        day: Number(pick('day')),
+        hour: Number(pick('hour'))
+      };
+    } catch (err) {
+      return {
+        year: when.getUTCFullYear(),
+        month: when.getUTCMonth(),
+        day: when.getUTCDate(),
+        hour: (when.getUTCHours() + 19) % 24
+      };
+    }
+  }
+
+  function weatherKind(code) {
+    const value = Number(code);
+    if (value >= 95 && value <= 99) return 'storm';
+    if ((value >= 71 && value <= 77) || value === 85 || value === 86) return 'snow';
+    if ((value >= 51 && value <= 67) || (value >= 80 && value <= 82)) return 'rain';
+    if (value === 45 || value === 48) return 'fog';
+    if (value >= 1 && value <= 3) return 'cloudy';
+    return 'clear';
+  }
+
+  function seasonPrefix(month) {
+    if (month === 11 || month === 0 || month === 1) return 'winter';
+    if (month >= 2 && month <= 4) return 'spring';
+    if (month >= 5 && month <= 7) return 'summer';
+    return 'autumn';
+  }
+
+  function weatherMediaFile(code, context) {
+    const ctx = context || lastWeatherContext;
+    const kind = weatherKind(code);
+    const season = seasonPrefix(ctx.month);
+    const isNight = ctx.isDay === false;
+    const midnight = isNight && (ctx.hour >= 23 || ctx.hour < 4);
+    let key = season;
+    if (kind === 'storm') key = 'storm';
+    else if (kind === 'snow') key = 'snow';
+    else if (kind === 'rain') key = isNight ? season + '_rain_dark' : 'rain';
+    else if (kind === 'fog') key = 'fog';
+    else if (kind === 'cloudy') key = 'cloudy';
+    else if (midnight) key = season + '_midnight';
+    else if (isNight) key = season + '_night';
+    return WEATHER_MEDIA_FILES[key] || WEATHER_MEDIA_FILES.day;
+  }
+
+  function weatherMediaSrc(code, context) {
+    return 'weather-media/' + weatherMediaFile(code, context) + '?v=' + WEATHER_MEDIA_VERSION;
+  }
+
+  function isDayFromSun(currentTime, sunrise, sunset) {
+    if (!currentTime || !sunrise || !sunset) return null;
+    return currentTime >= sunrise && currentTime < sunset;
+  }
+
+  function pickWeatherImage(code, temp, context) {
+    const ctx = context || lastWeatherContext;
+    const kind = weatherKind(code);
+    if (kind === 'rain' || kind === 'storm' || kind === 'snow') return WEATHER_IMAGES.rain;
+    if (ctx.isDay === false) return WEATHER_IMAGES.night;
+    if (kind === 'clear') return WEATHER_IMAGES.clear;
     return WEATHER_IMAGES.cloudy;
   }
 
@@ -1421,15 +1547,17 @@ if (document.readyState === 'loading') {
     const locEls = () => document.querySelectorAll('#location, #location2, #heroLocation');
     const updEls = () => document.querySelectorAll('#updated, #updated2');
 
-    const apply = (temp, cond, loc, upd) => {
+    const apply = (temp, cond, loc, upd, feels) => {
       tempEls().forEach(el => el.textContent = temp);
       condEls().forEach(el => el.textContent = cond);
       locEls().forEach(el => el.textContent = loc);
       updEls().forEach(el => el.textContent = upd);
+      const feelsEl = document.getElementById('heroFeels');
+      if (feelsEl) feelsEl.textContent = feels || '';
     };
 
     const fallback = (code) => {
-      apply('--°', 'Weather unavailable', 'Pembina, MB', '');
+      apply('--°', 'Weather unavailable', 'Pembina Valley', '', '');
       updateActivities(15, 10, 3);
       updateWeatherPlan(15, 3);
       setWeatherVideo(3, 15);
@@ -1456,23 +1584,40 @@ if (document.readyState === 'loading') {
     // Guaranteed fallback after 5 seconds regardless of network state
     const fallbackTimer = setTimeout(() => fallback(3), 5000);
 
+    const renderWeatherPayload = (data, stamp) => {
+      const current = normalizeCurrent(data);
+      const daily = normalizeDaily(data.daily);
+      lastWeatherContext = weatherContextFrom(current, daily);
+      const feels = current.apparent != null ? 'Feels like ' + Math.round(current.apparent) + '°' : '';
+      const wind = current.wind != null ? ' · Wind: ' + current.wind + ' km/h' : '';
+      apply(
+        Math.round(current.temperature) + '°',
+        weatherLabel(current.code) + wind,
+        'Pembina Valley',
+        'Updated: ' + new Date(stamp).toLocaleTimeString(),
+        feels
+      );
+      updateActivities(current.temperature, current.wind, current.code, todaySummary(daily));
+      updateWeatherPlan(current.temperature, current.code);
+      if (daily) renderWeekly(daily);
+      setWeatherVideo(current.code, current.temperature);
+      setWeatherFx(current.code);
+    };
+
     try {
       // Use cached weather data if available and fresh
       if (weatherCache && (Date.now() - weatherCacheTime) < WEATHER_CACHE_TTL) {
         console.log('Using cached weather data');
-        const cw = weatherCache.current_weather;
-        apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina, MB', 'Updated: ' + new Date(weatherCacheTime).toLocaleTimeString());
-        updateActivities(cw.temperature, cw.windspeed, cw.weathercode, todaySummary(weatherCache.daily));
-        updateWeatherPlan(cw.temperature, cw.weathercode);
-        if (weatherCache.daily) renderWeekly(weatherCache.daily);
-        setWeatherVideo(cw.weathercode, cw.temperature);
-        setWeatherFx(cw.weathercode);
+        renderWeatherPayload(weatherCache, weatherCacheTime);
         return;
       }
 
       const lat = 49.1833;
       const lon = -97.9339;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,windspeed_10m_max&timezone=America%2FWinnipeg`;
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon
+        + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_sum,wind_speed_10m_max,sunrise,sunset'
+        + '&timezone=America%2FWinnipeg&forecast_days=7';
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(url, { signal: controller.signal });
@@ -1483,13 +1628,7 @@ if (document.readyState === 'loading') {
       // Cache successful response
       weatherCache = data;
       weatherCacheTime = Date.now();
-      const cw = data.current_weather;
-      apply(Math.round(cw.temperature) + '°', weatherLabel(cw.weathercode) + ' · Wind: ' + cw.windspeed + ' km/h', 'Pembina, MB', 'Updated: ' + new Date().toLocaleTimeString());
-      updateActivities(cw.temperature, cw.windspeed, cw.weathercode, todaySummary(data.daily));
-      updateWeatherPlan(cw.temperature, cw.weathercode);
-      if (data.daily) renderWeekly(data.daily);
-      setWeatherVideo(cw.weathercode, cw.temperature);
-      setWeatherFx(cw.weathercode);
+      renderWeatherPayload(data, weatherCacheTime);
     } catch (e) {
       clearTimeout(fallbackTimer);
       console.warn('Weather fallback triggered:', e);
@@ -1498,51 +1637,107 @@ if (document.readyState === 'loading') {
   }
 
   function weatherLabel(code) {
-    if (code === 0) return 'Clear sky';
-    if (code <= 3) return 'Partly cloudy';
-    if (code <= 48) return 'Foggy';
-    if (code <= 67) return 'Rain';
-    if (code <= 77) return 'Snow';
-    if (code <= 82) return 'Rain showers';
-    if (code <= 86) return 'Snow showers';
-    if (code <= 99) return 'Thunderstorm';
+    const value = Number(code);
+    if (value === 0) return 'Clear sky';
+    if (value === 1) return 'Mainly clear';
+    if (value === 2) return 'Partly cloudy';
+    if (value === 3) return 'Overcast';
+    if (value === 45) return 'Fog';
+    if (value === 48) return 'Rime fog';
+    if (value >= 51 && value <= 55) return 'Drizzle';
+    if (value === 56 || value === 57) return 'Freezing drizzle';
+    if (value === 61) return 'Slight rain';
+    if (value === 63) return 'Rain';
+    if (value === 65) return 'Heavy rain';
+    if (value === 66 || value === 67) return 'Freezing rain';
+    if (value === 71) return 'Slight snow';
+    if (value === 73) return 'Snow';
+    if (value === 75) return 'Heavy snow';
+    if (value === 77) return 'Snow grains';
+    if (value >= 80 && value <= 82) return 'Rain showers';
+    if (value === 85 || value === 86) return 'Snow showers';
+    if (value === 95) return 'Thunderstorm';
+    if (value === 96 || value === 99) return 'Thunderstorm with hail';
     return 'Weather';
+  }
+
+  function normalizeCurrent(data) {
+    const current = data && data.current ? data.current : null;
+    const legacy = data && data.current_weather ? data.current_weather : null;
+    const src = current || legacy || {};
+    const temperature = current ? current.temperature_2m : src.temperature;
+    const code = current ? current.weather_code : src.weathercode;
+    const wind = current ? current.wind_speed_10m : src.windspeed;
+    const apparent = current && typeof current.apparent_temperature === 'number' ? current.apparent_temperature : null;
+    let isDay = null;
+    if (current && (current.is_day === 0 || current.is_day === 1)) isDay = current.is_day === 1;
+    else if (legacy && (legacy.is_day === 0 || legacy.is_day === 1)) isDay = legacy.is_day === 1;
+    return {
+      temperature: typeof temperature === 'number' ? temperature : 0,
+      code: typeof code === 'number' ? code : 3,
+      wind: typeof wind === 'number' ? wind : 0,
+      apparent: apparent,
+      isDay: isDay,
+      time: src.time || ''
+    };
+  }
+
+  function normalizeDaily(daily) {
+    if (!daily || !daily.time) return daily;
+    return {
+      time: daily.time,
+      weathercode: daily.weather_code || daily.weathercode,
+      temperature_2m_max: daily.temperature_2m_max,
+      temperature_2m_min: daily.temperature_2m_min,
+      precipitation_sum: daily.precipitation_sum,
+      windspeed_10m_max: daily.wind_speed_10m_max || daily.windspeed_10m_max,
+      sunrise: daily.sunrise,
+      sunset: daily.sunset
+    };
+  }
+
+  function weatherContextFrom(current, daily) {
+    const parts = manitobaNowParts();
+    if (current && current.time && current.time.length >= 13) {
+      const hour = Number(current.time.slice(11, 13));
+      if (!Number.isNaN(hour)) parts.hour = hour;
+      const month = Number(current.time.slice(5, 7)) - 1;
+      if (!Number.isNaN(month)) parts.month = month;
+    }
+    let isDay = current && typeof current.isDay === 'boolean' ? current.isDay : null;
+    const sunrise = daily && daily.sunrise ? daily.sunrise[0] : '';
+    const sunset = daily && daily.sunset ? daily.sunset[0] : '';
+    if (isDay == null) {
+      const fromSun = isDayFromSun(current && current.time, sunrise, sunset);
+      if (fromSun != null) isDay = fromSun;
+    }
+    if (isDay == null) isDay = parts.hour >= 7 && parts.hour < 18;
+    return {
+      isDay: isDay,
+      hour: parts.hour,
+      month: parts.month,
+      sunrise: sunrise,
+      sunset: sunset
+    };
+  }
+
+  function ensureWeatherContext() {
+    if (lastWeatherContext && lastWeatherContext.sunrise) return lastWeatherContext;
+    const parts = manitobaNowParts();
+    lastWeatherContext = {
+      isDay: parts.hour >= 8 && parts.hour < 17,
+      hour: parts.hour,
+      month: parts.month,
+      sunrise: lastWeatherContext.sunrise || '',
+      sunset: lastWeatherContext.sunset || ''
+    };
+    return lastWeatherContext;
   }
 
   function setWeatherVideo(code, temp) {
     const video = document.getElementById('heroWeatherVideo');
     if (!video) return;
-    const hour = new Date().getHours();
-    const month = new Date().getMonth();
-    const isNight = hour < 6 || hour >= 20;
-    const isWinter = month === 11 || month === 0 || month === 1;
-    const isSpring = month >= 2 && month <= 4;
-    const isSummer = month >= 5 && month <= 7;
-    const isAutumn = month >= 8 && month <= 10;
-
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
-    const isFog = code === 45 || code === 48;
-    const isCloudy = code >= 1 && code <= 3;
-
-    let seasonPrefix = isWinter ? 'winter' : isSpring ? 'spring' : isSummer ? 'summer' : 'autumn';
-    let src = `weather-media/${seasonPrefix}.mp4?v=1788408739`;
-
-    if (isNight) {
-      src = `weather-media/${seasonPrefix}_night.mp4?v=1788408739`;
-      if (hour >= 23 || hour < 4) src = `weather-media/${seasonPrefix}_midnight.mp4?v=1788408739`;
-    } else if (isStorm) {
-      src = 'weather-media/storm.mp4?v=1788408739';
-    } else if (isSnow) {
-      src = 'weather-media/snow.mp4?v=1788408739';
-    } else if (isRain) {
-      src = isNight ? `weather-media/${seasonPrefix}_rain_dark.mp4?v=1788408739` : 'weather-media/rain.mp4?v=1788408739';
-    } else if (isFog) {
-      src = 'weather-media/fog.mp4?v=1788408739';
-    } else if (isCloudy) {
-      src = 'weather-media/cloudy.mp4?v=1788408739';
-    }
+    const src = weatherMediaSrc(code, ensureWeatherContext());
     const currentSrc = video.src ? video.src.split('/').pop() : '';
     if (currentSrc && currentSrc.endsWith(src.split('/').pop())) return;
     video.style.transition = 'opacity 0.6s ease';
@@ -1585,9 +1780,12 @@ if (document.readyState === 'loading') {
     const fx = document.getElementById('weatherFx');
     if (!fx) return;
     fx.innerHTML = '';
-    const isStorm = code >= 95 && code <= 99;
-    const isSnow = (code >= 68 && code <= 77) || code === 85 || code === 86;
-    const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
+    const kind = weatherKind(code);
+    const isStorm = kind === 'storm';
+    const isSnow = kind === 'snow';
+    const isRain = kind === 'rain';
+    const isFog = kind === 'fog';
+    const isCloudy = kind === 'cloudy';
     if (isStorm) {
       for (let i = 0; i < 3; i++) {
         const c = document.createElement('div');
@@ -1641,15 +1839,24 @@ if (document.readyState === 'loading') {
         d.setAttribute('style', 'left:' + (Math.random() * 104) + '%;animation-duration:' + (0.85 + Math.random() * 0.6) + 's;animation-delay:' + (Math.random() * 1.4) + 's;');
         fx.appendChild(d);
       }
+    } else if (isFog || isCloudy) {
+      const clouds = isFog ? 4 : 3;
+      for (let i = 0; i < clouds; i++) {
+        const c = document.createElement('div');
+        c.className = isFog ? 'fx-cloud fx-cloud-snow' : 'fx-cloud';
+        c.setAttribute('style', 'left:' + (-8 + i * 28) + '%;top:' + (-14 + i * 8) + 'px;width:' + (150 + i * 28) + 'px;height:' + (50 + i * 8) + 'px;animation-delay:' + (i * 1.5) + 's;opacity:' + (isFog ? '0.85' : '0.7') + ';');
+        fx.appendChild(c);
+      }
     }
   }
 
   function weatherIconHTML(code) {
-    if (code === 0) {
+    const kind = weatherKind(code);
+    if (kind === 'clear') {
       return '<div class="wi wi-clear"></div>';
-    } else if (code <= 3) {
+    } else if (kind === 'cloudy' || kind === 'fog') {
       return '<div class="wi wi-partly-cloudy"></div>';
-    } else if (code <= 67) {
+    } else if (kind === 'rain' || kind === 'storm') {
       return '<div class="wi wi-rain"></div>';
     } else {
       return '<div class="wi wi-snow"></div>';
@@ -1863,21 +2070,22 @@ if (document.readyState === 'loading') {
       el.appendChild(wrap);
 
       for (let i = 0; i < count; i++) {
-        const date = new Date(daily.time[i] + 'T00:00:00');
+        const parts = String(daily.time[i] || '').split('-');
+        const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         const dayName = days[date.getDay()];
         const monthName = months[date.getMonth()];
         const dayNum = date.getDate();
         const maxT = daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[i]) : '--';
         const minT = daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[i]) : '--';
-        const precip = daily.precipitation_sum ? daily.precipitation_sum[i].toFixed(1) : null;
-        const precipText = precip === null ? '0.0' : precip;
-        const condition = weatherLabel(daily.weathercode[i]);
-        const isRain = daily.weathercode[i] && daily.weathercode[i] <= 67;
+        const precip = daily.precipitation_sum ? Number(daily.precipitation_sum[i]).toFixed(1) : '0.0';
+        const precipText = precip;
+        const codes = daily.weathercode || daily.weather_code || [];
+        const condition = weatherLabel(codes[i]);
         const barWidth = Math.min(100, Math.max(20, (maxT - minT) * 12));
 
         const card = document.createElement('div');
         card.className = 'forecast-card-inline';
-        card.setAttribute('data-weather-code', daily.weathercode[i]);
+        card.setAttribute('data-weather-code', (daily.weathercode || daily.weather_code || [])[i]);
         card.setAttribute('style', 'flex:0 0 auto !important;min-width:120px !important;width:120px !important;background:rgba(255,255,255,0.06) !important;border-radius:20px !important;padding:14px 10px 12px !important;text-align:left !important;color:#e2e8f0 !important;display:flex !important;flex-direction:column !important;gap:6px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08) !important;transition:transform 0.2s ease !important;border:2px solid rgba(34,211,238,0.4) !important;');
 
         const dayEl = document.createElement('div');
@@ -1903,7 +2111,7 @@ if (document.readyState === 'loading') {
         condEl.setAttribute('style', 'font-size:0.72rem;color:#cbd5e1;line-height:1.3;');
 
         const precipEl = document.createElement('div');
-        precipEl.textContent = precipText + '%';
+        precipEl.textContent = precipText + ' mm';
         precipEl.setAttribute('style', 'font-size:0.68rem;color:#7dd3fc;');
 
         card.appendChild(dayEl);
@@ -1930,8 +2138,7 @@ if (document.readyState === 'loading') {
   function renderFeatured() {
     const container = document.getElementById('featured-events');
     if (!container) return;
-    const now = new Date();
-    now.setHours(0,0,0,0);
+    const now = winnipegTodayDate();
     // Only show upcoming events from events.json, not "TBD", "Spring", etc.
     const featured = EVENTS.filter(ev => {
       const d = new Date(ev.date + 'T12:00:00');
