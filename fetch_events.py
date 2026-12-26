@@ -55,11 +55,9 @@ def site_today() -> datetime.date:
         from zoneinfo import ZoneInfo
         return datetime.datetime.now(ZoneInfo("America/Winnipeg")).date()
     except Exception:
-        # No tzdata available. Manitoba stays on UTC−5 year-round from
-        # 8 March 2026; earlier dates still use the old Central DST rule.
+        # No tzdata available: Manitoba is UTC-6 (CST) / UTC-5 (CDT).
+        # Approximate DST with the US rule so the date is still right.
         utc = datetime.datetime.now(datetime.timezone.utc)
-        if utc.date() >= datetime.date(2026, 3, 8):
-            return (utc + datetime.timedelta(hours=-5)).date()
         y = utc.year
         mar = datetime.datetime(y, 3, 8, tzinfo=datetime.timezone.utc)
         mar += datetime.timedelta(days=(6 - mar.weekday()) % 7)   # 2nd Sunday
@@ -435,33 +433,14 @@ def file_changed_since_commit(path: Path) -> bool:
         return True
 
 
-def path_changed_since_commit(path: Path) -> bool:
-    """True when a generated file is new, edited, or deleted.
-
-    git diff misses untracked HTML on the first restore, so this uses
-    git status instead.
-    """
-    try:
-        result = subprocess.run(
-            ["git", "status", "--porcelain", "--", str(path)],
-            cwd=REPO_DIR,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=False,
-        )
-        return bool(result.stdout.strip())
-    except Exception:
-        return True
-
-
 # ---------------------------------------------------------------------------
 # Git
 # ---------------------------------------------------------------------------
 
-def git_commit_push(paths: list[Path], message: str) -> bool:
+def git_commit_push(path: Path, message: str) -> bool:
     try:
         subprocess.run(
-            ["git", "add", "--renormalize", *[str(path) for path in paths]],
+            ["git", "add", "--renormalize", str(path)],
             cwd=REPO_DIR, check=True, capture_output=True,
         )
         subprocess.run(
@@ -550,31 +529,16 @@ def run() -> int:
             pass
         return 1
 
-    # Town, weekend, and event HTML are generated from the file just written.
-    # A failure here must not block the events.json publish.
-    page_paths: list[Path] = []
-    try:
-        import generate_town_pages
-        page_paths = generate_town_pages.generate()
-    except Exception as exc:
-        log(f"town page generation failed: {exc} — events.json will still publish")
-
-    publish_paths = [EVENTS_JSON, *page_paths]
-    events_changed = file_changed_since_commit(EVENTS_JSON)
-    pages_changed = any(path_changed_since_commit(path) for path in page_paths)
-    if not events_changed and not pages_changed:
+    if not file_changed_since_commit(EVENTS_JSON):
         log("no change vs committed — skipping commit/push")
         return 0
 
-    if events_changed:
-        msg = (
-            f"auto: update events.json ({len(kept)} events, "
-            f"{site_today().isoformat()})"
-        )
-    else:
-        msg = f"auto: refresh town pages ({site_today().isoformat()})"
+    msg = (
+        f"auto: update events.json ({len(kept)} events, "
+        f"{site_today().isoformat()})"
+    )
     log("committing and pushing")
-    if not git_commit_push(publish_paths, msg):
+    if not git_commit_push(EVENTS_JSON, msg):
         log("git commit/push FAILED — events.json written locally, not pushed")
         return 1
 

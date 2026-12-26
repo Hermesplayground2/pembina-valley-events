@@ -1,36 +1,8 @@
 {
-  "last_updated": "2026-12-25T11:02:32.292665+00:00",
+  "last_updated": "2026-12-26T11:02:30.263441+00:00",
   "generated_by": "pembina_publish_guard.py",
   "source": "pembina_publish_guard.py",
   "events": [
-    {
-      "id": "/events/241331",
-      "title": "Christmas Day Service at the Pembina Valley Baptist Church",
-      "time": "10:30 AM · 120 Manitoba Road, Winkler, Manitoba",
-      "date": "2026-12-25",
-      "link": "https://www.pembinavalleyonline.com/events/241331",
-      "source": "pembinavalleyonline.com",
-      "description": "Celebrate the joy of Christmas with us! Join us on Christmas morning at 10:30 AM for a special Christmas Day Service filled with uplifting carols, beautiful music, and an encouraging message as we remember the greatest gift ever given—Jesus Christ. Bring your family and friends and share in this special time of worship and celebration."
-    },
-    {
-      "id": "/events/241693",
-      "title": "Altona Community Christmas Day Dinner",
-      "time": "11:22 AM · Rhineland Pioneer Centre, Altona, MB",
-      "date": "2026-12-25",
-      "link": "https://www.pembinavalleyonline.com/events/241693",
-      "source": "pembinavalleyonline.com",
-      "description": "December 25, 2026"
-    },
-    {
-      "id": "scrl-10004382-1798156800-1798502399@scrl.mb.libraries.coop",
-      "title": "All Branches are CLOSED",
-      "time": "All day",
-      "date": "2026-12-25",
-      "link": "https://scrl.mb.libraries.coop/event/all-branches-are-closed-4/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": ""
-    },
     {
       "id": "/events/233586",
       "title": "Old-time Country Dance - Formal",
