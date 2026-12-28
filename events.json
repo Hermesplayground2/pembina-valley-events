@@ -1,47 +1,58 @@
 {
-  "last_updated": "2026-12-27T11:02:08.989394+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2026-12-28T11:01:58.882739+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
   "events": [
     {
-      "id": "/events/233586",
-      "title": "Old-time Country Dance - Formal",
-      "time": "1:00 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
-      "date": "2026-12-27",
-      "link": "https://www.pembinavalleyonline.com/events/233586",
-      "source": "pembinavalleyonline.com",
-      "description": "There’s something timeless about getting dressed up and gathering together! Join us at the Manitou Opera House for an afternoon of live music, lively dancing, and small-town charm. Whether you’re a seasoned two-stepper or have two left feet, our 1–2 PM dance lesson will get you feeling confident before the dance floor opens at 2 PM. While formal wear is encouraged, it’s completely optional - what matters most is making memories. Enjoy live music from The Fugitives! No partner? No problem. Just bring your energy and be ready to move. Admission is $20, and 17 &amp; under are FREE - making this a perfect night out for all ages. Your admission is paid at the door and includes a beverage and snack, and all proceeds support the continued function of the Manitou Opera House. Whether you arrive in a gown, a blazer, or your favourite evening outfit, you’ll be right at home."
+      "id": "winkler-tree-lighting-2026",
+      "title": "City of Winkler Tree Lighting Ceremony",
+      "date": "2026-11-20",
+      "time": "6:00 PM · Bethel Heritage Park, Winkler",
+      "category": "family",
+      "location": "Winkler",
+      "link": "https://www.visitwinkler.ca/tree-lighting-ceremony",
+      "description": "Light Up the Season at the annual City of Winkler Tree Lighting Ceremony. Gathering from 6:00 p.m., ceremony begins at 6:30 p.m. when Mayor Henry Siemens flips the switch to illuminate Bethel Heritage Park. Santa photos, petting zoo, snacks and festive music. Free, family-friendly event.",
+      "source": "local_curation"
     },
     {
-      "id": "/events/235780",
-      "title": "Public Skating - ICON ARENA - 6:15-7:45pm",
-      "time": "6:15 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-27",
-      "link": "https://www.pembinavalleyonline.com/events/235780",
-      "source": "pembinavalleyonline.com",
-      "description": "⛸️ Free Public Skating at the ICON Arena! Looking for a fun way to spend your Sunday evening? Join us for FREE public skating at the ICON Arena every Sunday from 6:15 PM to 7:45 PM. Bring your family and friends, enjoy some time on the ice, and stay active all winter long! For everyone&#39;s safety and enjoyment, please remember to: ✅ Skate responsibly and be aware of others on the ice ✅ Follow arena rules and staff directions ✅ Show respect and courtesy to fellow skaters Let&#39;s keep the rink safe, welcoming, and fun for everyone!"
+      "id": "morden-wreath-making",
+      "title": "Wreath Making Workshop",
+      "date": "2026-11-24",
+      "time": "6:30–8:00 PM · Access Event Centre – MCC Room, Morden",
+      "category": "community",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Get into the holiday spirit with Earth Buds Florist and create your own holiday wreath to take home. $77.50 per participant, all supplies and instruction included.",
+      "source": "local_curation"
     },
     {
-      "id": "morden-ice-programs",
-      "title": "Ice Programs",
-      "time": "Access Event Centre, Morden",
+      "id": "morden-intro-freestyle-wrestling",
+      "title": "Intro to Freestyle Wrestling",
+      "date": "2026-12-02",
+      "time": "7:00–8:00 PM · Maple Leaf School, Morden",
       "category": "sports",
       "location": "Morden",
-      "link": "https://morden.ca/rec-programs",
-      "description": "55+ Skate & Stick & Puck (FREE), Parent & Tot (FREE), Morning Skate ($5), Stick & Puck ($5), Homeschool Skate & Stick & Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.",
-      "date": "2026-12-27",
+      "link": "https://morden.ca/rec",
+      "description": "Boys and girls ages 9–12, all experience levels welcome. Runs Dec 2, 9 & 16 and Jan 6 & 13. $25 for 5 sessions. Coach David Langill.",
       "source": "local_curation"
     },
     {
-      "id": "morden-free-public-skating",
-      "title": "Free Public Skating",
-      "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
-      "location": "Morden",
-      "link": "https://morden.ca/public-skating",
-      "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
-      "date": "2026-12-27",
-      "source": "local_curation"
+      "id": "scrl-10004382-1798156800-1798502399@scrl.mb.libraries.coop",
+      "title": "All Branches are CLOSED",
+      "time": "All day",
+      "date": "2026-12-25",
+      "link": "https://scrl.mb.libraries.coop/event/all-branches-are-closed-4/",
+      "source": "South Central Regional Library",
+      "category": "community",
+      "description": ""
     },
     {
       "id": "/events/235694",
@@ -240,6 +251,28 @@
       "description": "Southeast Event Centre"
     },
     {
+      "id": "morden-ice-programs",
+      "title": "Ice Programs",
+      "time": "Access Event Centre, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec-programs",
+      "description": "55+ Skate & Stick & Puck (FREE), Parent & Tot (FREE), Morning Skate ($5), Stick & Puck ($5), Homeschool Skate & Stick & Puck ($2.50), Public Skating (FREE). See morden.ca/rec-programs for days and times.",
+      "date": "2027-01-03",
+      "source": "local_curation"
+    },
+    {
+      "id": "morden-free-public-skating",
+      "title": "Free Public Skating",
+      "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
+      "category": "family",
+      "location": "Morden",
+      "link": "https://morden.ca/public-skating",
+      "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
+      "date": "2027-01-03",
+      "source": "local_curation"
+    },
+    {
       "id": "/events/241013",
       "title": "Health Talk - RSV - Respiratory Syncytial Virus Vaccine",
       "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
@@ -301,6 +334,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243249",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/243261",
+      "title": "Homeschool Turf - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-01-05",
+      "link": "https://www.pembinavalleyonline.com/events/243261",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
     },
     {
       "id": "/events/243747",
@@ -1518,15 +1560,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243265",
-      "title": "Homeschool Turf - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-02-02",
-      "link": "https://www.pembinavalleyonline.com/events/243265",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
-    },
-    {
       "id": "/events/243253",
       "title": "Homeschool Skate - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1747,15 +1780,6 @@
       "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
-      "id": "/events/243340",
-      "title": "Turf for Tots sponsored by Sawatzky's Furniture and Appliances",
-      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-02-08",
-      "link": "https://www.pembinavalleyonline.com/events/243340",
-      "source": "pembinavalleyonline.com",
-      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!"
-    },
-    {
       "id": "/events/243739",
       "title": "Fitness",
       "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
@@ -1774,15 +1798,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243266",
-      "title": "Homeschool Turf - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-02-09",
-      "link": "https://www.pembinavalleyonline.com/events/243266",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
-    },
-    {
       "id": "/events/243254",
       "title": "Homeschool Skate - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -1790,6 +1805,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243254",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
+    },
+    {
+      "id": "/events/243266",
+      "title": "Homeschool Turf - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-09",
+      "link": "https://www.pembinavalleyonline.com/events/243266",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
     },
     {
       "id": "/events/243752",
@@ -2249,15 +2273,6 @@
       "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly."
     },
     {
-      "id": "/events/243256",
-      "title": "Homeschool Skate - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-02-23",
-      "link": "https://www.pembinavalleyonline.com/events/243256",
-      "source": "pembinavalleyonline.com",
-      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
       "id": "/events/243268",
       "title": "Homeschool Turf - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -2265,6 +2280,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243268",
       "source": "pembinavalleyonline.com",
       "description": "$3/person Happening at the Bernhard Thiessen Fieldhouse from 1pm - 3pm. Participants are expected to be respectful and share the turf fairly. Parent supervision is REQUIRED for children 12 years and under. Come out, have fun, and make the most of your time on the turf!"
+    },
+    {
+      "id": "/events/243256",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-02-23",
+      "link": "https://www.pembinavalleyonline.com/events/243256",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
     },
     {
       "id": "/events/243754",
@@ -2294,15 +2318,6 @@
       "description": "Have an interest in drawing or want to improve your sketching skills? Join artist Scott Bell for a series of drawing classes at Winkler Arts &amp; Culture! In this class, students will learn how to draw portraits and figures while developing their drawing skills and exploring different techniques. This class is open to youth ages 13–17 and is a great opportunity to learn, practice, and grow as an artist! Class Details: Instructor: Scott Bell Ages: 13–17 Dates: February 24 – April 7, 2027 Time: 4:00 PM – 5:30 PM Cost: $75 per person Please Note: There will be no class on March 17. We look forward to seeing you there!"
     },
     {
-      "id": "/events/243606",
-      "title": "Step into Line Dancing!",
-      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
-      "date": "2027-02-24",
-      "link": "https://www.pembinavalleyonline.com/events/243606",
-      "source": "pembinavalleyonline.com",
-      "description": "Join instructor Tiffany Parada, who brings over 14 years of line dancing experience, for a fun-filled two-hour evening of line dancing! Open to all ages and skill levels, this is a great opportunity to try something new, learn some dance moves and have fun! The evening will include several beginner dances, along with a variety of music ranging from country, pop and rock to even some Irish jigs! Line dancing is great for the mind, body and soul, and no partner is required. Whether you&#39;re brand new to line dancing or have some experience, everyone is welcome! Just bring a pair of comfortable shoes, a smile and get ready to dance the night away! $20/participant Register at morden.ca/rec under the fitness tab!"
-    },
-    {
       "id": "/events/243122",
       "title": "Intro to Spanish (Beginners)",
       "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
@@ -2310,6 +2325,15 @@
       "link": "https://www.pembinavalleyonline.com/events/243122",
       "source": "pembinavalleyonline.com",
       "description": "Interested in learning Spanish but not sure where to start? This beginner-friendly course is a great introduction to the Spanish language! Participants will learn essential vocabulary, basic grammar, pronunciation, greetings, introductions, and everyday phrases to help them begin communicating in Spanish. Whether you&#39;re planning to travel, interested in another culture, or simply looking to learn a new skill, this class offers a welcoming environment to build your confidence and get started. Age: 16+ Instructor: Cecilia Gil $170 for 9 sessions Register at morden.ca/rec!"
+    },
+    {
+      "id": "/events/243606",
+      "title": "Step into Line Dancing!",
+      "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "date": "2027-02-24",
+      "link": "https://www.pembinavalleyonline.com/events/243606",
+      "source": "pembinavalleyonline.com",
+      "description": "Join instructor Tiffany Parada, who brings over 14 years of line dancing experience, for a fun-filled two-hour evening of line dancing! Open to all ages and skill levels, this is a great opportunity to try something new, learn some dance moves and have fun! The evening will include several beginner dances, along with a variety of music ranging from country, pop and rock to even some Irish jigs! Line dancing is great for the mind, body and soul, and no partner is required. Whether you&#39;re brand new to line dancing or have some experience, everyone is welcome! Just bring a pair of comfortable shoes, a smile and get ready to dance the night away! $20/participant Register at morden.ca/rec under the fitness tab!"
     },
     {
       "id": "flyers-7625",
@@ -2376,6 +2400,24 @@
       "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!"
     },
     {
+      "id": "/events/243780",
+      "title": "Cribbage Tournament",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-02-26",
+      "link": "https://www.pembinavalleyonline.com/events/243780",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00"
+    },
+    {
+      "id": "/events/229779",
+      "title": "Art Hive at WAC",
+      "time": "1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
+      "date": "2027-02-26",
+      "link": "https://www.pembinavalleyonline.com/events/229779",
+      "source": "pembinavalleyonline.com",
+      "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side."
+    },
+    {
       "id": "winkler-arts-art-hive-483",
       "title": "Art Hive",
       "time": "1:00 pm - 2:30 pm",
@@ -2394,6 +2436,15 @@
       "source": "Winkler Flyers",
       "category": "community",
       "description": "Winkler Centennial Arena"
+    },
+    {
+      "id": "/events/243862",
+      "title": "CMU Discover Day",
+      "time": "9:30 AM · Canadian Mennonite University, 500 Shaftesbury Blvd, Winnipeg, Manitoba",
+      "date": "2027-02-26",
+      "link": "https://www.pembinavalleyonline.com/events/243862",
+      "source": "pembinavalleyonline.com",
+      "description": "Discover what it means to belong to the CMU community — tour our campus, experience a sample class, meet professors, learn about student supports, and explore your interests. Full day: 9:30 AM – 2:30 PM Afternoon only: 12:30–2:30 PM"
     },
     {
       "id": "flyers-7637",
