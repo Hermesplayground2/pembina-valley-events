@@ -1,79 +1,8 @@
 {
-  "last_updated": "2026-12-29T11:02:31.445033+00:00",
+  "last_updated": "2026-12-30T11:05:04.577879+00:00",
   "generated_by": "pembina_publish_guard.py",
   "source": "pembina_publish_guard.py",
   "events": [
-    {
-      "id": "scrl-10004929-1798540200-1798543800@scrl.mb.libraries.coop",
-      "title": "MORDEN - Holiday Storytime",
-      "time": "10:30 AM · Morden Branch",
-      "date": "2026-12-29",
-      "link": "https://scrl.mb.libraries.coop/event/morden-holiday-storytime/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Get into the holiday spirit with a little seasonal magic! Join us for a cozy Holiday Storytime filled with festive stories, seasonal fun, and plenty of holiday cheer. Bring the little ones and enjoy a special morning of stories and fun with us! Date: December 29 Time: 10:30 AM Location: SCRL Morden Branch, 514 Stephen Street, Morden No registration required. We look forward to seeing you there!"
-    },
-    {
-      "id": "scrl-10004917-1798549200-1798560000@scrl.mb.libraries.coop",
-      "title": "WINKLER - Junior Dungeons & Dragons",
-      "time": "1:00 PM · Winkler Branch",
-      "date": "2026-12-29",
-      "link": "https://scrl.mb.libraries.coop/event/winkler-junior-dungeons-dragons-7/",
-      "source": "South Central Regional Library",
-      "category": "community",
-      "description": "Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Junior DnD moves from December 23 to December 29 at 1:00 PM. The session is open for ages 10-14. You will play with pre-made characters but you can customize the race (Dragonborn, Dwarf, Elf, Halfling or Human) and the class (Bard, Cleric, Fighter, Rogue, or Wizard), just let us know what you want when you register! Dice will be provided but feel free to bring yours. Beverages are provided, feel free to bring snacks! Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
-    },
-    {
-      "id": "/events/241435",
-      "title": "Junior Dungeons & Dragons at the Winkler Library",
-      "time": "1:00 PM · Winkler Library, 160 Main St, Winkler, MB",
-      "date": "2026-12-29",
-      "link": "https://www.pembinavalleyonline.com/events/241435",
-      "source": "pembinavalleyonline.com",
-      "description": "Dive into a fantasy world and complete epic quests with this tabletop role-playing game! Junior DnD moves from December 23 to December 29 at 1:00 PM. The session is open open for ages 10-14. You will play with pre-made characters but you can customize the race (Dragonborn, Dwarf, Elf, Halfling or Human) and the class (Bard, Cleric, Fighter, Rogue, or Wizard), just let us know what you want when you register! Dice will be provided but feel free to bring yours. Beverages are provided, feel free to bring snacks! Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com."
-    },
-    {
-      "id": "/events/235734",
-      "title": "Senior Skate - FREE - ICON Arena",
-      "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-29",
-      "link": "https://www.pembinavalleyonline.com/events/235734",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!"
-    },
-    {
-      "id": "morden-open-pickleball",
-      "title": "Pickleball",
-      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
-      "date": "2026-12-29",
-      "source": "local_curation"
-    },
-    {
-      "id": "morden-youth-pickleball",
-      "title": "Youth Pickleball",
-      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
-      "date": "2026-12-29",
-      "source": "local_curation"
-    },
-    {
-      "id": "morden-16plus-volleyball",
-      "title": "16+ Co-ed Volleyball",
-      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
-      "date": "2026-12-29",
-      "source": "local_curation"
-    },
     {
       "id": "scrl-10004918-1798635600-1798646400@scrl.mb.libraries.coop",
       "title": "Winkler - Teen Dungeons & Dragons",
