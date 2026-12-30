@@ -201,7 +201,7 @@ function combineDateTime(dateStr, timeStr) {
   let EVENTS = [];
   // Local businesses/shops are loaded from businesses.json by loadBusinesses().
   let BUSINESSES = [];
-  const isToday = (d) => d === winnipegTodayStr();
+  const isToday = (d) => new Date(d + 'T12:00:00').toDateString() === new Date().toDateString();
 
   const timeToSort = (timeStr) => {
     const t = String(timeStr).trim();
@@ -221,8 +221,11 @@ function combineDateTime(dateStr, timeStr) {
 
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const today = winnipegTodayDate();
-    const todayStr = winnipegTodayStr();
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const todayStr = today.getFullYear() + '-' +
+      String(today.getMonth() + 1).padStart(2, '0') + '-' +
+      String(today.getDate()).padStart(2, '0');
     const rangeEnd = new Date(today);
     rangeEnd.setDate(rangeEnd.getDate() + 6);
 
@@ -300,7 +303,7 @@ function combineDateTime(dateStr, timeStr) {
   function buildActivityWeek() {
     const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const now = winnipegTodayDate();
+    const now = new Date();
     const year = now.getFullYear();
     const startMonth = now.getMonth();
     const today = new Date(year, startMonth, now.getDate());
@@ -386,8 +389,8 @@ function combineDateTime(dateStr, timeStr) {
 
     container.innerHTML = '';
 
-    const now = winnipegTodayDate();
-    const todayStr = winnipegTodayStr();
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
     const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     if (label) {
       label.textContent = `${monthNames[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
@@ -450,8 +453,8 @@ function combineDateTime(dateStr, timeStr) {
   
   // ── Calendar ──────────────────────────────────────────────────────────────
   // Renders purely from EVENTS (loaded from events.json). No hardcoded data.
-  let CAL_YEAR = winnipegTodayDate().getFullYear();
-  let CAL_MONTH = winnipegTodayDate().getMonth();
+  let CAL_YEAR = new Date().getFullYear();
+  let CAL_MONTH = new Date().getMonth();
   let CAL_SELECTED = null;
 
   function buildCalendar(targetId) {
@@ -459,7 +462,7 @@ function combineDateTime(dateStr, timeStr) {
     if (!container) return;
     const scope = targetId || 'calendar-container';
 
-    const now = winnipegTodayDate();
+    const now = new Date();
     const monthNames = ['January','February','March','April','May','June','July',
                         'August','September','October','November','December'];
     const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -468,7 +471,7 @@ function combineDateTime(dateStr, timeStr) {
     const month = CAL_MONTH;
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const todayStr = winnipegTodayStr();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
     // Build a date->events map from EVENTS
     const eventsByDate = {};
@@ -687,73 +690,197 @@ function combineDateTime(dateStr, timeStr) {
     return { cls: 'tag-rest', label: category || 'Restaurant' };
   }
 
+  function escapeDealText(value) {
+    return String(value == null ? '' : value).replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  }
+
+  function dealPhoneHref(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw) return '';
+    const digits = raw.replace(/[^\d+]/g, '');
+    return digits ? 'tel:' + digits : '';
+  }
+
+  function dealMatchesFilter(d, filter) {
+    if (filter === 'all') return true;
+    if (filter === 'pizza') return d.category === 'Pizza';
+    if (filter === 'shop') return d.category === 'Grocery' || d.category === 'Shop';
+    if (filter === 'rest') return d.category !== 'Pizza' && d.category !== 'Event' && d.category !== 'Grocery' && d.category !== 'Shop';
+    return d.category === 'Event';
+  }
+
+  function dealSearchText(d) {
+    return [d.name, d.deal, d.price, d.location, d.address, d.category, d.notes, d.phone, d.schedule]
+      .map(v => String(v || '').toLowerCase())
+      .join(' ');
+  }
+
+  const bargainView = {
+    deals: [],
+    dealsUpdated: '',
+    activeFilter: 'all',
+    townFilter: '',
+    query: '',
+    sortMode: 'town',
+    shown: 6,
+    pageSize: 6,
+    loaded: false
+  };
+
   function renderBargains() {
     const box = document.getElementById('bargain-list');
     if (!box) return;
-    box.innerHTML = '';
 
-    let deals = [];
-    let dealsUpdated = '';
+    const countEl = document.getElementById('deal-count');
+    const searchEl = document.getElementById('deal-search');
+    const sortEl = document.getElementById('deal-sort');
+
+    if (bargainView.loaded) {
+      renderDealCards();
+      bindBargainControls();
+      return;
+    }
+
+    box.innerHTML = '';
     fetch('deals.json', { cache: 'no-store' })
       .then(r => r.json())
       .then(data => {
-        dealsUpdated = data.updated || '';
+        bargainView.dealsUpdated = data.updated || '';
         const today = bargainsToday();
-        deals = (data.deal_sources || []).filter(d => !dealIsExpired(d, today));
-        renderDealCards(deals);
+        bargainView.deals = (data.deal_sources || []).filter(d => d && !dealIsExpired(d, today));
+        bargainView.loaded = true;
+        renderDealCards();
+        bindBargainControls();
       })
       .catch(() => {
         box.innerHTML = '<p class="muted" style="padding:12px;">Deals loading failed — please refresh.</p>';
       });
 
-    function renderDealCards(list) {
-      box.innerHTML = '';
+    function visibleDeals() {
       const today = bargainsToday();
-      list.filter(d => !dealIsExpired(d, today)).forEach(d => {
+      const q = bargainView.query.trim().toLowerCase();
+      const list = bargainView.deals.filter(d => {
+        if (dealIsExpired(d, today)) return false;
+        if (!dealMatchesFilter(d, bargainView.activeFilter)) return false;
+        if (bargainView.townFilter && String(d.location || '') !== bargainView.townFilter) return false;
+        if (q && dealSearchText(d).indexOf(q) === -1) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (bargainView.sortMode === 'verified') {
+          const av = String(a.lastVerified || '');
+          const bv = String(b.lastVerified || '');
+          if (av !== bv) return bv.localeCompare(av);
+        }
+        const townCmp = String(a.location || '').localeCompare(String(b.location || ''));
+        if (townCmp) return townCmp;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+      return list;
+    }
+
+    function renderDealCards() {
+      box.innerHTML = '';
+      const list = visibleDeals();
+      const slice = list.slice(0, bargainView.shown);
+      slice.forEach(d => {
         const tag = dealTag(d.category);
-        const card = document.createElement('div');
+        const card = document.createElement('article');
         card.className = 'deal-card';
-        const priceBit = d.price ? '<div class="deal-meta">💵 ' + String(d.price).replace(/</g,'&lt;') + '</div>' : '';
-        const verifiedBit = d.lastVerified ? ' · Last verified: ' + String(d.lastVerified).replace(/</g,'&lt;') : '';
-        card.innerHTML = `
-          <div class="deal-name">${String(d.name || '').replace(/</g,'&lt;')}<span class="deal-tag ${tag.cls}">${tag.label}</span></div>
-          <div class="deal-loc">📍 ${String(d.location || '').replace(/</g,'&lt;')} · ${String(d.address || '').replace(/</g,'&lt;')}</div>
-          <div class="deal-text">${String(d.deal || '').replace(/</g,'&lt;')}</div>
-          ${priceBit}
-          <div class="deal-meta">📅 ${formatDealDates(d)}${d.phone ? ' · 📞 ' + String(d.phone).replace(/</g,'&lt;') : ''}${d.delivery ? ' · 🚚 ' + String(d.delivery).replace(/</g,'&lt;') : ''}${verifiedBit}</div>
-          ${d.notes ? '<div class="deal-meta" style="font-style:italic;">' + String(d.notes).replace(/</g,'&lt;') + '</div>' : ''}
-          <div style="margin-top:10px;">
-            <a class="deal-link" href="${String(d.url || '#').replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Visit / Order →</a>
-          </div>
-        `;
+        const headline = escapeDealText(d.deal || d.name || 'Deal');
+        const price = d.price ? '<div class="deal-price">' + escapeDealText(d.price) + '</div>' : '';
+        const town = d.location ? '<button type="button" class="deal-chip deal-town" data-town="' + escapeDealText(d.location) + '">' + escapeDealText(d.location) + '</button>' : '';
+        const phoneHref = dealPhoneHref(d.phone);
+        const phone = phoneHref ? '<a class="deal-chip deal-phone" href="' + escapeDealText(phoneHref) + '">' + escapeDealText(d.phone) + '</a>' : '';
+        const verifiedBit = d.lastVerified ? ' · Last verified: ' + escapeDealText(d.lastVerified) : '';
+        const deliveryBit = d.delivery ? ' · ' + escapeDealText(d.delivery) : '';
+        const addressBit = d.address ? escapeDealText(d.address) : '';
+        card.innerHTML =
+          '<div class="deal-top"><h3 class="deal-headline">' + headline + '</h3>' + price + '</div>' +
+          '<div class="deal-name">' + escapeDealText(d.name || '') + '<span class="deal-tag ' + tag.cls + '">' + tag.label + '</span></div>' +
+          '<div class="deal-chips">' + town + phone + '</div>' +
+          (addressBit ? '<div class="deal-meta">' + addressBit + '</div>' : '') +
+          '<div class="deal-meta">' + escapeDealText(formatDealDates(d)) + deliveryBit + verifiedBit + '</div>' +
+          (d.notes ? '<div class="deal-meta">' + escapeDealText(d.notes) + '</div>' : '') +
+          '<a class="deal-link" href="' + escapeDealText(d.url || '#') + '" target="_blank" rel="noopener">Visit / Order</a>';
         box.appendChild(card);
       });
-      if (!box.children.length) {
+      if (!list.length) {
         box.innerHTML = '<p class="muted" style="padding:12px;">No current bargains in this filter.</p>';
+      } else if (bargainView.shown < list.length) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'deal-more';
+        more.textContent = 'Show more deals (' + (list.length - bargainView.shown) + ' left)';
+        more.addEventListener('click', () => {
+          bargainView.shown += bargainView.pageSize;
+          renderDealCards();
+        });
+        box.appendChild(more);
+        if ('IntersectionObserver' in window) {
+          const watcher = new IntersectionObserver((entries) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              watcher.disconnect();
+              bargainView.shown += bargainView.pageSize;
+              renderDealCards();
+            }
+          }, { rootMargin: '120px' });
+          watcher.observe(more);
+        }
       }
       const note = document.createElement('p');
       note.className = 'notes-text';
-      note.textContent = '💡 Deals change often — always confirm current offers with the business. Last updated: ' + (dealsUpdated || 'unknown');
+      note.textContent = 'Deals change often — always confirm current offers with the business. Last updated: ' + (bargainView.dealsUpdated || 'unknown');
       box.appendChild(note);
+      if (countEl) {
+        countEl.textContent = list.length + (list.length === 1 ? ' deal' : ' deals') +
+          (bargainView.townFilter ? ' in ' + bargainView.townFilter : '') +
+          (bargainView.shown < list.length ? ' · showing ' + Math.min(bargainView.shown, list.length) : '');
+      }
     }
 
-    const filterBtns = document.querySelectorAll('#page-bargains .filter-btn');
-    filterBtns.forEach(btn => {
-      if (btn.dataset.bound === '1') return;
-      btn.dataset.bound = '1';
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        const filtered = f === 'all' ? deals : deals.filter(d =>
-          f === 'pizza' ? d.category === 'Pizza' :
-          f === 'shop' ? (d.category === 'Grocery' || d.category === 'Shop') :
-          f === 'rest' ? (d.category !== 'Pizza' && d.category !== 'Event' && d.category !== 'Grocery' && d.category !== 'Shop') :
-          d.category === 'Event'
-        );
-        renderDealCards(filtered);
+    function bindBargainControls() {
+      const filterBtns = document.querySelectorAll('#page-bargains .filter-btn');
+      filterBtns.forEach(btn => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          bargainView.activeFilter = btn.dataset.filter || 'all';
+          bargainView.shown = bargainView.pageSize;
+          renderDealCards();
+        });
       });
-    });
+
+      if (searchEl && searchEl.dataset.bound !== '1') {
+        searchEl.dataset.bound = '1';
+        searchEl.addEventListener('input', () => {
+          bargainView.query = searchEl.value || '';
+          bargainView.shown = bargainView.pageSize;
+          renderDealCards();
+        });
+      }
+      if (sortEl && sortEl.dataset.bound !== '1') {
+        sortEl.dataset.bound = '1';
+        sortEl.addEventListener('change', () => {
+          bargainView.sortMode = sortEl.value === 'verified' ? 'verified' : 'town';
+          bargainView.shown = bargainView.pageSize;
+          renderDealCards();
+        });
+      }
+      if (box.dataset.bound !== '1') {
+        box.dataset.bound = '1';
+        box.addEventListener('click', (ev) => {
+          const chip = ev.target.closest('.deal-town');
+          if (!chip) return;
+          const town = chip.getAttribute('data-town') || '';
+          bargainView.townFilter = bargainView.townFilter === town ? '' : town;
+          bargainView.shown = bargainView.pageSize;
+          renderDealCards();
+        });
+      }
+    }
   }
 
   // ===================== SEARCH ENGINE =====================
@@ -1470,14 +1597,9 @@ const initPage = () => {
   function updateLastUpdated() {
     const el = document.getElementById('last-updated');
     if (!el) return;
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Winnipeg',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23'
-    }).formatToParts(new Date());
-    const hh = (parts.find((part) => part.type === 'hour') || {}).value || '00';
-    const mm = (parts.find((part) => part.type === 'minute') || {}).value || '00';
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
     el.textContent = 'Last updated ' + hh + ':' + mm;
   }
 
@@ -1527,18 +1649,6 @@ if (document.readyState === 'loading') {
 
   const WEATHER_MEDIA_VERSION = '1798249001';
   let lastWeatherContext = { isDay: true, hour: 12, month: 11, sunrise: '', sunset: '' };
-
-  function winnipegTodayStr() {
-    const parts = manitobaNowParts();
-    return parts.year + '-' + String(parts.month + 1).padStart(2, '0') + '-' + String(parts.day).padStart(2, '0');
-  }
-
-  function winnipegTodayDate() {
-    const parts = manitobaNowParts();
-    const day = new Date(parts.year, parts.month, parts.day);
-    day.setHours(0, 0, 0, 0);
-    return day;
-  }
 
   function manitobaNowParts(date) {
     const when = date || new Date();
@@ -2226,7 +2336,8 @@ if (document.readyState === 'loading') {
   function renderFeatured() {
     const container = document.getElementById('featured-events');
     if (!container) return;
-    const now = winnipegTodayDate();
+    const now = new Date();
+    now.setHours(0,0,0,0);
     // Only show upcoming events from events.json, not "TBD", "Spring", etc.
     const featured = EVENTS.filter(ev => {
       const d = new Date(ev.date + 'T12:00:00');

@@ -55,11 +55,9 @@ def site_today() -> datetime.date:
         from zoneinfo import ZoneInfo
         return datetime.datetime.now(ZoneInfo("America/Winnipeg")).date()
     except Exception:
-        # No tzdata available. Manitoba stays on UTC−5 year-round from
-        # 8 March 2026; earlier dates still use the old Central DST rule.
+        # No tzdata available: Manitoba is UTC-6 (CST) / UTC-5 (CDT).
+        # Approximate DST with the US rule so the date is still right.
         utc = datetime.datetime.now(datetime.timezone.utc)
-        if utc.date() >= datetime.date(2026, 3, 8):
-            return (utc + datetime.timedelta(hours=-5)).date()
         y = utc.year
         mar = datetime.datetime(y, 3, 8, tzinfo=datetime.timezone.utc)
         mar += datetime.timedelta(days=(6 - mar.weekday()) % 7)   # 2nd Sunday
