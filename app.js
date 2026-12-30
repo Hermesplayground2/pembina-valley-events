@@ -1355,29 +1355,7 @@ function combineDateTime(dateStr, timeStr) {
     else if (mq.addListener) mq.addListener(onChange);
   }
 
-  function initStylePreviewBar() {
-    const style = document.documentElement.getAttribute('data-style');
-    if (!style || document.getElementById('style-preview-bar')) return;
-    const labels = { a: 'A · Subtle glass', b: 'B · Frosted glass', c: 'C · Soft / airy' };
-    const bar = document.createElement('div');
-    bar.id = 'style-preview-bar';
-    const hash = location.hash || '';
-    bar.innerHTML = '<span>Style preview: ' + (labels[style] || style) + '</span>' +
-      '<a href="./' + hash + '">Current</a>' +
-      '<a href="?style=a' + hash + '"' + (style === 'a' ? ' aria-current="page"' : '') + '>A</a>' +
-      '<a href="?style=b' + hash + '"' + (style === 'b' ? ' aria-current="page"' : '') + '>B</a>' +
-      '<a href="?style=c' + hash + '"' + (style === 'c' ? ' aria-current="page"' : '') + '>C</a>';
-    document.body.insertBefore(bar, document.body.firstChild);
-    const nav = document.querySelector('nav');
-    const syncNavOffset = () => {
-      if (nav) nav.style.top = bar.offsetHeight + 'px';
-    };
-    syncNavOffset();
-    window.addEventListener('resize', syncNavOffset);
-  }
-
 const initPage = () => {
-    initStylePreviewBar();
     initForecastToggle();
     initSearch();
     try {
