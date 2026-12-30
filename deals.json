@@ -2,7 +2,7 @@
   "updated": "2026-12-29",
   "deal_sources": [
     {
-      "name": "Boston Pizza Morden",
+      "name": "Boston Pizza Morden — DoorDash",
       "category": "Pizza",
       "location": "Morden",
       "address": "215 La Verendrye Blvd, Morden",
@@ -16,10 +16,10 @@
       "schedule": null,
       "lastVerified": "2026-12-29",
       "delivery": "Yes (DoorDash)",
-      "notes": "DoorDash Morden listing shows 20% off on CA$50+. A maximum discount cap was not printed on that public listing — confirm the cap and eligibility in the DoorDash app before ordering."
+      "notes": "DoorDash Morden listing shows 20% off on CA$50+. Confirm the discount cap and eligibility in the DoorDash app before ordering."
     },
     {
-      "name": "Boston Pizza Morden",
+      "name": "Boston Pizza Morden — Pasta Tuesday",
       "category": "Pizza",
       "location": "Morden",
       "address": "215 La Verendrye Blvd, Morden",
@@ -36,7 +36,7 @@
       "notes": "Official Boston Pizza promotion. Available in-restaurant, takeout, and delivery at participating locations. Confirm with the Morden restaurant."
     },
     {
-      "name": "Boston Pizza Morden",
+      "name": "Boston Pizza Morden — $15 Lunch",
       "category": "Pizza",
       "location": "Morden",
       "address": "215 La Verendrye Blvd, Morden",
@@ -53,7 +53,7 @@
       "notes": "Official Boston Pizza lunch menu. Restaurant lunch hours may vary. 20-minute dine-in guarantee has conditions. Confirm with the Morden restaurant."
     },
     {
-      "name": "Boston Pizza Morden",
+      "name": "Boston Pizza Morden — Pair It Up",
       "category": "Pizza",
       "location": "Morden",
       "address": "215 La Verendrye Blvd, Morden",

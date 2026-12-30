@@ -661,15 +661,12 @@ function combineDateTime(dateStr, timeStr) {
     const from = d.valid_from || '';
     const until = d.valid_until;
     const expired = dealIsExpired(d, today);
-    const startsFuture = from && from > today;
     const parts = [];
     if (d.schedule) parts.push(d.schedule);
-    else if (from) parts.push('Starts ' + from);
-    else parts.push('Confirm with business');
+    if (from) parts.push('Starts ' + from);
     if (until) parts.push('Ends ' + until);
-    else parts.push('Confirm with business');
+    if (!until) parts.push('Confirm with business');
     if (expired) parts.push('Expired');
-    if (startsFuture) parts.push('Starts ' + from);
     return parts.join(' · ');
   }
 
