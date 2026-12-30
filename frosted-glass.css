@@ -143,7 +143,11 @@ nav {
 .cal-nav-btn,
 .forecast-toggle,
 #page-bargains .filter-btn,
-#page-bargains .deal-link {
+#page-bargains .deal-link,
+#page-bargains .deal-chip,
+#page-bargains .deal-more,
+#page-bargains .deal-search,
+#page-bargains .deal-sort {
   border-radius: var(--glass-radius-chip) !important;
 }
 

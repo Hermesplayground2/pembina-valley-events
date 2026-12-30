@@ -1558,7 +1558,8 @@
         <div id="heroWeatherOverlay" style="position:absolute;left:16px;bottom:16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none;z-index:2;">
           <div id="heroTemp" style="font-size:3rem;font-weight:900;letter-spacing:-0.04em;line-height:1;">--°</div>
           <div id="heroCondition" style="font-size:1.05rem;font-weight:700;margin-top:6px;">Loading...</div>
-          <div id="heroLocation" style="font-size:0.85rem;opacity:0.9;margin-top:2px;">Pembina, MB</div>
+          <div id="heroFeels" style="font-size:0.85rem;opacity:0.92;margin-top:4px;"></div>
+          <div id="heroLocation" style="font-size:0.85rem;opacity:0.9;margin-top:2px;">Pembina Valley</div>
         </div>
       </div>
     </section>
@@ -2088,32 +2089,116 @@
 
   <div class="page" id="page-bargains">
     <style>
-      #page-bargains .deal-card {
-        background: rgba(15, 23, 42, 0.55);
-        border: 1px solid rgba(255,255,255,0.12);
+      #page-bargains .deal-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        margin: 0 0 12px;
+      }
+      #page-bargains .deal-search,
+      #page-bargains .deal-sort {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
         border-radius: 12px;
-        padding: 16px;
-        margin-bottom: 14px;
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(15, 23, 42, 0.72);
+        color: #f8fafc;
+        font: inherit;
+        font-size: 0.9rem;
       }
-      #page-bargains .deal-card:hover { border-color: #f59e0b; transform: translateY(-2px); }
-      #page-bargains .deal-name { font-weight: 800; font-size: 1.05rem; color: #fbbf24; margin-bottom: 4px; }
-      #page-bargains .deal-loc { font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; }
-      #page-bargains .deal-text { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 6px; }
-      #page-bargains .deal-meta { font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px; }
-      #page-bargains .deal-link {
-        display: inline-block;
-        padding: 6px 12px;
-        border-radius: 8px;
-        background: rgba(37, 99, 235, 0.25);
-        color: #93c5fd;
-        font-weight: 700;
+      #page-bargains .deal-search::placeholder { color: #dbe4f0; }
+      #page-bargains .deal-search:focus-visible,
+      #page-bargains .deal-sort:focus-visible,
+      #page-bargains .filter-btn:focus-visible,
+      #page-bargains .deal-chip:focus-visible,
+      #page-bargains .deal-link:focus-visible,
+      #page-bargains .deal-more:focus-visible {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+      }
+      #page-bargains .deal-count {
+        margin: 0 0 10px;
+        color: #e2e8f0;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+      #page-bargains .deal-card {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      #page-bargains .deal-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      #page-bargains .deal-headline {
+        margin: 0;
+        font-weight: 800;
+        font-size: 1.02rem;
+        line-height: 1.3;
+        color: #f8fafc;
+      }
+      #page-bargains .deal-price {
+        flex: 0 0 auto;
+        max-width: 46%;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.2);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        color: #fde68a;
         font-size: 0.78rem;
-        text-decoration: none;
-        border: 1px solid rgba(37, 99, 235, 0.4);
-        transition: background 0.15s ease;
+        font-weight: 800;
+        text-align: right;
       }
-      #page-bargains .deal-link:hover { background: rgba(37, 99, 235, 0.4); }
+      #page-bargains .deal-name {
+        margin: 4px 0 8px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        color: #fbbf24;
+      }
+      #page-bargains .deal-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 8px;
+      }
+      #page-bargains .deal-chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(15, 23, 42, 0.55);
+        color: #f8fafc;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      #page-bargains .deal-chip:hover { border-color: #fbbf24; color: #fde68a; }
+      #page-bargains .deal-text { font-size: 0.86rem; color: #e2e8f0; margin: 0 0 6px; }
+      #page-bargains .deal-meta { font-size: 0.78rem; color: #dbe4f0; margin: 0 0 8px; }
+      #page-bargains .deal-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: #1d4ed8;
+        color: #f8fafc;
+        font-weight: 800;
+        font-size: 0.86rem;
+        text-decoration: none;
+        border: 1px solid #93c5fd;
+      }
+      #page-bargains .deal-link:hover { background: #2563eb; }
       #page-bargains .deal-tag {
         display: inline-block;
         font-size: 0.7rem;
@@ -2123,41 +2208,70 @@
         margin-left: 8px;
         vertical-align: middle;
       }
-      #page-bargains .tag-pizza { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-      #page-bargains .tag-rest { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
-      #page-bargains .tag-event { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+      #page-bargains .tag-pizza { background: rgba(239, 68, 68, 0.28); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.45); }
+      #page-bargains .tag-rest { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border: 1px solid rgba(110, 231, 183, 0.45); }
+      #page-bargains .tag-event { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(252, 211, 77, 0.45); }
       #page-bargains .deal-filter {
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
       }
       #page-bargains .filter-btn {
+        min-height: 40px;
         padding: 6px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.15);
-        background: rgba(15, 23, 42, 0.5);
-        color: #cbd5e1;
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(15, 23, 42, 0.62);
+        color: #f8fafc;
         font-size: 0.8rem;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.15s ease;
       }
-      #page-bargains .filter-btn.active { background: rgba(37, 99, 235, 0.35); color: #93c5fd; border-color: rgba(37, 99, 235, 0.5); }
-      #page-bargains .filter-btn:hover { border-color: #f59e0b; color: #fbbf24; }
-      #page-bargains .notes-text { font-size: 0.75rem; color: #64748b; margin-top: 10px; font-style: italic; }
+      #page-bargains .filter-btn.active { background: rgba(37, 99, 235, 0.55); color: #f8fafc; border-color: #93c5fd; }
+      #page-bargains .filter-btn:hover { border-color: #fbbf24; color: #fde68a; }
+      #page-bargains .deal-more {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin: 4px 0 8px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(15, 23, 42, 0.72);
+        color: #f8fafc;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      #page-bargains .notes-text { font-size: 0.78rem; color: #dbe4f0; margin-top: 10px; }
+      @media (max-width: 640px) {
+        #page-bargains .deal-toolbar { grid-template-columns: 1fr; }
+        #page-bargains .deal-top { flex-direction: column; }
+        #page-bargains .deal-price { max-width: 100%; text-align: left; }
+        #page-bargains .deal-link { width: 100%; }
+      }
     </style>
     <section class="section">
       <h2 class="section-title">🍽️ Bargains & Food Deals</h2>
       <p class="section-subtitle">Current specials across the Pembina Valley — Winkler, Morden, Altona, and nearby. Tap a place to visit its page or order online.</p>
       <div class="spacer"></div>
       <div class="deal-filter">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="pizza">🍕 Pizza</button>
-        <button class="filter-btn" data-filter="rest">🍽️ Restaurants</button>
-        <button class="filter-btn" data-filter="shop">🛒 Shops</button>
-        <button class="filter-btn" data-filter="event">🎉 Events</button>
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="pizza" type="button">🍕 Pizza</button>
+        <button class="filter-btn" data-filter="rest" type="button">🍽️ Restaurants</button>
+        <button class="filter-btn" data-filter="shop" type="button">🛒 Shops</button>
+        <button class="filter-btn" data-filter="event" type="button">🎉 Events</button>
       </div>
+      <div class="deal-toolbar">
+        <label class="deal-search-label" for="deal-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search bargains</label>
+        <input id="deal-search" class="deal-search" type="search" placeholder="Search deals, towns, or stores" autocomplete="off">
+        <label class="deal-sort-label" for="deal-sort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Sort bargains</label>
+        <select id="deal-sort" class="deal-sort">
+          <option value="town">Sort by town</option>
+          <option value="verified">Newest verified</option>
+        </select>
+      </div>
+      <p id="deal-count" class="deal-count" role="status" aria-live="polite"></p>
       <div id="bargain-list"></div>
     </section>
   </div>
@@ -2229,6 +2343,6 @@ function copyEventDetails(title, time, date, location) {
 </script>
 
 
-<script src="/app.js?v=20261230restorepages"></script>
+<script src="/app.js?v=20261230bargains"></script>
 </body>
 </html>
