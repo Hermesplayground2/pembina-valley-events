@@ -1,7 +1,7 @@
 {
   "last_updated": "2026-11-06",
   "source": "local_curation",
-  "note": "City of Morden recreation programs, which the pembinavalleyonline/gwevents crawlers do not carry. Fixed-date entries use 'date'; recurring programs use 'weekdays' (Mon=0 .. Sun=6) and get the next occurrence computed at merge time, so an ongoing weekly program never drops off the site once its representative date passes.",
+  "note": "City of Morden recreation programs, which the pembinavalleyonline/gwevents crawlers do not carry. Fixed-date entries use 'date'; recurring programs use 'weekdays' (Mon=0 .. Sun=6) and are expanded across the 60-day fetch window.",
   "events": [
     {
       "id": "morden-wreath-making",
@@ -76,7 +76,7 @@
     {
       "id": "morden-open-pickleball",
       "title": "Pickleball",
-      "weekdays": [0, 1, 2],
+      "weekdays": [6, 0, 1],
       "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
       "category": "sports",
       "location": "Morden",

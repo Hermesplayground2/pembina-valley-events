@@ -949,6 +949,9 @@ def event_key(event: dict) -> str:
 
 def event_town(event: dict) -> str | None:
     """Town named in the venue. The last mention wins; the city usually trails the street."""
+    explicit = str(event.get("town") or "").strip()
+    if explicit in TOWN_PATTERNS:
+        return explicit
     blob = venue_text(event)
     found: list[tuple[int, str]] = []
     for town, pattern in TOWN_PATTERNS.items():

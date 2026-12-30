@@ -19,11 +19,12 @@ Filter (per user values — common sense, fact, reality; Bible true; kids-friend
 Reliable:
   - Parses each page independently (no concatenated-blob split bugs).
   - Event matching is order-independent (href and class can appear in any order).
-  - Stops fetching once the 14-day window is covered or 30 pages fetched.
+  - Walks pagination even when pages repeat or skip dates.
   - On any failure the previous events.json is untouched.
   - Atomic write via temp file + rename.
   - Rejects files < 500 bytes (likely failed parse) and restores previous.
   - Skips commit/push when content is byte-identical to what is already committed.
+  - Pass --no-publish to write events.json without committing.
 """
 
 from __future__ import annotations
@@ -37,6 +38,9 @@ import tempfile
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+from event_common import DROP_TERMS as COMMON_DROP_TERMS
+from event_common import finalize_events, should_keep as common_should_keep
 
 REPO_DIR = Path(__file__).resolve().parent
 EVENTS_JSON = REPO_DIR / "events.json"
@@ -70,20 +74,11 @@ def site_today() -> datetime.date:
 # Filtering
 # ---------------------------------------------------------------------------
 
-DROP_TERMS = [
-    "pride",
-    "bingo",
-    "farmers market",
-    "council meeting",
-]
+DROP_TERMS = list(COMMON_DROP_TERMS)
 
 
 def should_keep(event: dict[str, Any]) -> bool:
-    combined = f"{(event.get('title') or '')} {(event.get('description') or '')}".lower()
-    for term in DROP_TERMS:
-        if term in combined:
-            return False
-    return True
+    return common_should_keep(event)
 
 
 # HTML entity decoder — turns &#39; → ', &amp; → &, etc.
@@ -211,6 +206,7 @@ def _clean_text(text: str) -> str:
 
 
 def _parse_date(text: str) -> datetime.date | None:
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
     for fmt in (
         "%A, %B %d, %Y",
         "%A, %B %d %Y",
@@ -218,7 +214,7 @@ def _parse_date(text: str) -> datetime.date | None:
         "%A, %B %d,%Y",
     ):
         try:
-            return datetime.datetime.strptime(text.strip(), fmt).date()
+            return datetime.datetime.strptime(cleaned, fmt).date()
         except ValueError:
             continue
     return None
@@ -242,7 +238,7 @@ def iter_event_wraps(body: str):
         yield href, m.group(2)
 
 
-def parse_single_page(html: str, max_age_days: int = 14) -> list[dict[str, Any]]:
+def parse_single_page(html: str, max_age_days: int = 14, fetch_details: bool = True) -> list[dict[str, Any]]:
     """
     Parse ONE page.  Returns events whose dates fall within `max_age_days`
     of today.
@@ -284,12 +280,13 @@ def parse_single_page(html: str, max_age_days: int = 14) -> list[dict[str, Any]]
 
             time_display = f"{time_str} · {location}" if location else time_str
 
-            # Fetch the event page once to pull the real description text.
-            try:
-                page_html = fetch_page(f"https://www.pembinavalleyonline.com{event_id}")
-                description = _extract_description(page_html)
-            except Exception:
-                description = ""
+            description = ""
+            if fetch_details:
+                try:
+                    page_html = fetch_page(f"https://www.pembinavalleyonline.com{event_id}")
+                    description = _extract_description(page_html)
+                except Exception:
+                    description = ""
 
             events.append({
                 "id": event_id,
@@ -299,6 +296,7 @@ def parse_single_page(html: str, max_age_days: int = 14) -> list[dict[str, Any]]
                 "link": f"https://www.pembinavalleyonline.com{event_id}",
                 "source": "pembinavalleyonline.com",
                 "description": description,
+                "location": location,
             })
 
     events.sort(key=lambda e: (e["date"], e["time"]))
@@ -309,82 +307,84 @@ def fetch_events(max_days: int = 14, max_pages: int = 30) -> list[dict[str, Any]
     """
     Fetch up to `max_pages` pages, parse each, return events in the
     next `max_days`.
+
+    Pembina Valley Online pagination repeats earlier days and sometimes
+    skips a date, so the crawl keeps going after a duplicate page and does
+    not stop just because one page reached the end of the window.
     """
-    all_events: list[dict[str, Any]] = []
+    listings: list[dict[str, Any]] = []
     today = site_today()
     window_end = today + datetime.timedelta(days=max_days)
     seen_ids: set[str] = set()
-    seen_title_date: set[tuple[str, str]] = set()
     pages_fetched = 0
-    # The source re-serves overlapping slices of the calendar, so a page can
-    # come back entirely duplicate without meaning the calendar is exhausted.
-    # Stopping on the FIRST such page truncated the crawl by 4-5 pages run to
-    # run (374-425 events from an identical source). Tolerate a short streak,
-    # and treat a genuinely empty page as the real end.
     empty_streak = 0
+    failed_pages = 0
+    latest_seen: datetime.date | None = None
 
     for page in range(1, max_pages + 1):
         url = f"https://www.pembinavalleyonline.com/events?page={page}"
         try:
             html = fetch_page_polite(url)
         except Exception as exc:
+            failed_pages += 1
             log(f"fetch page {page} failed: {exc}")
+            empty_streak += 1
+            if empty_streak >= 4:
+                log("4 consecutive failed/duplicate pages — stopping")
+                break
             continue
 
         pages_fetched += 1
-        page_events = parse_single_page(html, max_age_days=max_days)
+        page_events = parse_single_page(html, max_age_days=max_days, fetch_details=False)
+        headers = [_parse_date(h) for h in DAY_HEADER_RE.findall(html)]
+        header_dates = [d for d in headers if d is not None]
+        if header_dates:
+            page_latest = max(header_dates)
+            latest_seen = page_latest if latest_seen is None else max(latest_seen, page_latest)
         log(f"page {page}: {len(page_events)} events in window")
 
         new_count = 0
-        for e in page_events:
-            if e["id"] in seen_ids:
+        for event in page_events:
+            if event["id"] in seen_ids:
                 continue
-            seen_ids.add(e["id"])
-            # Title+date dedup: skip when the same event already appears on
-            # the same date under a slightly different title. Catches source-site
-            # duplicates like "KINDNESS HORSE CAMP" + "KINDNESS HORSE CAMP"
-            # (identical), "Walk With Jesus" + "Walk with Jesus - Steinbach 2026"
-            # (one is a sub-page variant of the other), and prefix/suffix variants.
-            title_l = e["title"].strip().lower()
-            key_exact = (title_l, e["date"])
-            if key_exact in seen_title_date:
-                continue
-            # Also catch when an existing seen title is a prefix/suffix of this
-            # title on the same date (variant pages for the same event).
-            dup = False
-            for (seen_title, seen_date) in seen_title_date:
-                if seen_date != e["date"]:
-                    continue
-                if (title_l.startswith(seen_title) or seen_title.startswith(title_l)
-                        or title_l in seen_title or seen_title in title_l):
-                    dup = True
-                    break
-            if dup:
-                continue
-            seen_title_date.add(key_exact)
-            all_events.append(e)
+            seen_ids.add(event["id"])
+            listings.append(event)
             new_count += 1
 
-        if not page_events:
+        if not header_dates and not page_events:
             log(f"page {page}: empty page — end of pagination")
             break
 
         if new_count == 0:
             empty_streak += 1
-            log(f"page {page}: no new events (streak {empty_streak}/3)")
-            if empty_streak >= 3:
-                log("3 consecutive pages with no new events — stopping")
+            log(f"page {page}: no new events (streak {empty_streak}/4)")
+            # Keep walking past repeats. Stop only after a streak, and only
+            # once the crawl has already seen dates at or beyond the window.
+            if empty_streak >= 4 and latest_seen and latest_seen >= window_end:
+                log("repeated pages after the window — stopping")
+                break
+            if empty_streak >= 6:
+                log("6 consecutive pages with no new events — stopping")
                 break
             continue
         empty_streak = 0
 
-        if page_events:
-            latest = max(
-                datetime.date.fromisoformat(e["date"]) for e in page_events
+    log(f"listing crawl: {pages_fetched} pages, {len(listings)} unique events, {failed_pages} failed pages")
+
+    all_events: list[dict[str, Any]] = []
+    for event in listings:
+        description = ""
+        try:
+            page_html = fetch_page_polite(
+                f"https://www.pembinavalleyonline.com{event['id']}",
+                max_retries=2,
             )
-            if latest >= window_end:
-                log(f"page {page} reached {latest} — window covered")
-                break
+            description = _extract_description(page_html)
+        except Exception:
+            description = ""
+        event = dict(event)
+        event["description"] = description
+        all_events.append(event)
 
     all_events.sort(key=lambda e: (e["date"], e["time"]))
     log(f"fetched {pages_fetched} pages, {len(all_events)} unique events")
@@ -493,33 +493,49 @@ def log(msg: str) -> None:
     print(f"{LOG_PREFIX} {ts} {msg}", flush=True)
 
 
-def run() -> int:
+def run(publish: bool = True) -> int:
     log("start")
 
-    log("fetching pages")
-    raw_events = fetch_events(max_days=60, max_pages=60)
-    log(f"raw events in window: {len(raw_events)}")
+    raw_events: list[dict[str, Any]] = []
+    try:
+        log("fetching pages")
+        raw_events = fetch_events(max_days=60, max_pages=60)
+        log(f"pembinavalleyonline.com: {len(raw_events)} event(s) in window")
+    except Exception as exc:
+        log(f"pembinavalleyonline.com crawl failed: {exc!r} — continuing with other sources")
+        raw_events = []
 
-    kept = [e for e in raw_events if should_keep(e)]
-    dropped = len(raw_events) - len(kept)
-    log(f"kept: {len(kept)}, dropped: {dropped}")
-    for e in raw_events:
-        if not should_keep(e):
-            log(f"  dropped: {e['title']!r} ({e['date']})")
+    kept = list(raw_events)
 
     # Curated local events the crawlers do not carry (City of Morden rec
-    # programs). Merged last so they survive every crawl.
+    # programs). Merged so they survive every crawl.
     from manual_events import merge as merge_manual
     _before = len(kept)
     kept = merge_manual(kept)
-    if len(kept) != _before:
-        log(f"merged {len(kept) - _before} curated event(s)")
+    log(f"local_curation: added {len(kept) - _before} event(s)")
 
-    from fetch_extra_sources import merge as merge_extra
+    from fetch_extra_sources import SOURCE_COUNTS, merge as merge_extra
     _before = len(kept)
-    kept = merge_extra(kept)
-    if len(kept) != _before:
-        log(f"merged {len(kept) - _before} extra-source event(s)")
+    try:
+        kept = merge_extra(kept)
+    except Exception as exc:
+        log(f"extra sources merge failed: {exc!r} — keeping events already collected")
+    log(f"extra sources added {len(kept) - _before} row(s) before dedupe")
+    for name, count in SOURCE_COUNTS.items():
+        log(f"  source count: {name} = {count}")
+
+    kept, stats = finalize_events(kept)
+    log(
+        "finalize: "
+        f"input={stats['input']} kept={stats['output']} "
+        f"filter={stats['dropped_filter']} region={stats['dropped_region']} "
+        f"notice={stats['dropped_notice']} window={stats['dropped_window']} "
+        f"deduped={stats['deduped']}"
+    )
+
+    if not kept:
+        log("no events collected — keeping previous events.json")
+        return 1
 
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     output: dict[str, Any] = {
@@ -557,6 +573,10 @@ def run() -> int:
     except Exception as exc:
         log(f"town page generation failed: {exc} — events.json will still publish")
 
+    if not publish:
+        log("(--no-publish) wrote events.json and pages locally; skipping git")
+        return 0
+
     publish_paths = [EVENTS_JSON, *page_paths]
     events_changed = file_changed_since_commit(EVENTS_JSON)
     pages_changed = any(path_changed_since_commit(path) for path in page_paths)
@@ -581,4 +601,4 @@ def run() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    sys.exit(run(publish="--no-publish" not in sys.argv))
