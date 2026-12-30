@@ -643,17 +643,39 @@ function combineDateTime(dateStr, timeStr) {
     });
   }
 
+  function bargainsToday() {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Winnipeg',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+  }
+
+  function dealIsExpired(d, today) {
+    return !!(d.valid_until && d.valid_until < today);
+  }
+
   function formatDealDates(d) {
-    const today = new Date().toISOString().slice(0, 10);
-    const from = d.valid_from || '–';
+    const today = bargainsToday();
+    const from = d.valid_from || '';
     const until = d.valid_until;
-    const expired = until && until < today;
-    const startsFuture = from && from > today;
-    let label = from === '–' ? 'Anfrage erforderlich' : `Start: ${from}`;
-    label += until ? ` · Ende: ${until}` : ' · Fortlaufend';
-    if (expired) label += ' ❌ ABGELAUFEN';
-    if (startsFuture) label += ' (Start ' + from + ')';
-    return label;
+    const expired = dealIsExpired(d, today);
+    const parts = [];
+    if (d.schedule) parts.push(d.schedule);
+    if (from) parts.push('Starts ' + from);
+    if (until) parts.push('Ends ' + until);
+    if (!until) parts.push('Confirm with business');
+    if (expired) parts.push('Expired');
+    return parts.join(' · ');
+  }
+
+  function dealTag(category) {
+    if (category === 'Pizza') return { cls: 'tag-pizza', label: 'Pizza' };
+    if (category === 'Event') return { cls: 'tag-event', label: 'Event' };
+    if (category === 'Grocery') return { cls: 'tag-rest', label: 'Grocery' };
+    if (category === 'Shop') return { cls: 'tag-rest', label: 'Shop' };
+    return { cls: 'tag-rest', label: category || 'Restaurant' };
   }
 
   function renderBargains() {
@@ -662,51 +684,62 @@ function combineDateTime(dateStr, timeStr) {
     box.innerHTML = '';
 
     let deals = [];
+    let dealsUpdated = '';
     fetch('deals.json', { cache: 'no-store' })
       .then(r => r.json())
-      .then(data => { deals = data.deal_sources || []; renderDealCards(deals); })
+      .then(data => {
+        dealsUpdated = data.updated || '';
+        const today = bargainsToday();
+        deals = (data.deal_sources || []).filter(d => !dealIsExpired(d, today));
+        renderDealCards(deals);
+      })
       .catch(() => {
         box.innerHTML = '<p class="muted" style="padding:12px;">Deals loading failed — please refresh.</p>';
       });
 
     function renderDealCards(list) {
       box.innerHTML = '';
-      list.forEach(d => {
-        const tagClass = d.category === 'Pizza' ? 'tag-pizza' : d.category === 'Event' ? 'tag-event' : 'tag-rest';
-        const tagLabel = d.category === 'Pizza' ? 'Pizza' : d.category === 'Event' ? 'Event' : 'Restaurant';
+      const today = bargainsToday();
+      list.filter(d => !dealIsExpired(d, today)).forEach(d => {
+        const tag = dealTag(d.category);
         const card = document.createElement('div');
         card.className = 'deal-card';
-        const isExpired = d.valid_until && d.valid_until < new Date().toISOString().slice(0, 10);
-        if (isExpired) card.style.opacity = '0.45';
-        if (isExpired) card.style.borderColor = 'rgba(239,68,68,0.3)';
+        const priceBit = d.price ? '<div class="deal-meta">💵 ' + String(d.price).replace(/</g,'&lt;') + '</div>' : '';
+        const verifiedBit = d.lastVerified ? ' · Last verified: ' + String(d.lastVerified).replace(/</g,'&lt;') : '';
         card.innerHTML = `
-          <div class="deal-name">${d.name.replace(/</g,'&lt;')}<span class="deal-tag ${tagClass}">${tagLabel}</span>${isExpired ? '<span class="deal-tag" style="background:rgba(239,68,68,0.25);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);">Ended</span>' : ''}</div>
-          <div class="deal-loc">📍 ${d.location} · ${d.address || ''}</div>
-          <div class="deal-text">${d.deal.replace(/</g,'&lt;')}</div>
-          <div class="deal-meta">📅 ${formatDealDates(d)}${d.phone ? ' · 📞 ' + d.phone : ''}${d.delivery ? ' · 🚚 ' + d.delivery : ''}</div>
-          ${d.notes ? '<div class="deal-meta" style="font-style:italic;">' + d.notes.replace(/</g,'&lt;') + '</div>' : ''}
+          <div class="deal-name">${String(d.name || '').replace(/</g,'&lt;')}<span class="deal-tag ${tag.cls}">${tag.label}</span></div>
+          <div class="deal-loc">📍 ${String(d.location || '').replace(/</g,'&lt;')} · ${String(d.address || '').replace(/</g,'&lt;')}</div>
+          <div class="deal-text">${String(d.deal || '').replace(/</g,'&lt;')}</div>
+          ${priceBit}
+          <div class="deal-meta">📅 ${formatDealDates(d)}${d.phone ? ' · 📞 ' + String(d.phone).replace(/</g,'&lt;') : ''}${d.delivery ? ' · 🚚 ' + String(d.delivery).replace(/</g,'&lt;') : ''}${verifiedBit}</div>
+          ${d.notes ? '<div class="deal-meta" style="font-style:italic;">' + String(d.notes).replace(/</g,'&lt;') + '</div>' : ''}
           <div style="margin-top:10px;">
-            <a class="deal-link" href="${d.url}" target="_blank" rel="noopener">Visit / Order →</a>
+            <a class="deal-link" href="${String(d.url || '#').replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Visit / Order →</a>
           </div>
         `;
         box.appendChild(card);
       });
+      if (!box.children.length) {
+        box.innerHTML = '<p class="muted" style="padding:12px;">No current bargains in this filter.</p>';
+      }
       const note = document.createElement('p');
       note.className = 'notes-text';
-      note.textContent = '💡 Deals change often — always confirm current offers with the restaurant. Last updated: ' + (deals.length > 0 ? '' : 'loading...');
+      note.textContent = '💡 Deals change often — always confirm current offers with the business. Last updated: ' + (dealsUpdated || 'unknown');
       box.appendChild(note);
     }
 
-    // Filter buttons
     const filterBtns = document.querySelectorAll('#page-bargains .filter-btn');
     filterBtns.forEach(btn => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const f = btn.dataset.filter;
         const filtered = f === 'all' ? deals : deals.filter(d =>
           f === 'pizza' ? d.category === 'Pizza' :
-          f === 'rest' ? (d.category !== 'Pizza' && d.category !== 'Event') :
+          f === 'shop' ? (d.category === 'Grocery' || d.category === 'Shop') :
+          f === 'rest' ? (d.category !== 'Pizza' && d.category !== 'Event' && d.category !== 'Grocery' && d.category !== 'Shop') :
           d.category === 'Event'
         );
         renderDealCards(filtered);
