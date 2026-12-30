@@ -16,7 +16,17 @@
 - City of Morden Events & Festivals: https://morden.ca/events-festivals
 - City of Morden Community Events: https://morden.ca/community-events
 - Town of Altona Events: https://altona.ca/upcoming-events
-- City of Winkler Events: https://www.winkler.ca/events
+- City of Winkler Events: https://cityofwinkler.ca/p/upcoming-events
+- City of Winkler Recreation calendars: https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars
+- Town of Altona calendar JSON: https://altona.ca/upcoming-events
+- Town of Carman / RM of Dufferin: https://carmandufferin.com/upcoming-events
+- Municipality of Rhineland (Plum Coulee, Gretna): https://www.rmofrhineland.com/p/community-events
+- Town of Morris calendar: https://events.townofmorris.ca/
+- South Central Regional Library events API: https://scrl.mb.libraries.coop/calendar/
+- PW Enns Centennial Concert Hall: https://www.winklerconcerthall.ca/
+- Golden Prairie Arts Council (Carman): https://www.goldenprairieartscouncil.com/events-1-1
+- Pembina Hills Arts Council (Morden): https://www.pembinahillsarts.com/events
+- Winkler Arts + Culture: https://winklerarts.com/upcoming-events/
 
 ## Regional / Community Calendars
 - Pembina Valley Online Events: https://www.pembinavalleyonline.com/events

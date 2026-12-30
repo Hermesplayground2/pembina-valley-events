@@ -236,7 +236,7 @@ function combineDateTime(dateStr, timeStr) {
       if (d <= today || d > rangeEnd) return false;
       // Town filter
       if (selectedTown !== 'all') {
-        const loc = (ev.time || '').toLowerCase();
+        const loc = ((ev.time || '') + ' ' + (ev.location || '') + ' ' + (ev.town || '')).toLowerCase();
         if (!loc.includes(selectedTown.toLowerCase())) return false;
       }
       // Search filter
@@ -1559,6 +1559,7 @@ const initPage = () => {
         link: e.link || '#',
         description: e.description || '',
         location: e.location || '',
+        town: e.town || '',
         source: e.source || ''
       }));
       console.log('Loaded ' + EVENTS.length + ' events from events.json');

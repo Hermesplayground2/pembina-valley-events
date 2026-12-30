@@ -7,9 +7,9 @@ maintained by hand in `manual_events.json` and merged into every fetch.
 Two shapes are supported:
 
   fixed date   {"date": "2026-11-24", ...}
-  recurring    {"weekdays": [2], ...}   -> next occurrence computed at merge
-               time, so an ongoing weekly program never silently drops off
-               the site once its representative date passes.
+  recurring    {"weekdays": [2], ...}   -> every matching date in the fetch
+               window, so an ongoing weekly program stays on the calendar
+               instead of showing only the next occurrence.
 
 Dedup rule matches the rest of the pipeline: same title + same date = one record.
 """
@@ -22,6 +22,7 @@ from typing import Any, Iterable
 
 REPO_DIR = Path(__file__).resolve().parent
 MANUAL_EVENTS_JSON = REPO_DIR / "manual_events.json"
+WINDOW_DAYS = 60
 
 # Monday=0 .. Sunday=6, matching datetime.date.weekday()
 WEEKDAYS = {
@@ -44,20 +45,43 @@ def _today() -> datetime.date:
         return datetime.date.today()
 
 
+def _weekday_nums(days: Iterable[Any]) -> list[int]:
+    nums: list[int] = []
+    for d in days:
+        if isinstance(d, int) and 0 <= d <= 6:
+            nums.append(d)
+        elif isinstance(d, str) and d.strip().lower() in WEEKDAYS:
+            nums.append(WEEKDAYS[d.strip().lower()])
+    return nums
+
+
+def occurrences_in_window(
+    weekdays: Iterable[Any],
+    today: datetime.date | None = None,
+    days: int = WINDOW_DAYS,
+) -> list[datetime.date]:
+    """Every date in [today, today+days] whose weekday is in `weekdays`."""
+    today = today or _today()
+    wanted = set(_weekday_nums(weekdays))
+    if not wanted:
+        return []
+    out: list[datetime.date] = []
+    for offset in range(days + 1):
+        candidate = today + datetime.timedelta(days=offset)
+        if candidate.weekday() in wanted:
+            out.append(candidate)
+    return out
+
+
 def next_occurrence(weekdays: Iterable[int],
                     today: datetime.date | None = None) -> datetime.date:
     """Earliest date >= today whose weekday is in `weekdays`."""
-    today = today or _today()
-    wanted = {int(d) for d in weekdays}
-    for offset in range(7):
-        candidate = today + datetime.timedelta(days=offset)
-        if candidate.weekday() in wanted:
-            return candidate
-    return today
+    found = occurrences_in_window(weekdays, today=today, days=7)
+    return found[0] if found else (today or _today())
 
 
 def load_manual(today: datetime.date | None = None) -> list[dict[str, Any]]:
-    """Read the curated list, resolving recurring entries to a concrete date."""
+    """Read the curated list, expanding recurring entries across the window."""
     if not MANUAL_EVENTS_JSON.exists():
         return []
     try:
@@ -65,24 +89,30 @@ def load_manual(today: datetime.date | None = None) -> list[dict[str, Any]]:
     except Exception:
         return []
     today = today or _today()
+    window_end = today + datetime.timedelta(days=WINDOW_DAYS)
     out: list[dict[str, Any]] = []
     for entry in raw.get("events", []):
-        ev = dict(entry)
-        if not ev.get("date"):
-            days = ev.pop("weekdays", None)
-            if not days:
+        base = dict(entry)
+        base.setdefault("source", "local_curation")
+        if base.get("location") and not base.get("town"):
+            base["town"] = base["location"]
+        if base.get("date"):
+            try:
+                day = datetime.date.fromisoformat(str(base["date"]))
+            except ValueError:
                 continue
-            nums: list[int] = []
-            for d in days:
-                if isinstance(d, int) and 0 <= d <= 6:
-                    nums.append(d)
-                elif isinstance(d, str) and d.strip().lower() in WEEKDAYS:
-                    nums.append(WEEKDAYS[d.strip().lower()])
-            if not nums:
-                continue
-            ev["date"] = next_occurrence(nums, today).isoformat()
-        ev.setdefault("source", "local_curation")
-        out.append(ev)
+            if today <= day <= window_end:
+                out.append(base)
+            continue
+        days = base.pop("weekdays", None)
+        if not days:
+            continue
+        stem = str(base.get("id") or base.get("title") or "manual")
+        for day in occurrences_in_window(days, today=today):
+            ev = dict(base)
+            ev["date"] = day.isoformat()
+            ev["id"] = f"{stem}-{day.isoformat()}"
+            out.append(ev)
     return out
 
 
