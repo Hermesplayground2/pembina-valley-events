@@ -236,7 +236,7 @@ function combineDateTime(dateStr, timeStr) {
       if (d <= today || d > rangeEnd) return false;
       // Town filter
       if (selectedTown !== 'all') {
-        const loc = ((ev.time || '') + ' ' + (ev.location || '')).toLowerCase();
+        const loc = (ev.time || '').toLowerCase();
         if (!loc.includes(selectedTown.toLowerCase())) return false;
       }
       // Search filter
