@@ -27,7 +27,7 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(11, 18, 32, 0.3) 0%, rgba(11, 18, 32, 0.52) 46%, rgba(11, 18, 32, 0.7) 100%),
-    url("logo.png") center / cover no-repeat;
+    url("/logo.png") center / cover no-repeat;
   filter: blur(12px) saturate(1.2);
   transform: scale(1.06);
 }
