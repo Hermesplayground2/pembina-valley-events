@@ -1,0 +1,200 @@
+/* Frosted-glass default look. Painted banner stays in the header; a blurred wash of it sits behind the page. */
+
+:root {
+  --glass-text: #f8fafc;
+  --glass-muted: #dbe4f0;
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-radius-panel: 18px;
+  --glass-radius-card: 16px;
+  --glass-radius-chip: 12px;
+  --glass-panel: rgba(15, 23, 42, 0.56);
+  --glass-panel-strong: rgba(15, 23, 42, 0.6);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-shadow: 0 16px 40px rgba(2, 6, 23, 0.28);
+}
+
+body {
+  color: var(--glass-text);
+  background-color: #0b1220;
+  background-image: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 18, 32, 0.3) 0%, rgba(11, 18, 32, 0.52) 46%, rgba(11, 18, 32, 0.7) 100%),
+    url("logo.png") center / cover no-repeat;
+  filter: blur(12px) saturate(1.2);
+  transform: scale(1.06);
+}
+
+header {
+  background: rgba(11, 18, 32, 0.28);
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+nav {
+  background: rgba(15, 23, 42, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.18);
+}
+
+.container,
+.section {
+  position: relative;
+}
+
+.card,
+.featured-card,
+.local-card,
+.sports-list .event-row,
+.day-header,
+.calendar-day:not(.empty),
+#page-bargains .deal-card,
+.forecast-card-inline,
+.weekly-day,
+.weather-dark-card,
+.weather-card,
+.weather-card-ref,
+.weather-card-ref-dark {
+  color: var(--glass-text);
+  background: var(--glass-panel) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.card {
+  border-radius: var(--glass-radius-panel) !important;
+  overflow: hidden;
+}
+
+.card::before {
+  opacity: 0.04;
+}
+
+.card h2,
+.featured-card .title,
+.event-title,
+.day-event .title {
+  color: #fde68a;
+}
+
+.card .muted,
+.featured-card .meta,
+.event-meta,
+.activity .desc,
+.muted {
+  color: var(--glass-muted) !important;
+}
+
+.day-event,
+.activity,
+.featured-card {
+  border-radius: var(--glass-radius-card) !important;
+  background: var(--glass-panel-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  text-align: left;
+  padding: 14px 16px;
+}
+
+.day-event .title,
+.activity .name,
+.featured-card .title {
+  text-align: left;
+  margin: 0 0 4px;
+  max-width: none;
+}
+
+.activity .name {
+  color: #f8fafc;
+}
+
+#hero3d {
+  border-radius: var(--glass-radius-panel) !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+#weatherFx {
+  border-radius: inherit;
+}
+
+.forecast-card-inline {
+  border-radius: var(--glass-radius-card) !important;
+  border-color: var(--glass-border) !important;
+}
+
+.pill,
+.town-btn,
+.cta-btn,
+.copy-btn,
+.export-btn,
+.cal-nav-btn,
+.forecast-toggle,
+#page-bargains .filter-btn,
+#page-bargains .deal-link {
+  border-radius: var(--glass-radius-chip) !important;
+}
+
+.nav-link {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+footer {
+  background: rgba(15, 23, 42, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.section-title::after {
+  opacity: 0.7;
+}
+
+.card,
+.featured-card,
+.day-event,
+.activity,
+.forecast-card-inline {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.card:hover,
+.featured-card:hover,
+.day-event:hover,
+.activity:hover,
+.forecast-card-inline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.34);
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+/* Keep text readable if backdrop-filter is unavailable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-panel: rgba(15, 23, 42, 0.92);
+    --glass-panel-strong: rgba(15, 23, 42, 0.94);
+  }
+  nav,
+  footer {
+    background: rgba(15, 23, 42, 0.94);
+  }
+}
+
+@media (max-width: 640px) {
+  .day-event,
+  .activity {
+    padding: 12px 14px;
+  }
+}

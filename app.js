@@ -1305,7 +1305,58 @@ function combineDateTime(dateStr, timeStr) {
       });
     }
   }
+  // Collapse the 7-day forecast. Phones start closed so Today's Events sit higher;
+  // desktop starts open. A manual tap is remembered.
+  const FORECAST_PREF_KEY = 'pve-forecast-open';
+
+  function forecastStoredOpen() {
+    try {
+      const value = localStorage.getItem(FORECAST_PREF_KEY);
+      if (value === '1') return true;
+      if (value === '0') return false;
+    } catch (e) {}
+    return null;
+  }
+
+  function forecastWideScreen() {
+    return window.matchMedia('(min-width: 641px)').matches;
+  }
+
+  function applyForecastOpen(open) {
+    const panel = document.getElementById('forecast-panel');
+    const btn = document.getElementById('forecast-toggle');
+    if (!panel || !btn) return;
+    panel.classList.toggle('is-open', open);
+    panel.classList.toggle('is-closed', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const mark = btn.querySelector('.forecast-toggle-mark');
+    const label = btn.querySelector('.forecast-toggle-label');
+    if (mark) mark.textContent = open ? '▾' : '▸';
+    if (label) label.textContent = open ? 'Hide 7-Day Forecast' : '7-Day Forecast';
+  }
+
+  function initForecastToggle() {
+    const btn = document.getElementById('forecast-toggle');
+    if (!btn || btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    const stored = forecastStoredOpen();
+    applyForecastOpen(stored === null ? forecastWideScreen() : stored);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      applyForecastOpen(open);
+      try { localStorage.setItem(FORECAST_PREF_KEY, open ? '1' : '0'); } catch (e) {}
+    });
+    const mq = window.matchMedia('(min-width: 641px)');
+    const onChange = () => {
+      if (forecastStoredOpen() !== null) return;
+      applyForecastOpen(mq.matches);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
 const initPage = () => {
+    initForecastToggle();
     initSearch();
     try {
       const page = (location.hash || '#home').replace('#page-', '').replace('#', '') || 'home';
@@ -1853,12 +1904,12 @@ if (document.readyState === 'loading') {
     const count = Math.min(7, daily.time.length);
     targets.forEach(el => {
       el.innerHTML = '';
-      el.setAttribute('style', 'display:block !important;grid:none !important;width:100% !important;max-width:100% !important;overflow:visible !important;');
+      el.setAttribute('style', 'display:block;width:100%;max-width:100%;overflow:hidden;');
       const wrap = document.createElement('div');
-      wrap.setAttribute('style', 'display:block !important;width:100% !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;padding-bottom:8px !important;');
+      wrap.setAttribute('style', 'display:block;width:100%;max-width:100%;overflow:hidden;');
       const row = document.createElement('div');
       row.className = 'forecast-row-inline';
-      row.setAttribute('style', 'display:flex !important;flex-wrap:nowrap !important;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;width:100% !important;max-width:none !important;');
+      row.setAttribute('style', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;width:100%;max-width:100%;');
       wrap.appendChild(row);
       el.appendChild(wrap);
 
@@ -1872,38 +1923,43 @@ if (document.readyState === 'loading') {
         const precip = daily.precipitation_sum ? daily.precipitation_sum[i].toFixed(1) : null;
         const precipText = precip === null ? '0.0' : precip;
         const condition = weatherLabel(daily.weathercode[i]);
-        const isRain = daily.weathercode[i] && daily.weathercode[i] <= 67;
         const barWidth = Math.min(100, Math.max(20, (maxT - minT) * 12));
 
         const card = document.createElement('div');
         card.className = 'forecast-card-inline';
         card.setAttribute('data-weather-code', daily.weathercode[i]);
-        card.setAttribute('style', 'flex:0 0 auto !important;min-width:120px !important;width:120px !important;background:rgba(255,255,255,0.06) !important;border-radius:20px !important;padding:14px 10px 12px !important;text-align:left !important;color:#e2e8f0 !important;display:flex !important;flex-direction:column !important;gap:6px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08) !important;transition:transform 0.2s ease !important;border:2px solid rgba(34,211,238,0.4) !important;');
+        card.setAttribute('style', 'min-width:0;width:auto;background:rgba(255,255,255,0.06);border-radius:14px;padding:8px 6px;text-align:center;color:#e2e8f0;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;');
 
         const dayEl = document.createElement('div');
+        dayEl.className = 'fc-day';
         dayEl.textContent = dayName;
         dayEl.setAttribute('style', 'font-size:0.75rem;font-weight:800;color:#cbd5e1;letter-spacing:0.08em;text-transform:uppercase;');
 
         const dateEl = document.createElement('div');
+        dateEl.className = 'fc-date';
         dateEl.textContent = monthName + ' ' + dayNum;
         dateEl.setAttribute('style', 'font-size:0.68rem;color:#94a3b8;');
 
         const tempsEl = document.createElement('div');
+        tempsEl.className = 'fc-temps';
         tempsEl.textContent = maxT + '° / ' + minT + '°';
         tempsEl.setAttribute('style', 'font-size:0.9rem;font-weight:800;color:#f1f5f9;');
 
         const barWrap = document.createElement('div');
+        barWrap.className = 'fc-bar';
         barWrap.setAttribute('style', 'display:flex;align-items:center;gap:8px;');
         const bar = document.createElement('div');
         bar.setAttribute('style', 'height:6px;border-radius:999px;background:linear-gradient(90deg, #22d3ee, #f59e0b);opacity:0.9;width:' + barWidth + '%;');
         barWrap.appendChild(bar);
 
         const condEl = document.createElement('div');
+        condEl.className = 'fc-cond';
         condEl.textContent = condition;
         condEl.setAttribute('style', 'font-size:0.72rem;color:#cbd5e1;line-height:1.3;');
 
         const precipEl = document.createElement('div');
-        precipEl.textContent = precipText + '%';
+        precipEl.className = 'fc-precip';
+        precipEl.textContent = precipText + ' mm';
         precipEl.setAttribute('style', 'font-size:0.68rem;color:#7dd3fc;');
 
         card.appendChild(dayEl);
@@ -1914,8 +1970,6 @@ if (document.readyState === 'loading') {
         card.appendChild(precipEl);
         row.appendChild(card);
       }
-
-      el.appendChild(row);
     });
   }
 
