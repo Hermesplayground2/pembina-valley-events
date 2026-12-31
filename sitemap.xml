@@ -67,12 +67,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pembinaevents.ca/events/public-skating-2026-12-31-carman/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://pembinaevents.ca/events/5-stick-and-puck-all-ages-2026-12-31-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -133,19 +127,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pembinaevents.ca/events/public-skating-2027-01-03-carman/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://pembinaevents.ca/events/open-hockey-11-and-under-2027-01-03-carman/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pembinaevents.ca/events/public-skating-2027-01-03-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -200,6 +182,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/18-hockey-stick-puck-2027-01-04-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/18-hockey-icon-arena-2027-01-04-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -260,6 +248,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/home-school-skate-2027-01-05-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/homeschool-turf-winkler-2027-01-05-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -344,6 +338,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/18-hockey-stick-puck-2027-01-06-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/18-hockey-icon-arena-2027-01-06-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -481,6 +481,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://pembinaevents.ca/events/junior-dungeons-dragons-at-the-winkler-library-2027-01-09-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pembinaevents.ca/events/free-youth-8-13-muay-thai-workshop-2027-01-09-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -500,6 +506,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/public-skating-2027-01-10-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/city-wide-worship-night-portage-la-prairie-worship-co-2027-01-10/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -548,6 +560,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/18-hockey-stick-puck-2027-01-11-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/18-hockey-icon-arena-2027-01-11-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1861,6 +1879,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://pembinaevents.ca/events/not-my-will-2027-02-07/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pembinaevents.ca/events/renewed-parent-community-2027-02-07-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -1975,7 +1999,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pembinaevents.ca/events/watercolour-paint-sip-with-olga-krahn-2027-02-09-winkler/</loc>
+    <loc>https://pembinaevents.ca/events/watercolour-paint-sip-with-olga-krahn-2027-02-09-winkler-2/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2149,6 +2173,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://pembinaevents.ca/events/paradyme-duo-live-in-concert-2027-02-12/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pembinaevents.ca/events/winkler-flyers-vs-waywayseecappo-2027-02-12-winkler-2/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -2168,6 +2198,12 @@
   </url>
   <url>
     <loc>https://pembinaevents.ca/events/shinny-2027-02-13-winkler/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pembinaevents.ca/events/country-gospel-show-2027-02-13-winkler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
