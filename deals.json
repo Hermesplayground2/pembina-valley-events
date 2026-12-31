@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "deal_sources": [
     {
       "name": "Boston Pizza Morden — DoorDash",
@@ -31,7 +31,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Every Tuesday",
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-31",
       "delivery": "Takeout and delivery available",
       "notes": "Official Boston Pizza promotion. Available in-restaurant, takeout, and delivery at participating locations. Confirm with the Morden restaurant."
     },
@@ -48,7 +48,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Monday to Friday, 11am to 3pm",
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-31",
       "delivery": "Takeout and delivery available",
       "notes": "Official Boston Pizza lunch menu. Restaurant lunch hours may vary. 20-minute dine-in guarantee has conditions. Confirm with the Morden restaurant."
     },
@@ -65,7 +65,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": null,
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-31",
       "delivery": "Takeout or delivery only",
       "notes": "Official Boston Pizza Pair It Up offer. Discount applies automatically when both pizzas are in the cart. Takeout or delivery only."
     },
@@ -201,7 +201,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Daily specials, every day of the week",
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-31",
       "delivery": "No",
       "notes": "Official MR MIKES daily specials page lists Winkler as a participating location. Confirm availability with the restaurant. Must be legal drinking age."
     },
@@ -218,26 +218,20 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Every Tuesday",
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-31",
       "delivery": "Delivery service listed",
       "notes": "Official IGA Altona store page lists 10% Tuesday among store services. Confirm eligibility and exclusions with the store."
-    },
-    {
-      "name": "Mark's Winkler",
-      "category": "Shop",
-      "location": "Winkler",
-      "address": "777 Norquay Drive, Unit 20, Winkler",
-      "phone": "(204) 325-4583",
-      "url": "https://www.marks.com/en/sale-clearance/boxing-day.html",
-      "deal": "Boxing Week Event: storewide sale prices, with savings up to 60% on listed clothing and footwear",
-      "price": "Up to 60% off listed items",
-      "deal_type": "sale",
-      "valid_from": "2026-12-24",
-      "valid_until": "2026-12-30",
-      "schedule": null,
-      "lastVerified": "2026-12-29",
-      "delivery": "No",
-      "notes": "Official Mark's Boxing Week page: on now December 24–30, 2026. Door Crashers listed through December 30. Selection and prices can vary; confirm in store or on marks.com."
     }
-  ]
+  ],
+  "refresh_status": {
+    "last_run": "2026-12-31T13:55:20.807162+00:00",
+    "verified_today": 5,
+    "bot_walled": 8,
+    "errors": 0,
+    "removed_expired": 1,
+    "removed_dead": 0,
+    "stale_unverified": 0,
+    "total": 13,
+    "ok": true
+  }
 }

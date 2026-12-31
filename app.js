@@ -624,9 +624,12 @@ function combineDateTime(dateStr, timeStr) {
   function renderFundraisers() {
     const box = document.getElementById('fundraiser-list');
     if (!box) return;
-    box.innerHTML = '';
 
-    FUNDRAISERS.forEach(fr => {
+    function drawFundraisers(list, updated) {
+      box.innerHTML = '';
+      const today = bargainsToday();
+      const active = (list || []).filter(fr => fr && (!fr.valid_until || fr.valid_until >= today));
+      active.forEach(fr => {
       const card = document.createElement('div');
       card.className = 'day-event bubble';
       card.style.marginBottom = '12px';
@@ -652,7 +655,23 @@ function combineDateTime(dateStr, timeStr) {
         </div>
       `;
       box.appendChild(card);
-    });
+      });
+      if (updated) {
+        const note = document.createElement('p');
+        note.className = 'muted';
+        note.style.cssText = 'font-size:0.78rem;margin-top:8px;';
+        note.textContent = 'Last updated: ' + updated;
+        box.appendChild(note);
+      }
+    }
+
+    fetch('fundraisers.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(data => {
+        const list = Array.isArray(data) ? data : (data.fundraisers || FUNDRAISERS);
+        drawFundraisers(list, data.updated || '');
+      })
+      .catch(() => drawFundraisers(FUNDRAISERS, ''));
   }
 
   function bargainsToday() {

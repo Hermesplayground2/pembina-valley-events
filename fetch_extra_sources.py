@@ -24,6 +24,7 @@ from event_common import (
     format_clock,
     infer_town,
     in_window,
+    is_bot_challenge,
     parse_clock,
     parse_iso_date,
     post_json,
@@ -83,6 +84,7 @@ _WEEKDAY = {
 }
 
 SOURCE_COUNTS: dict[str, int] = {}
+SOURCE_STATUS: dict[str, str] = {}
 
 
 def log(msg: str) -> None:
@@ -417,9 +419,18 @@ def winkler_arts_events() -> list[dict[str, Any]]:
             seen[key] = len(collected)
             collected.append(ev)
 
+    fetched_ok = 0
+    last_err = ""
     try:
-        add_all(_parse_arts_upcoming(fetch(WINKLER_ARTS_UPCOMING)))
+        html_up = fetch(WINKLER_ARTS_UPCOMING)
+        if is_bot_challenge(html_up):
+            last_err = "bot challenge on upcoming page"
+            log("Winkler Arts upcoming page returned bot challenge")
+        else:
+            fetched_ok += 1
+            add_all(_parse_arts_upcoming(html_up))
     except Exception as exc:  # noqa: BLE001
+        last_err = repr(exc)
         log(f"Winkler Arts upcoming page failed: {exc!r}")
 
     for page_no in range(1, 6):
@@ -427,14 +438,22 @@ def winkler_arts_events() -> list[dict[str, Any]]:
         try:
             html = fetch(url)
         except Exception as exc:  # noqa: BLE001
+            last_err = repr(exc)
             log(f"Winkler Arts archive page {page_no} failed: {exc!r}")
             break
+        if is_bot_challenge(html):
+            last_err = f"bot challenge on archive page {page_no}"
+            log(f"Winkler Arts archive page {page_no} returned bot challenge")
+            break
+        fetched_ok += 1
         rows = _parse_arts_archive(html)
         if not rows and page_no > 1:
             break
         add_all(rows)
         if page_no == 1 and "events/page/2/" not in html:
             break
+    if fetched_ok == 0:
+        raise RuntimeError(f"Winkler Arts + Culture fetch blocked/failed ({last_err})")
     collected.sort(key=lambda e: (e["date"], e["time"]))
     return collected
 
@@ -811,12 +830,20 @@ def morris_events() -> list[dict[str, Any]]:
     urls = ["https://events.townofmorris.ca/"]
     for year, month in _months_in_window():
         urls.append(f"https://events.townofmorris.ca/default/Month?StartDate={month:02d}/01/{year}")
+    fetched_ok = 0
+    last_err = ""
     for url in urls:
         try:
             html = fetch(url, headers={"Referer": "https://www.townofmorris.ca/"})
         except Exception as exc:  # noqa: BLE001
+            last_err = repr(exc)
             log(f"Morris calendar {url} failed: {exc!r}")
             continue
+        if is_bot_challenge(html):
+            last_err = "bot challenge"
+            log(f"Morris calendar {url} returned bot challenge")
+            continue
+        fetched_ok += 1
         for href, label in re.findall(
             r'href="(/default/Detail/[^"]+)"[^>]*aria-label="([^"]+)"',
             html,
@@ -855,6 +882,8 @@ def morris_events() -> list[dict[str, Any]]:
                 town="Morris",
                 category="sports",
             ))
+    if fetched_ok == 0:
+        raise RuntimeError(f"Town of Morris calendar fetch blocked/failed ({last_err})")
     return out
 
 
@@ -1201,14 +1230,17 @@ def extra_events() -> list[dict[str, Any]]:
     """Every event from the extra sources, best-effort."""
     events: list[dict[str, Any]] = []
     SOURCE_COUNTS.clear()
+    SOURCE_STATUS.clear()
     for name, loader in SOURCES:
         try:
             rows = loader() or []
         except Exception as exc:  # noqa: BLE001 - upstream feeds come and go
             log(f"{name} failed: {exc!r}")
             SOURCE_COUNTS[name] = 0
+            SOURCE_STATUS[name] = f"failed: {type(exc).__name__}: {str(exc)[:120]}"
             continue
         SOURCE_COUNTS[name] = len(rows)
+        SOURCE_STATUS[name] = "ok"
         jan = sum(1 for ev in rows if str(ev.get("date") or "").startswith("2027-01") or str(ev.get("date") or "")[5:7] == "01")
         log(f"{name}: {len(rows)} event(s), {jan} in January")
         events.extend(rows)

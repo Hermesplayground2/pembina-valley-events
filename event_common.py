@@ -18,7 +18,7 @@ from typing import Any, Iterable
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/120.0.0.0 Safari/537.36"
+    "Chrome/131.0.0.0 Safari/537.36"
 )
 
 DROP_TERMS = [
@@ -174,10 +174,18 @@ def fetch(
 ) -> str:
     hdrs = {
         "User-Agent": UA,
-        "Accept": "text/html,application/json,application/xhtml+xml,*/*;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
         "Accept-Language": "en-CA,en-US;q=0.9,en;q=0.8",
         "Accept-Encoding": "identity",
     }
+    if data is None:
+        hdrs.update({
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "none",
+            "Sec-Fetch-User": "?1",
+        })
     if headers:
         hdrs.update(headers)
     last_exc: Exception | None = None
@@ -571,3 +579,18 @@ def finalize_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]],
     stats["deduped"] = dropped
     stats["output"] = len(kept)
     return kept, stats
+
+
+def is_bot_challenge(html: str) -> bool:
+    """Detect JS/WAF interstitial challenge pages that return HTTP 200."""
+    if not html:
+        return False
+    head = html[:4000].lower()
+    markers = (
+        "<title>one moment, please...</title>",
+        "<title>just a moment...</title>",
+        "cf-browser-verification",
+        "checking your browser before accessing",
+        "enable javascript and cookies to continue",
+    )
+    return any(m in head for m in markers)

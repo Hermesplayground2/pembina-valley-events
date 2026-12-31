@@ -1,0 +1,111 @@
+{
+  "updated": "2026-12-31",
+  "fundraisers": [
+    {
+      "title": "Meal Train for The Janzen Family",
+      "date": "Ongoing",
+      "time": "Pembina Valley, MB",
+      "link": "https://mealtrain.com/z6ml4r",
+      "description": "Friends are organising meals for the Janzen family after the birth of their 4th baby girl. Mary is dealing with varicose veins, worse postpartum, and has been told to rest - a meal brings real relief.",
+      "source": "MealTrain",
+      "category": "charity",
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Support Pembina Valley Events",
+      "date": "Ongoing",
+      "time": "Pembina, MB",
+      "link": "https://www.buymeacoffee.com/ViktordeBoom",
+      "description": "If you like this website and want to support me for future endeavors, please support me by buying me a coffee.",
+      "source": "BuyMeACoffee",
+      "category": "support",
+      "pinned": true,
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "title": "Help Peter Wolfe get vision-saving eye surgery",
+      "date": "Ongoing",
+      "time": "Winkler, MB",
+      "link": "https://www.gofundme.com/f/help-peter-wolfe-get-vision-saving-eye-surgery",
+      "description": "Peter and Anna Wolfe from Winkler. Peter has lost 80% vision in one eye and needs surgery within two weeks to save his eyesight.",
+      "source": "GoFundMe",
+      "category": "medical",
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Tragic Car Accident Takes Father, Leaves Children in Winkler",
+      "date": "Ongoing",
+      "time": "Winkler, MB",
+      "link": "https://www.gofundme.com/f/tragic-car-accident-takes-father-leaves-children-in-winkler",
+      "description": "For Miriam & Samuel James-Decker family. Father Samuel died in a car accident March 7, 2026, leaving 5 children from teen to infant.",
+      "source": "GoFundMe",
+      "category": "emergency",
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Big Brothers Big Sisters of the Pembina Valley — 50th Anniversary Campaign",
+      "date": "Ongoing",
+      "time": "Pembina Valley, MB",
+      "link": "https://www.facebook.com/BigBrothersBigSistersOfMordenWinkler/",
+      "description": "Help us raise $50,000 in the last 50 days of our 50th Anniversary to open 50 Doors for youth in the Pembina Valley.",
+      "source": "Facebook",
+      "category": "charity",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "title": "Traumatic Brain Injury Recovery Fund (Darla Storey-Younger)",
+      "date": "Ongoing",
+      "time": "Winkler, MB",
+      "link": "https://www.gofundme.com/f/ka6crb-donations-for-darla",
+      "description": "Recovery fund for Darla after a traumatic brain injury sustained in a vehicle vs pedestrian accident.",
+      "source": "GoFundMe",
+      "category": "medical",
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Cover Legal Fees for Henry Suderman",
+      "date": "Ongoing",
+      "time": "Carman, MB",
+      "link": "https://www.gofundme.com/f/cover-legal-fees-for-henry-suderman",
+      "description": "Legal fee fundraiser for an incident near Carman, Manitoba in August 2026.",
+      "source": "GoFundMe",
+      "category": "emergency",
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Sing We Now of Christmas",
+      "date": "2027-01-01",
+      "time": "Morden, MB",
+      "link": "https://www.pembinavalleyonline.com/events/241147",
+      "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation",
+      "source": "pembinavalleyonline.com",
+      "category": "charity",
+      "valid_until": "2027-01-01",
+      "auto_from_events": true,
+      "lastVerified": "2026-12-31"
+    },
+    {
+      "title": "Back 40 Seventies Show",
+      "date": "2027-02-20",
+      "time": "Winkler, MB",
+      "link": "https://www.pembinavalleyonline.com/events/241486",
+      "description": "The annual Back 40 Seventies Show returns with an entertaining evening of live music featuring excellent local musicians paying tribute to music icons of the 1970s! Confirmed tributes include Dolly Parton, Paul McCartney and many more to be soon announced. Thi",
+      "source": "pembinavalleyonline.com",
+      "category": "charity",
+      "valid_until": "2027-02-20",
+      "auto_from_events": true,
+      "lastVerified": "2026-12-31"
+    }
+  ],
+  "refresh_status": {
+    "last_run": "2026-12-31T13:55:29.089956+00:00",
+    "verified_today": 5,
+    "bot_walled": 2,
+    "errors": 0,
+    "removed_expired": 0,
+    "removed_closed": 0,
+    "from_events": 2,
+    "total": 9,
+    "ok": true
+  }
+}

@@ -493,17 +493,43 @@ def log(msg: str) -> None:
     print(f"{LOG_PREFIX} {ts} {msg}", flush=True)
 
 
+def _load_previous_events() -> list[dict[str, Any]]:
+    """Read previously published events (local events.json or origin/main) for carry-forward."""
+    for loader in (
+        lambda: EVENTS_JSON.read_text(encoding="utf-8") if EVENTS_JSON.exists() else "",
+        lambda: subprocess.check_output(
+            ["git", "show", "origin/main:events.json"],
+            cwd=REPO_DIR, stderr=subprocess.DEVNULL
+        ).decode("utf-8", "replace"),
+    ):
+        try:
+            raw = loader()
+            if not raw:
+                continue
+            data = json.loads(raw)
+            evs = data.get("events", []) if isinstance(data, dict) else data
+            if isinstance(evs, list) and evs:
+                return evs
+        except Exception:
+            continue
+    return []
+
+
 def run(publish: bool = True) -> int:
     log("start")
+    prev_events = _load_previous_events()
+    source_status: dict[str, str] = {}
 
     raw_events: list[dict[str, Any]] = []
     try:
         log("fetching pages")
         raw_events = fetch_events(max_days=60, max_pages=60)
         log(f"pembinavalleyonline.com: {len(raw_events)} event(s) in window")
+        source_status["pembinavalleyonline.com"] = "ok" if raw_events else "failed: 0 events returned"
     except Exception as exc:
         log(f"pembinavalleyonline.com crawl failed: {exc!r} — continuing with other sources")
         raw_events = []
+        source_status["pembinavalleyonline.com"] = f"failed: {type(exc).__name__}: {str(exc)[:120]}"
 
     kept = list(raw_events)
 
@@ -514,7 +540,8 @@ def run(publish: bool = True) -> int:
     kept = merge_manual(kept)
     log(f"local_curation: added {len(kept) - _before} event(s)")
 
-    from fetch_extra_sources import SOURCE_COUNTS, merge as merge_extra
+    source_status["manual_events"] = "ok"
+    from fetch_extra_sources import SOURCE_COUNTS, SOURCE_STATUS, merge as merge_extra
     _before = len(kept)
     try:
         kept = merge_extra(kept)
@@ -522,7 +549,24 @@ def run(publish: bool = True) -> int:
         log(f"extra sources merge failed: {exc!r} — keeping events already collected")
     log(f"extra sources added {len(kept) - _before} row(s) before dedupe")
     for name, count in SOURCE_COUNTS.items():
-        log(f"  source count: {name} = {count}")
+        st = SOURCE_STATUS.get(name, "ok")
+        source_status[name] = st
+        log(f"  source count: {name} = {count} ({st})")
+
+    # Carry forward still-future events from any source that failed this run
+    failed_sources = {s for s, st in source_status.items() if st.startswith("failed:")}
+    if failed_sources and prev_events:
+        today_iso = site_today().isoformat()
+        end_iso = window_end().isoformat()
+        carried: dict[str, int] = {}
+        for ev in prev_events:
+            src = ev.get("source") or ""
+            d = str(ev.get("date") or "")
+            if src in failed_sources and today_iso <= d <= end_iso:
+                kept.append(ev)
+                carried[src] = carried.get(src, 0) + 1
+        for src, n in carried.items():
+            log(f"  CARRY-FORWARD: preserved {n} future event(s) for failed source '{src}'")
 
     kept, stats = finalize_events(kept)
     log(
@@ -543,6 +587,7 @@ def run(publish: bool = True) -> int:
         "generated_by": "fetch_events.py",
         "source": "pembinavalleyonline.com/events",
         "filter": {"drop_terms": DROP_TERMS},
+        "source_status": source_status,
         "events": kept,
     }
 
