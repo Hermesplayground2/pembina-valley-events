@@ -39,7 +39,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from event_common import DROP_TERMS as COMMON_DROP_TERMS
+from event_common import DROP_TERMS as COMMON_DROP_TERMS, window_end
 from event_common import finalize_events, should_keep as common_should_keep
 
 REPO_DIR = Path(__file__).resolve().parent
