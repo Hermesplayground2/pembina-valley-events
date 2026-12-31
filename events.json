@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T13:18:06.535431+00:00",
+  "last_updated": "2026-12-31T11:12:16.497932+00:00",
   "generated_by": "fetch_events.py",
   "source": "pembinavalleyonline.com/events",
   "filter": {
@@ -11,174 +11,6 @@
     ]
   },
   "events": [
-    {
-      "id": "carmandufferinrecreation-41130-2026-12-30 13:00:00",
-      "title": "Open Hockey 11 and Under",
-      "time": "1:00 PM · A Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "A Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41129-2026-12-30 13:00:00",
-      "title": "Public Skating",
-      "time": "1:00 PM · B Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "B Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "scrl-31389",
-      "title": "Winkler – Teen Dungeons & Dragons",
-      "time": "1:00 PM · Winkler Branch",
-      "date": "2026-12-30",
-      "link": "https://scrl.mb.libraries.coop/event/winkler-teen-dungeons-dragons-2/",
-      "source": "South Central Regional Library",
-      "description": "Get ready to unleash your inner hero on December 30th with a Dungeons & Dragons extravaganza! What’s D&D, you ask? It’s a whimsical wonderland where you craft epic characters, team up for legendary quests under the guidance of a Dungeon Master, and roll those magical dice to see what fate has in store! It’s all about storytelling, teamwork, and letting your imagination run wild! We’ve got a session now open for ages 10 and up from 1:00pm to 4:00 pm. If you’ve got your own dice, bring them along, but don’t worry; we’ll have some to share too! Beverages are provided, feel free to bring snacks. Registration is required, feel free to visit us in person, give us a call at 204-325-7174 or email us at winklercirculation@gmail.com.",
-      "location": "Winkler Branch",
-      "town": "Winkler",
-      "category": "arts"
-    },
-    {
-      "id": "/events/239919",
-      "title": "Carman Wellness Connections 5-Pin Bowling",
-      "time": "2:00 PM · Carman 5-Pin Bowl, 120 Main Street S, Carman, MB",
-      "date": "2026-12-30",
-      "link": "https://www.pembinavalleyonline.com/events/239919",
-      "source": "pembinavalleyonline.com",
-      "description": "December 30, 2026",
-      "location": "Carman 5-Pin Bowl, 120 Main Street S, Carman, MB",
-      "town": "Carman",
-      "category": "community"
-    },
-    {
-      "id": "carmandufferinrecreation-41136-2026-12-30 15:00:00",
-      "title": "Open Hockey 12 and Over",
-      "time": "3:00 PM · A Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "A Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41137-2026-12-30 17:30:00",
-      "title": "Public Skating",
-      "time": "5:30 PM · B Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "B Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "cityofwinkler-85002-2026-12-30 08:30:00",
-      "title": "18+ Hockey (Stick & Puck)",
-      "time": "8:30 AM · Icon Arena, Winkler",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
-      "source": "Winkler Recreation",
-      "description": "",
-      "location": "Icon Arena, Winkler",
-      "town": "Winkler",
-      "category": "sports"
-    },
-    {
-      "id": "/events/235707",
-      "title": "18+ Hockey - Icon Arena - $5 drop in fee",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2026-12-30",
-      "link": "https://www.pembinavalleyonline.com/events/235707",
-      "source": "pembinavalleyonline.com",
-      "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
-      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "town": "Winkler",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41127-2026-12-30 09:00:00",
-      "title": "Open Hockey 12 and Over",
-      "time": "9:00 AM · A Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "A Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41128-2026-12-30 09:00:00",
-      "title": "Open Hockey 11 and Under",
-      "time": "9:00 AM · B Side, Carman",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "B Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "/events/243722",
-      "title": "Fitness",
-      "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "date": "2026-12-30",
-      "link": "https://www.pembinavalleyonline.com/events/243722",
-      "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00",
-      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
-      "town": "Morden",
-      "category": "community"
-    },
-    {
-      "id": "cityofwinkler-84945-2026-12-30 09:45:00",
-      "title": "Ice for Tots",
-      "time": "9:45 AM · Icon Arena, Winkler",
-      "date": "2026-12-30",
-      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
-      "source": "Winkler Recreation",
-      "description": "",
-      "location": "Icon Arena, Winkler",
-      "town": "Winkler",
-      "category": "family"
-    },
-    {
-      "id": "morden-table-tennis-2026-12-30",
-      "title": "Table Tennis",
-      "time": "Wednesdays 7–9 PM · Access Event Centre, Morden",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Casual recreational table tennis, all ages and skill levels. Season runs October 2026 – April 2027. No instruction. Reduced season rate or $3 drop-in.",
-      "source": "local_curation",
-      "town": "Morden",
-      "date": "2026-12-30"
-    },
-    {
-      "id": "morden-12plus-basketball-2026-12-30",
-      "title": "12+ Basketball",
-      "time": "Wednesdays 9–10 PM (Oct–Nov), 8–10 PM (Dec–June) · École Morden Middle School",
-      "category": "sports",
-      "location": "Morden",
-      "link": "https://morden.ca/rec",
-      "description": "Drop-in basketball for ages 12+. Reduced season rate or $3 drop-in.",
-      "source": "local_curation",
-      "town": "Morden",
-      "date": "2026-12-30"
-    },
     {
       "id": "morris-2026-12-31-1200-Public-Skating",
       "title": "Public Skating",
@@ -1074,7 +906,7 @@
       "date": "2027-01-09",
       "link": "https://www.eventbrite.com/e/financial-foundation-day-tickets-2007436765404",
       "source": "Eventbrite",
-      "description": "Start 2027 with financial confidence! Join us for free financial education, practical money strategies and a complimentary lunch.",
+      "description": "",
       "location": "915 Navigator Rd, Winkler",
       "town": "Winkler",
       "category": "community"
@@ -1350,7 +1182,7 @@
       "date": "2027-01-12",
       "link": "https://www.pembinavalleyonline.com/events/243748",
       "source": "pembinavalleyonline.com",
-      "description": "Members $4.00 Non-Members $7.00",
+      "description": "",
       "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "town": "Morden",
       "category": "sports"
@@ -1458,7 +1290,7 @@
       "date": "2027-01-13",
       "link": "https://www.pembinavalleyonline.com/events/240712",
       "source": "pembinavalleyonline.com",
-      "description": "",
+      "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec",
       "location": "Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
       "town": "Morden",
       "category": "community"
@@ -1794,7 +1626,7 @@
       "date": "2027-01-16",
       "link": "https://www.eventbrite.com/e/next-stop-comedy-at-heritage-farms-brewing-taproom-winkler-manitoba-tickets-2007908515421",
       "source": "Eventbrite",
-      "description": "",
+      "description": "Next Stop! - A Comedy Show Near You!",
       "location": "Heritage Farms Taproom, Winkler",
       "town": "Winkler",
       "category": "community"
@@ -1962,7 +1794,7 @@
       "date": "2027-01-18",
       "link": "https://www.pembinavalleyonline.com/events/243736",
       "source": "pembinavalleyonline.com",
-      "description": "",
+      "description": "Members $4.00 Non-Members $7.00",
       "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "town": "Morden",
       "category": "community"
@@ -2082,7 +1914,7 @@
       "date": "2027-01-19",
       "link": "https://www.pembinavalleyonline.com/events/243749",
       "source": "pembinavalleyonline.com",
-      "description": "",
+      "description": "Members $4.00 Non-Members $7.00",
       "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "town": "Morden",
       "category": "sports"
@@ -2232,18 +2064,6 @@
       "category": "sports"
     },
     {
-      "id": "winkler-arts-paint-your-own-pottery-2027-01-20",
-      "title": "Paint Your Own Pottery!",
-      "time": "6:00 pm - 8:00 pm · Winkler Arts + Culture, Winkler",
-      "date": "2027-01-20",
-      "link": "https://winklerarts.com/events/paint-your-own-pottery/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts + Culture, Winkler",
-      "town": "Winkler",
-      "category": "arts"
-    },
-    {
       "id": "/events/243117",
       "title": "Intro to Spanish (Beginners)",
       "time": "6:30 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
@@ -2322,7 +2142,7 @@
       "date": "2027-01-20",
       "link": "https://www.pembinavalleyonline.com/events/243349",
       "source": "pembinavalleyonline.com",
-      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!",
+      "description": "",
       "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "town": "Winkler",
       "category": "family"
@@ -2844,6 +2664,18 @@
       "date": "2027-01-26"
     },
     {
+      "id": "/events/244605",
+      "title": "Crochet Marathon at the Winkler Library",
+      "time": "10:00 AM · Winkler Library, 160 Main St, Winkler, MB",
+      "date": "2027-01-27",
+      "link": "https://www.pembinavalleyonline.com/events/244605",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us on January 27th for our annual Crochet Marathon! The event will take place all day, from 10:00 AM - 8:00 PM at the Winkler Library. Drop in to crochet, or donate squares, completed afghans, or larger quantities of yarn for our Crochet for a Cause program! Donations of 4x4 granny squares, completed afghans and standard weight acrylic yarn welcome! See you at the marathon!",
+      "location": "Winkler Library, 160 Main St, Winkler, MB",
+      "town": "Winkler",
+      "category": "community"
+    },
+    {
       "id": "/events/240731",
       "title": "Paint Your Own Pottery and Sip!",
       "time": "6:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
@@ -3126,7 +2958,7 @@
       "date": "2027-01-29",
       "link": "https://www.eventbrite.com/e/married-up-date-night-tickets-2007376758923",
       "source": "Eventbrite",
-      "description": "A Married Up Date Night is a breath of fresh air for your marriage - a fun mix of comedy, nostalgic love songs and marriage fuel",
+      "description": "",
       "location": "Morden Alliance Church, Morden",
       "town": "Morden",
       "category": "faith"
@@ -3918,7 +3750,7 @@
       "date": "2027-02-08",
       "link": "https://www.pembinavalleyonline.com/events/243340",
       "source": "pembinavalleyonline.com",
-      "description": "",
+      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!",
       "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "town": "Winkler",
       "category": "family"
@@ -4032,11 +3864,11 @@
       "category": "sports"
     },
     {
-      "id": "/events/241412",
+      "id": "/events/242852",
       "title": "Watercolour Paint & Sip with Olga Krahn",
       "time": "7:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-09",
-      "link": "https://www.pembinavalleyonline.com/events/241412",
+      "link": "https://www.pembinavalleyonline.com/events/242852",
       "source": "pembinavalleyonline.com",
       "description": "Join us at Winkler Arts &amp; Culture for a relaxing evening of watercolour painting with Olga Krahn! Whether you’re new to watercolour or have painted before, Olga will guide you through a fun and relaxing painting session. Enjoy an evening of creativity, learn some new techniques, and create your own artwork to take home. Your ticket includes: Admission to the workshop All watercolour painting supplies One glass of wine per participant Ticket Pricing: $50 for one ticket $80 for two tickets Grab a friend, enjoy a glass of wine, and spend your evening getting creative with us! No previous painting experience is needed. We provide everything you need!",
       "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
@@ -4102,18 +3934,6 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-02-09"
-    },
-    {
-      "id": "winkler-arts-after-school-art-club-ages-5-8-2027-02-09",
-      "title": "After School Art Club | Ages 5-8",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-09",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-5-8/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
-      "category": "arts"
     },
     {
       "id": "/events/243120",
@@ -4305,18 +4125,6 @@
       "description": "",
       "location": "Pembina Hills Arts Council, Morden",
       "town": "Morden",
-      "category": "arts"
-    },
-    {
-      "id": "winkler-arts-after-school-art-club-ages-9-12-2027-02-11",
-      "title": "After School Art Club | Ages 9-12",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-11",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-9-12/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
       "category": "arts"
     },
     {
@@ -4536,18 +4344,6 @@
       "category": "sports"
     },
     {
-      "id": "carmandufferinrecreation-40033-2027-02-15 09:00:00",
-      "title": "Public Skating",
-      "time": "9:00 AM · B Side, Carman",
-      "date": "2027-02-15",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "B Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
       "id": "/events/243341",
       "title": "Turf for Tots sponsored by Sawatzky's Furniture and Appliances",
       "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
@@ -4726,18 +4522,6 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-02-16"
-    },
-    {
-      "id": "winkler-arts-after-school-art-club-ages-5-8-2027-02-16",
-      "title": "After School Art Club | Ages 5-8",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-16",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-5-8/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
-      "category": "arts"
     },
     {
       "id": "/events/243121",
@@ -4956,18 +4740,6 @@
       "category": "community"
     },
     {
-      "id": "winkler-arts-after-school-art-club-ages-9-12-2027-02-18",
-      "title": "After School Art Club | Ages 9-12",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-18",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-9-12/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
-      "category": "arts"
-    },
-    {
       "id": "scrl-10004790",
       "title": "Altona Story Time",
       "time": "10:00 AM · Altona Branch",
@@ -5082,7 +4854,7 @@
       "date": "2027-02-20",
       "link": "https://www.eventbrite.ca/e/the-70s-show-tickets-2007175006476",
       "source": "Eventbrite",
-      "description": "Come join us on Saturday, February 20th at the PW Enns Centennial Concert Hall for The 70's Show!",
+      "description": "",
       "location": "PW Enns Centennial Concert Hall, Winkler",
       "town": "Winkler",
       "category": "music"
@@ -5412,18 +5184,6 @@
       "date": "2027-02-23"
     },
     {
-      "id": "winkler-arts-after-school-art-club-ages-5-8-2027-02-23",
-      "title": "After School Art Club | Ages 5-8",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-23",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-5-8/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
-      "category": "arts"
-    },
-    {
       "id": "/events/240730",
       "title": "Sketch Class with Scott Bell",
       "time": "4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
@@ -5640,18 +5400,6 @@
       "category": "community"
     },
     {
-      "id": "winkler-arts-after-school-art-club-ages-9-12-2027-02-25",
-      "title": "After School Art Club | Ages 9-12",
-      "time": "Winkler Arts & Culture Centre",
-      "date": "2027-02-25",
-      "link": "https://winklerarts.com/events/after-school-art-club-ages-9-12/",
-      "source": "Winkler Arts + Culture",
-      "description": "",
-      "location": "Winkler Arts & Culture Centre",
-      "town": "Winkler",
-      "category": "arts"
-    },
-    {
       "id": "scrl-10004791",
       "title": "Altona Story Time",
       "time": "10:00 AM · Altona Branch",
@@ -5782,6 +5530,126 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-02-28"
+    },
+    {
+      "id": "townofaltonarecreation-23773-2027-03-01 10:45:00",
+      "title": "Pre-School Skating",
+      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "date": "2027-03-01",
+      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
+      "source": "Altona Recreation",
+      "description": "",
+      "location": "Sunflower Gardens Arena, Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243768",
+      "title": "Cribbage Tournament",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/243768",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "sports"
+    },
+    {
+      "id": "/events/242720",
+      "title": "LUNGtivity",
+      "time": "1:30 PM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/242720",
+      "source": "pembinavalleyonline.com",
+      "description": "LUNGtivity is returning January 11, 2027 - Mondays at 1:30 - 3:00 PM for 8 weeks! LUNGtivity is a low-intensity community-based exercise program for people living with lung disease. No prior registration required.",
+      "location": "Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "town": "Morden",
+      "category": "community"
+    },
+    {
+      "id": "cityofwinkler-85019-2027-03-01 08:30:00",
+      "title": "18+ Hockey (Stick & Puck)",
+      "time": "8:30 AM · Icon Arena, Winkler",
+      "date": "2027-03-01",
+      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
+      "source": "Winkler Recreation",
+      "description": "",
+      "location": "Icon Arena, Winkler",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243293",
+      "title": "18+ Hockey - Icon Arena - $5 drop in fee",
+      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/243293",
+      "source": "pembinavalleyonline.com",
+      "description": "Happening at the ICON Arena from 8:30am - 9:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "carmandufferinrecreation-40043-2027-03-01 09:00:00",
+      "title": "Public Skating",
+      "time": "9:00 AM · B Side, Carman",
+      "date": "2027-03-01",
+      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
+      "source": "Carman Dufferin Recreation",
+      "description": "",
+      "location": "B Side, Carman",
+      "town": "Carman",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243343",
+      "title": "Turf for Tots sponsored by Sawatzky's Furniture and Appliances",
+      "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/243343",
+      "source": "pembinavalleyonline.com",
+      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "family"
+    },
+    {
+      "id": "/events/243742",
+      "title": "Fitness",
+      "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/243742",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "community"
+    },
+    {
+      "id": "/events/243319",
+      "title": "Ice for Tots sponsored by Sawatzky's Furniture and Appliances",
+      "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-03-01",
+      "link": "https://www.pembinavalleyonline.com/events/243319",
+      "source": "pembinavalleyonline.com",
+      "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "morden-open-pickleball-2027-03-01",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "source": "local_curation",
+      "town": "Morden",
+      "date": "2027-03-01"
     }
   ]
 }
