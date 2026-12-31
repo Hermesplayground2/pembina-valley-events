@@ -224,11 +224,11 @@
     }
   ],
   "refresh_status": {
-    "last_run": "2026-12-31T13:55:20.807162+00:00",
+    "last_run": "2026-12-31T14:07:48.941089+00:00",
     "verified_today": 5,
     "bot_walled": 8,
     "errors": 0,
-    "removed_expired": 1,
+    "removed_expired": 0,
     "removed_dead": 0,
     "stale_unverified": 0,
     "total": 13,
