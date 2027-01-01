@@ -1,85 +1,60 @@
 {
-  "last_updated": "2026-12-31T14:07:58.674811+00:00",
-  "generated_by": "pembina_publish_guard.py",
-  "source": "pembina_publish_guard.py",
+  "last_updated": "2027-01-01T11:11:09.440411+00:00",
+  "generated_by": "fetch_events.py",
+  "source": "pembinavalleyonline.com/events",
+  "filter": {
+    "drop_terms": [
+      "pride",
+      "bingo",
+      "farmers market",
+      "council meeting"
+    ]
+  },
+  "source_status": {
+    "pembinavalleyonline.com": "ok",
+    "manual_events": "ok",
+    "South Central Regional Library": "ok",
+    "Winkler Arts + Culture": "failed: RuntimeError: Winkler Arts + Culture fetch blocked/failed (<HTTPError 403: 'Forbidden'>)",
+    "Winkler Flyers": "ok",
+    "pembinavalley.gwevents.ca": "ok",
+    "Town of Altona": "ok",
+    "Town of Carman": "ok",
+    "City of Winkler": "ok",
+    "Municipality of Rhineland": "ok",
+    "Winkler EMMC": "ok",
+    "Winkler Recreation": "ok",
+    "Altona Recreation": "ok",
+    "Carman Dufferin Recreation": "ok",
+    "Town of Morris": "ok",
+    "Eventbrite": "ok",
+    "PW Enns Centennial Concert Hall": "ok",
+    "Golden Prairie Arts Council": "ok",
+    "Pembina Hills Arts Council": "ok"
+  },
   "events": [
-    {
-      "id": "morris-2026-12-31-1200-Public-Skating",
-      "title": "Public Skating",
-      "time": "12:00 PM · Morris Multiplex, Morris",
-      "date": "2026-12-31",
-      "link": "https://events.townofmorris.ca/default/Detail/2026-12-31-1200-Public-Skating",
-      "source": "Town of Morris",
-      "description": "",
-      "location": "Morris Multiplex, Morris",
-      "town": "Morris",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41105-2026-12-31 12:30:00",
-      "title": "Open Hockey Girls",
-      "time": "12:30 PM · B Side, Carman",
-      "date": "2026-12-31",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "B Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "morris-2026-12-31-1430-Shinny",
-      "title": "Shinny",
-      "time": "2:30 PM · Morris Multiplex, Morris",
-      "date": "2026-12-31",
-      "link": "https://events.townofmorris.ca/default/Detail/2026-12-31-1430-Shinny",
-      "source": "Town of Morris",
-      "description": "",
-      "location": "Morris Multiplex, Morris",
-      "town": "Morris",
-      "category": "sports"
-    },
-    {
-      "id": "carmandufferinrecreation-41102-2026-12-31 09:00:00",
-      "title": "Open Hockey ALL",
-      "time": "9:00 AM · A Side, Carman",
-      "date": "2026-12-31",
-      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
-      "source": "Carman Dufferin Recreation",
-      "description": "",
-      "location": "A Side, Carman",
-      "town": "Carman",
-      "category": "sports"
-    },
-    {
-      "id": "cityofwinkler-89407-2026-12-31 09:30:00",
-      "title": "$5 Stick and Puck - all ages",
-      "time": "9:30 AM · Icon Arena, Winkler",
-      "date": "2026-12-31",
-      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
-      "source": "Winkler Recreation",
-      "description": "",
-      "location": "Icon Arena, Winkler",
-      "town": "Winkler",
-      "category": "sports"
-    },
     {
       "id": "/events/242856",
       "title": "Community New Year's Day Prayer Gathering",
       "time": "10:00 AM · Christian Life Centre, 605 1st Street, Morden, MB",
       "date": "2027-01-01",
-      "link": "https://pembinavalley.gwevents.ca/events/242856",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/242856",
+      "source": "pembinavalleyonline.com",
+      "description": "Join with other disciples of Jesus Christ as we begin 2027 by praying for our community, province and country. Pastries will be served along with coffee &amp; tea. Hosted by the Morden Christian Programs Committee",
+      "location": "Christian Life Centre, 605 1st Street, Morden, MB",
+      "town": "Morden",
+      "category": "faith"
     },
     {
       "id": "/events/241147",
       "title": "Sing We Now of Christmas",
       "time": "7:00 PM · St Paul’s United Church, 353 Thornhill Street, Morden, Mb",
       "date": "2027-01-01",
-      "link": "https://pembinavalley.gwevents.ca/events/241147",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/241147",
+      "source": "pembinavalleyonline.com",
+      "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation",
+      "location": "St Paul’s United Church, 353 Thornhill Street, Morden, Mb",
+      "town": "Morden",
+      "category": "music"
     },
     {
       "id": "carmandufferinrecreation-41124-2027-01-02 14:30:00",
@@ -103,6 +78,18 @@
       "description": "",
       "location": "B Side, Carman",
       "town": "Carman",
+      "category": "sports"
+    },
+    {
+      "id": "townofaltonarecreation-26229-2027-01-02 17:30:00",
+      "title": "Free Public Skating",
+      "time": "5:30 PM · Sunflower Gardens Arena, Altona",
+      "date": "2027-01-02",
+      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
+      "source": "Altona Recreation",
+      "description": "",
+      "location": "Sunflower Gardens Arena, Altona",
+      "town": "Altona",
       "category": "sports"
     },
     {
@@ -166,6 +153,18 @@
       "category": "sports"
     },
     {
+      "id": "carmandufferinrecreation-41110-2027-01-03 13:30:00",
+      "title": "Public Skating",
+      "time": "1:30 PM · B Side, Carman",
+      "date": "2027-01-03",
+      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
+      "source": "Carman Dufferin Recreation",
+      "description": "",
+      "location": "B Side, Carman",
+      "town": "Carman",
+      "category": "sports"
+    },
+    {
       "id": "carmandufferinrecreation-41111-2027-01-03 16:00:00",
       "title": "Open Hockey 11 and Under",
       "time": "4:00 PM · B Side, Carman",
@@ -175,6 +174,30 @@
       "description": "",
       "location": "B Side, Carman",
       "town": "Carman",
+      "category": "sports"
+    },
+    {
+      "id": "townofaltonarecreation-26230-2027-01-03 17:30:00",
+      "title": "Free Public Skating",
+      "time": "5:30 PM · Sunflower Gardens Arena, Altona",
+      "date": "2027-01-03",
+      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
+      "source": "Altona Recreation",
+      "description": "",
+      "location": "Sunflower Gardens Arena, Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
+      "id": "cityofwinkler-84293-2027-01-03 18:15:00",
+      "title": "Public Skating",
+      "time": "6:15 PM · Icon Arena, Winkler",
+      "date": "2027-01-03",
+      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
+      "source": "Winkler Recreation",
+      "description": "",
+      "location": "Icon Arena, Winkler",
+      "town": "Winkler",
       "category": "sports"
     },
     {
@@ -217,7 +240,7 @@
       "id": "morden-free-public-skating-2027-01-03",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -230,31 +253,22 @@
       "title": "Health Talk - RSV - Respiratory Syncytial Virus Vaccine",
       "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
       "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/241013",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/241013",
+      "source": "pembinavalleyonline.com",
+      "description": "Pfahl&#39;s Health Talk with Pharmacist Sig Pfahl TOPIC: RSV - Respiratory Syncytial Virus Vaccine Monday JANUARY 4th 10:00AM Winkler Senior Centre 650 S. Railway Ave.",
+      "location": "Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
+      "town": "Winkler",
       "category": "community"
     },
     {
-      "id": "altona-4c484412-9e4f-4d03-b893-453179569267-2027-01-04",
-      "title": "Preschool Skating",
-      "time": "10:45 AM - 11:15 AM · Altona",
+      "id": "altona-97c7e45a-52e2-4dfb-907b-95e7a452b83b-2027-01-04",
+      "title": "Pre-School Skating",
+      "time": "10:45 AM - 11:45 PM · Altona",
       "date": "2027-01-04",
       "link": "https://altona.ca/upcoming-events",
       "source": "Town of Altona",
-      "description": "",
+      "description": "WINTER RECREATION • PRE-SCHOOL Pre-School Skating 10:45 AM – 11:45 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB A great opportunity for little ones to get comfortable on the ice, practise their skating skills and have fun in a relaxed environment. 204-324-9005",
       "location": "Altona",
-      "town": "Altona",
-      "category": "sports"
-    },
-    {
-      "id": "townofaltonarecreation-23760-2027-01-04 10:45:00",
-      "title": "Pre-School Skating",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
-      "date": "2027-01-04",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
       "town": "Altona",
       "category": "sports"
     },
@@ -263,9 +277,12 @@
       "title": "Cribbage Tournament",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/243760",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243760",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "sports"
     },
     {
       "id": "cityofwinkler-85003-2027-01-04 08:30:00",
@@ -277,15 +294,6 @@
       "description": "",
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
-      "category": "sports"
-    },
-    {
-      "id": "/events/243285",
-      "title": "18+ Hockey - Icon Arena",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/243285",
-      "source": "pembinavalley.gwevents.ca",
       "category": "sports"
     },
     {
@@ -317,17 +325,23 @@
       "title": "Turf for Tots sponsored by Sawatzky's Furniture and Appliances",
       "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/243335",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243335",
+      "source": "pembinavalleyonline.com",
+      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243734",
       "title": "Fitness",
       "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/243734",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243734",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
       "category": "community"
     },
     {
@@ -335,9 +349,12 @@
       "title": "Ice for Tots sponsored by Sawatzky's Furniture and Appliances",
       "time": "9:45 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-04",
-      "link": "https://pembinavalley.gwevents.ca/events/243311",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243311",
+      "source": "pembinavalleyonline.com",
+      "description": "FREE drop in skating time for tots 5 &amp; under from 9:45-10:45am. Participants are expected to be respectful and share the ice fairly.",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "sports"
     },
     {
       "id": "morden-open-pickleball-2027-01-04",
@@ -350,6 +367,18 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-01-04"
+    },
+    {
+      "id": "altona-978868f5-f60a-4fe0-b008-6f934df1b941-2027-01-05",
+      "title": "18+ Skating",
+      "time": "10:15 AM - 11:01 AM · Altona",
+      "date": "2027-01-05",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
     },
     {
       "id": "cityofwinkler-86814-2027-01-05 10:45:00",
@@ -400,21 +429,15 @@
       "category": "sports"
     },
     {
-      "id": "/events/243261",
-      "title": "Homeschool Turf - Winkler",
-      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-05",
-      "link": "https://pembinavalley.gwevents.ca/events/243261",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
-    },
-    {
       "id": "/events/243249",
       "title": "Homeschool Skate - Winkler",
       "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-05",
-      "link": "https://pembinavalley.gwevents.ca/events/243249",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243249",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
       "category": "sports"
     },
     {
@@ -422,9 +445,12 @@
       "title": "Floor Curling",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "date": "2027-01-05",
-      "link": "https://pembinavalley.gwevents.ca/events/243747",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243747",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "sports"
     },
     {
       "id": "scrl-31543",
@@ -443,9 +469,24 @@
       "title": "Senior Skate - FREE - ICON Arena",
       "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-05",
-      "link": "https://pembinavalley.gwevents.ca/events/243298",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243298",
+      "source": "pembinavalleyonline.com",
+      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
       "category": "sports"
+    },
+    {
+      "id": "altona-09535d5f-f1b6-4f25-b8c5-aedbc364289f-2027-01-05",
+      "title": "Compost Collection - South East",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-05",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "community"
     },
     {
       "id": "carmandufferinrecreation-40004-2027-01-05 09:00:00",
@@ -512,35 +553,47 @@
       "title": "Story Time at the Winkler Library",
       "time": "11:00 AM · Winkler Library, 160 Main St, Winkler, MB",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243898",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243898",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us every Wednesday morning at 11:00 AM for Storytime (note the change in time from 10:00)! Each week, we will read new stories and have a fun craft/activity planned for after (3.5 - 5 years old level)!",
+      "location": "Winkler Library, 160 Main St, Winkler, MB",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243112",
       "title": "Pickleball Clinic - Learn to Play",
       "time": "6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243112",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243112",
+      "source": "pembinavalleyonline.com",
+      "description": "Dive into the exciting world of pickleball with our Learn to Play Clinic! Whether you&#39;re a seasoned athlete or a complete beginner, this clinic is designed to introduce you to the fastest-growing sport in North America and have you playing like a pro in no time. Join us for a dynamic and engaging session where our experienced instructors will guide you through the fundamentals of pickleball. From mastering the basic rules and scoring to developing essential techniques like dinking, volleying, and smashing, our clinic provides a comprehensive introduction to this exhilarating sport. What to Expect: Warm-Up and Introduction: Start the day with a fun warm-up to get your muscles ready for action. Meet your fellow pickleball enthusiasts and get to know our skilled instructors. Basic Rules and Etiquette: Learn the rules of the game and understand the importance of good sportsmanship and court etiquette. We&#39;ll cover scoring, court dimensions, and essential regulations to ensure a smooth and enjoyable gameplay experience. Fundamental Techniques: Dive into the core techniques that make pickleball a unique and exciting sport. Our instructors will break down the proper grip, body positioning, and movement on the court, giving you the foundation to build your skills. Hands-On Drills: Practice makes perfect! Engage in hands-on drills designed to reinforce the techniques learned. Develop your ability to control the ball, make precise shots, and anticipate your opponent&#39;s moves. Gameplay Strategies: Understand basic gameplay strategies, including positioning, shot selection, and teamwork. Whether you&#39;re playing singles or doubles, these insights will give you a competitive edge on the court. Question and Answers: Have burning questions about pickleball? Our instructors are here to provide answers and share valuable tips to enhance your game. Take advantage of this interactive session to fine-tune your skills. Friendly Matches: Put your newfound skills to the test in friendly matches with fellow participants. Experience the thrill of playing pickleball in a supportive and encouraging environment. By the end of the Learn to Play Clinic, you&#39;ll leave with a solid understanding of the game, improved skills, and the confidence to enjoy pickleball with friends and family. Don&#39;t miss this fantastic opportunity to join the pickleball community and embark on a journey of fun, fitness, and camaraderie! $45/participant Register at bisonpickleball.ca",
+      "location": "Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "town": "Morden",
+      "category": "sports"
     },
     {
       "id": "/events/243441",
       "title": "Free Pickleball Newcomer Night",
       "time": "6:00 PM · Parkland School Gym, 1100 Roblin Blvd, Winkler, Manitoba",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243441",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243441",
+      "source": "pembinavalleyonline.com",
+      "description": "The Winkler Pickleball Association is having Newcomer Night on Jan 6th, 6pm at Parkland School. Free for first timers. Open to all, but space is limited so registration is required. If you have never played before, have played once or twice, or might like to get back into it, this night is for you. There will be volunteers to teach game basics and lead the participants through game play. Register here: https://forms.gle/7dAs1jWVGY6mCGp16",
+      "location": "Parkland School Gym, 1100 Roblin Blvd, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "sports"
     },
     {
       "id": "/events/240711",
       "title": "Intro to Freestyle Wrestling",
       "time": "7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/240711",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/240711",
+      "source": "pembinavalleyonline.com",
+      "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec",
+      "location": "Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
+      "town": "Morden",
       "category": "community"
     },
     {
@@ -557,15 +610,6 @@
     },
     {
       "id": "/events/243273",
-      "title": "18+ Hockey - Icon Arena",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243273",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "sports"
-    },
-    {
-      "id": "/events/243273",
       "title": "18+ Hockey - Icon Arena - $5 drop in fee",
       "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-06",
@@ -575,6 +619,18 @@
       "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "town": "Winkler",
       "category": "sports"
+    },
+    {
+      "id": "altona-be56d976-d8cb-4878-9838-7ae76d9895b8-2027-01-06",
+      "title": "Compost Collection - South West",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-06",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "community"
     },
     {
       "id": "carmandufferinrecreation-40005-2027-01-06 09:00:00",
@@ -593,17 +649,23 @@
       "title": "Turf for Tots sponsored by Sawatzky's Furniture and Appliances",
       "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243347",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243347",
+      "source": "pembinavalleyonline.com",
+      "description": "FREE drop in program at the Bernhard Thiessen Fieldhouse from 9am - 10:30am for tots 5 &amp; under Participants are expected to be respectful and share the turf fairly. Come out, have fun, and make the most of your time on the turf!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243723",
       "title": "Fitness",
       "time": "9:00 AM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "date": "2027-01-06",
-      "link": "https://pembinavalley.gwevents.ca/events/243723",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243723",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
       "category": "community"
     },
     {
@@ -641,6 +703,18 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-01-06"
+    },
+    {
+      "id": "altona-943fe1a5-ff1a-4a60-869a-bfd6ca230818-2027-01-07",
+      "title": "18+ Skating",
+      "time": "10:15 AM - 11:01 AM · Altona",
+      "date": "2027-01-07",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
     },
     {
       "id": "townofaltonarecreation-24021-2027-01-07 10:45:00",
@@ -683,8 +757,23 @@
       "title": "Scrappy Hour at the Winkler Library",
       "time": "7:00 PM · Winkler Library, 160 Main St, Winkler, Manitoba",
       "date": "2027-01-07",
-      "link": "https://pembinavalley.gwevents.ca/events/242780",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/242780",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us every first Thursday of the Month for Scrappy Hour! This is a low-key drop-in evening of junk journaling, scrapbooking, or other journaling projects. Bring your supplies and let&#39;s get crafty! Starter kits of a notebook and glue runner will be availble for $5.00. For ages 13+",
+      "location": "Winkler Library, 160 Main St, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "community"
+    },
+    {
+      "id": "altona-9f50e5c4-6d8d-480a-b485-57b95df6a089-2027-01-07",
+      "title": "Compost Collection - North West",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-07",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
       "category": "community"
     },
     {
@@ -704,8 +793,11 @@
       "title": "Senior Walking Group - Meridian Exhibition Centre Walking Track - Everyone welcome",
       "time": "9:00 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "date": "2027-01-07",
-      "link": "https://pembinavalley.gwevents.ca/events/243323",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243323",
+      "source": "pembinavalleyonline.com",
+      "description": "Join our Walking Group at the Meridian Exhibition Centre, hosted in partnership with the Winkler Senior Centre. Enjoy a walk, great conversation, and complimentary coffee and snacks afterward. ✅ Get moving ✅ Meet new people ✅ Socialize and have fun Everyone is welcome!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
       "category": "community"
     },
     {
@@ -713,8 +805,11 @@
       "title": "Confidence with Tech - Andrea Hiebert",
       "time": "9:00 AM · Morden Activity Centre, 306 North Railway Street, Morden, MB",
       "date": "2027-01-07",
-      "link": "https://pembinavalley.gwevents.ca/events/242601",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/242601",
+      "source": "pembinavalleyonline.com",
+      "description": "Do you find yourself wishing you could use your phones/iPads/tablets/computers more confidently? We are excited to offer you Confidence with Tech sessions with Andrea Hiebert at the Centre! These are informal sessions designed to increase your knowledge, ability, and confidence using your devices (such as smartphones, iPads/tablets, and personal computers/laptops).",
+      "location": "Morden Activity Centre, 306 North Railway Street, Morden, MB",
+      "town": "Morden",
       "category": "community"
     },
     {
@@ -730,14 +825,14 @@
       "category": "family"
     },
     {
-      "id": "townofaltonarecreation-23761-2027-01-08 10:45:00",
+      "id": "altona-39f482c0-e681-4b47-9703-396b15f5c208-2027-01-08",
       "title": "Pre-School Skating",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "time": "10:45 AM - 11:45 PM · Altona",
       "date": "2027-01-08",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "WINTER RECREATION • PRE-SCHOOL Pre-School Skating 10:45 AM – 11:45 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB A great opportunity for little ones to get comfortable on the ice, practise their skating skills and have fun in a relaxed environment. 204-324-9005",
+      "location": "Altona",
       "town": "Altona",
       "category": "sports"
     },
@@ -746,9 +841,12 @@
       "title": "Cribbage Tournament",
       "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
       "date": "2027-01-08",
-      "link": "https://pembinavalley.gwevents.ca/events/243773",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243773",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "sports"
     },
     {
       "id": "flyers-7515",
@@ -760,6 +858,30 @@
       "description": "Winkler Centennial Arena",
       "location": "Winkler Centennial Arena, Winkler",
       "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "altona-3e662fcd-eab9-42fa-8ad8-a853c9948e48-2027-01-08",
+      "title": "Compost Collection - North East",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-08",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "community"
+    },
+    {
+      "id": "altona-5a0b6db4-e528-441d-a9de-3dbd535706c2-2027-01-08",
+      "title": "Under 18 Hockey & Skating",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-08",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
       "category": "sports"
     },
     {
@@ -791,9 +913,12 @@
       "title": "FREE Kids [4-7] Muay Thai Workshop",
       "time": "1:00 PM · RISE, 245 Kimberly Road, Winkler, Manitoba",
       "date": "2027-01-09",
-      "link": "https://pembinavalley.gwevents.ca/events/243401",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243401",
+      "source": "pembinavalleyonline.com",
+      "description": "An introduction to Muay Thai that will equip your child with the fundamentals. This FREE workshop is for any kids (age 4 - 7) interested in trying out Muay Thai. No equipment needed. Must pre-register. Follow the link provided.",
+      "location": "RISE, 245 Kimberly Road, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "scrl-31502",
@@ -808,22 +933,16 @@
       "category": "education"
     },
     {
-      "id": "/events/243973",
-      "title": "Junior Dungeons & Dragons at the Winkler Library",
-      "time": "1:00 PM · Winkler Library, 160 Main St, Winkler, MB",
-      "date": "2027-01-09",
-      "link": "https://pembinavalley.gwevents.ca/events/243973",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
-    },
-    {
       "id": "/events/243402",
       "title": "FREE Youth [8-13] Muay Thai Workshop",
       "time": "2:00 PM · RISE, 245 Kimberly Road, Winkler, Manitoba",
       "date": "2027-01-09",
-      "link": "https://pembinavalley.gwevents.ca/events/243402",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243402",
+      "source": "pembinavalleyonline.com",
+      "description": "An introduction to Muay Thai that will equip your child with the fundamentals. This FREE workshop is for any youth (age 8 - 13) interested in trying out Muay Thai. No equipment needed. Must pre-register. Follow the link provided.",
+      "location": "RISE, 245 Kimberly Road, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "eventbrite-financial-foundation-day-2027-01-09",
@@ -842,9 +961,12 @@
       "title": "Piece it Together - Puzzle Competition",
       "time": "2:00 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
       "date": "2027-01-10",
-      "link": "https://pembinavalley.gwevents.ca/events/243056",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243056",
+      "source": "pembinavalleyonline.com",
+      "description": "Manitou Opera House Puzzle Competition Put your puzzling skills to the test! Gather your team of four and join us for a fun and friendly puzzle competition at the Manitou Opera House. Teams will compete to complete a mystery puzzle the fastest — starting with a warm-up round featuring an easier puzzle to get those brains working! Adult Teams: $40 Youth Teams: $20 Observers: $5 observation from the balcony A cash concession will be open throughout the event with treats, snacks, and cozy beverages to keep you fuelled and focused. Call or text 204-242-4287 to register your team today!",
+      "location": "Manitou Opera House, 325 Main Street, Manitou, MB",
+      "town": "Manitou",
+      "category": "family"
     },
     {
       "id": "cityofwinkler-84294-2027-01-10 18:15:00",
@@ -857,15 +979,6 @@
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
       "category": "sports"
-    },
-    {
-      "id": "/events/244376",
-      "title": "CITY-WIDE WORSHIP NIGHT - Portage La Prairie Worship Co",
-      "time": "6:30 PM · Prairie Arts & Fusion Center A.K.A. William Glesby Center Location Prairie Fusion Arts & Entertainment, 11 2 St NE,…",
-      "date": "2027-01-10",
-      "link": "https://pembinavalley.gwevents.ca/events/244376",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
     },
     {
       "id": "morden-ice-programs-2027-01-10",
@@ -895,7 +1008,7 @@
       "id": "morden-free-public-skating-2027-01-10",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -908,19 +1021,22 @@
       "title": "Waffles at Winkler Senior Centre",
       "time": "10:00 AM · Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
       "date": "2027-01-11",
-      "link": "https://pembinavalley.gwevents.ca/events/241014",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/241014",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us for our FAMOUS Waffles.⁠ Monday , JANUARY 11th 10:00am - 12:00pm⁠ Everyone Welcome",
+      "location": "Winkler Senior Centre, 650 South Railway Avenue, Winkler, Manitoba",
+      "town": "Winkler",
       "category": "community"
     },
     {
-      "id": "townofaltonarecreation-23762-2027-01-11 10:45:00",
+      "id": "altona-4a343338-afa1-4f45-bc3b-4e0a923030a7-2027-01-11",
       "title": "Pre-School Skating",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "time": "10:45 AM - 11:45 PM · Altona",
       "date": "2027-01-11",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "WINTER RECREATION • PRE-SCHOOL Pre-School Skating 10:45 AM – 11:45 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB A great opportunity for little ones to get comfortable on the ice, practise their skating skills and have fun in a relaxed environment. 204-324-9005",
+      "location": "Altona",
       "town": "Altona",
       "category": "sports"
     },
@@ -958,15 +1074,6 @@
       "description": "",
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
-      "category": "sports"
-    },
-    {
-      "id": "/events/243286",
-      "title": "18+ Hockey - Icon Arena",
-      "time": "8:30 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
-      "date": "2027-01-11",
-      "link": "https://pembinavalley.gwevents.ca/events/243286",
-      "source": "pembinavalley.gwevents.ca",
       "category": "sports"
     },
     {
@@ -1052,6 +1159,18 @@
       "location": "Winkler Central Station, 555 Main St, Winkler, MB",
       "town": "Winkler",
       "category": "community"
+    },
+    {
+      "id": "altona-1e8c3115-00ac-4d2b-81a9-3bbb6a790d2e-2027-01-12",
+      "title": "18+ Skating",
+      "time": "10:15 AM - 11:01 AM · Altona",
+      "date": "2027-01-12",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
     },
     {
       "id": "cityofwinkler-86815-2027-01-12 10:45:00",
@@ -1226,8 +1345,11 @@
       "title": "Intro to Freestyle Wrestling",
       "time": "7:00 PM · Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
       "date": "2027-01-13",
-      "link": "https://pembinavalley.gwevents.ca/events/240712",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/240712",
+      "source": "pembinavalleyonline.com",
+      "description": "A great way for boys and girls to be active, meet new friends and learn about one of the oldest athletic activities on the planet. Learn the basic rules, along with the importance of being respectful of fellow participants and staying safe. A priority within each session will be combative games, allowing athletes the opportunity to become familiar and comfortable with the level of contact involved in the sport. Those already familiar with freestyle wrestling will be challenged to share their knowledge with their friends, and those new to the sport will leave each session eager to come back. For ages 9-12. Only $25 for 5 sessions! Register at www.morden.ca/rec",
+      "location": "Maple Leaf School, 225 12 St, Morden, MB R6M 1Z3, Morden, MB",
+      "town": "Morden",
       "category": "community"
     },
     {
@@ -1277,6 +1399,18 @@
       "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
       "town": "Winkler",
       "category": "sports"
+    },
+    {
+      "id": "altona-e92ed93f-e348-46ff-838a-3375743c07a5-2027-01-13",
+      "title": "Christmas Tree Pickup",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-13",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "community"
     },
     {
       "id": "carmandufferinrecreation-40010-2027-01-13 09:00:00",
@@ -1351,6 +1485,18 @@
       "date": "2027-01-13"
     },
     {
+      "id": "altona-cdc06eed-1c04-4db5-9296-1ec5b5ab50c1-2027-01-14",
+      "title": "18+ Skating",
+      "time": "10:15 AM - 11:01 AM · Altona",
+      "date": "2027-01-14",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
       "id": "townofaltonarecreation-24023-2027-01-14 10:45:00",
       "title": "18+ Skating - Stick and Puck",
       "time": "10:45 AM · Sunflower Gardens Arena, Altona",
@@ -1415,9 +1561,12 @@
       "title": "Creative Writing Workshop",
       "time": "7:00 PM · Miami Centre for the Arts, 102 Blight Street, Miami, MB",
       "date": "2027-01-14",
-      "link": "https://pembinavalley.gwevents.ca/events/243400",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243400",
+      "source": "pembinavalleyonline.com",
+      "description": "Join Carla for this 2-session workshop where you will delve into structuring a scene - the building block of any short-form or long-form fiction which is relevant for any genre. New dates and time Jan 14th &amp; 28th 7pm-9pm at the Miami Centre for the Arts Cost: $30 Ages 16+ Register at miamiarts.association@gmail.com",
+      "location": "Miami Centre for the Arts, 102 Blight Street, Miami, MB",
+      "town": "Miami",
+      "category": "education"
     },
     {
       "id": "carmandufferinrecreation-40011-2027-01-14 09:00:00",
@@ -1456,14 +1605,14 @@
       "category": "family"
     },
     {
-      "id": "townofaltonarecreation-23763-2027-01-15 10:45:00",
+      "id": "altona-14e6e86f-8a1f-43e1-b4ba-dcdb99072b73-2027-01-15",
       "title": "Pre-School Skating",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "time": "10:45 AM - 11:45 PM · Altona",
       "date": "2027-01-15",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "WINTER RECREATION • PRE-SCHOOL Pre-School Skating 10:45 AM – 11:45 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB A great opportunity for little ones to get comfortable on the ice, practise their skating skills and have fun in a relaxed environment. 204-324-9005",
+      "location": "Altona",
       "town": "Altona",
       "category": "sports"
     },
@@ -1520,9 +1669,24 @@
       "title": "Boston and Beyond",
       "time": "7:30 PM · Manitou Opera House, 325 Main Street, Manitou, MB",
       "date": "2027-01-15",
-      "link": "https://pembinavalley.gwevents.ca/events/243048",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243048",
+      "source": "pembinavalleyonline.com",
+      "description": "Classic rock fans are in for a memorable night as Boston &amp; Beyond makes their on-stage debut at the Manitou Opera House Friday, January 15, 2027, bringing the iconic sound of one of rock music’s most recognizable bands to southern Manitoba. Featuring seven talented musicians from Morden, Winkler, and Manitou, Boston &amp; Beyond celebrates the music of Boston’s legendary debut album. Known for its soaring guitar riffs, powerful vocals, rich harmonies, and unmistakable sound, the group brings together exceptional local musicians to recreate the songs that have become classics for generations of rock fans. With three guitarists trading and layering Boston’s signature riffs, complemented by dynamic keyboards and a tight rhythm section, audiences can expect an evening filled with nostalgia, impressive musicianship, and the songs they know and love. Opening the evening are special guests The Asters, a rising group of four young musicians from the surrounding area. Featuring Hallie Loutchan of Morden on drums, Olivia Bamford of La Rivière on bass, Delaney Smith of Manitou on vocals, and Denise Howatt of Manitou on guitar, the group first connected through a local musical theatre program. Their shared passion for music has since grown into a collaborative project, and they are excited to bring their talents to the Manitou Opera House stage. The evening promises to be a celebration of live music, local talent, and classic rock, bringing together musicians from across the region for one unforgettable performance. The Boston &amp; Beyond concert takes place Friday, January 15, 2027, at the Manitou Opera House (325 Main Street, Manitou, Manitoba). Doors open at 6:30 p.m., with the show beginning at 7:30 p.m. This is an all-ages event. Tickets are available through Eventbrite at https://bostonandbeyondMOH.eventbrite.ca or call/text Lindy 204-242-4287. A big thank you to our concert sponsor, Manitou Thrift Store! The support of local businesses and community members makes it possible for us to continue bringing live music, entertainment, and memorable experiences to our community. We are so grateful to have your support in helping keep the arts alive in Manitou! Thank you for being part of what makes our Opera House so special!",
+      "location": "Manitou Opera House, 325 Main Street, Manitou, MB",
+      "town": "Manitou",
+      "category": "music"
+    },
+    {
+      "id": "altona-1039f83f-85f2-4f8a-8c96-f8ff1c9320be-2027-01-15",
+      "title": "Under 18 Hockey & Skating",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-15",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
     },
     {
       "id": "carmandufferinrecreation-40012-2027-01-15 09:00:00",
@@ -1555,7 +1719,7 @@
       "date": "2027-01-16",
       "link": "https://www.eventbrite.com/e/next-stop-comedy-at-heritage-farms-brewing-taproom-winkler-manitoba-tickets-2007908515421",
       "source": "Eventbrite",
-      "description": "Next Stop! - A Comedy Show Near You!",
+      "description": "",
       "location": "Heritage Farms Taproom, Winkler",
       "town": "Winkler",
       "category": "community"
@@ -1612,7 +1776,7 @@
       "id": "morden-free-public-skating-2027-01-17",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -1621,14 +1785,14 @@
       "date": "2027-01-17"
     },
     {
-      "id": "townofaltonarecreation-23764-2027-01-18 10:45:00",
+      "id": "altona-5b150ee6-0cea-4484-a0f3-6f4fcd414dcc-2027-01-18",
       "title": "Pre-School Skating",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "time": "10:45 AM - 11:45 PM · Altona",
       "date": "2027-01-18",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "WINTER RECREATION • PRE-SCHOOL Pre-School Skating 10:45 AM – 11:45 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB A great opportunity for little ones to get comfortable on the ice, practise their skating skills and have fun in a relaxed environment. 204-324-9005",
+      "location": "Altona",
       "town": "Altona",
       "category": "sports"
     },
@@ -1775,6 +1939,18 @@
       "location": "Winkler Central Station, 555 Main St, Winkler, MB",
       "town": "Winkler",
       "category": "education"
+    },
+    {
+      "id": "altona-7094039e-b1ce-48b9-9f67-ce324b03dab0-2027-01-19",
+      "title": "18+ Skating",
+      "time": "10:15 AM - 11:01 AM · Altona",
+      "date": "2027-01-19",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
     },
     {
       "id": "cityofwinkler-86816-2027-01-19 10:45:00",
@@ -1985,9 +2161,12 @@
       "title": "Pickleball Clinic - Dinking Skills (Mini Series)",
       "time": "6:00 PM · Access Event Centre, 111-D Gilmour Street, Morden, MB",
       "date": "2027-01-20",
-      "link": "https://pembinavalley.gwevents.ca/events/243113",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243113",
+      "source": "pembinavalleyonline.com",
+      "description": "Take control of the kitchen line and build a more consistent soft game. Through high-repetition drills and live-ball rallies, this clinic focuses on proper dink mechanics, footwork, and directional control. You’ll learn how to stay patient in extended exchanges, move your opponents out of position, and recognize when to safely attack a high ball. Ideal for players looking to reduce unforced errors at the net and gain confidence in the soft game. $45/participant Register at bisonpickleball.ca",
+      "location": "Access Event Centre, 111-D Gilmour Street, Morden, MB",
+      "town": "Morden",
+      "category": "sports"
     },
     {
       "id": "winkler-arts-paint-your-own-pottery-2027-01-20",
@@ -2030,9 +2209,12 @@
       "title": "Womens Self Defence Seminar",
       "time": "7:30 PM · RISE, 245 Kimberly Road, Winkler, MB",
       "date": "2027-01-20",
-      "link": "https://pembinavalley.gwevents.ca/events/243404",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243404",
+      "source": "pembinavalleyonline.com",
+      "description": "This is a beginner friendly seminar with no prior experience needed to participate. Must pre-register at link provided, entry fee is $39. Grab a friend and come have some fun! ‍ PROGRAM HIGHLIGHTS: Women&#39;s only Ages 15+ 90 minutes No experience needed No fitness level needed No equipment needed (comfortable clothes) No footwear needed (barefoot/socks on our mats) Beginner Friendly! WEDNESDAY JANUARY 20 @ 7:30 - 9:00 pm",
+      "location": "RISE, 245 Kimberly Road, Winkler, MB",
+      "town": "Winkler",
+      "category": "education"
     },
     {
       "id": "cityofwinkler-85008-2027-01-20 08:30:00",
@@ -2167,6 +2349,18 @@
       "category": "arts"
     },
     {
+      "id": "altona-cd8216f1-4c81-41eb-a0ac-853f28d20c11-2027-01-21",
+      "title": "Hammock & Yoga Mat Sound Bath",
+      "time": "7:30 PM - 8:30 PM · Altona",
+      "date": "2027-01-21",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "community"
+    },
+    {
       "id": "carmandufferinrecreation-40016-2027-01-21 09:00:00",
       "title": "Public Skating",
       "time": "9:00 AM · B Side, Carman",
@@ -2219,9 +2413,12 @@
       "title": "Art Hive at WAC",
       "time": "1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
       "date": "2027-01-22",
-      "link": "https://pembinavalley.gwevents.ca/events/229777",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/229777",
+      "source": "pembinavalleyonline.com",
+      "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side.",
+      "location": "Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "arts"
     },
     {
       "id": "carmandufferinrecreation-40017-2027-01-22 09:00:00",
@@ -2299,7 +2496,7 @@
       "id": "morden-free-public-skating-2027-01-24",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -2452,18 +2649,6 @@
       "category": "community"
     },
     {
-      "id": "altona-a7696604-33c5-4f2b-9f65-ecb998423d85-2027-01-26",
-      "title": "18+ Skating",
-      "time": "10:45 AM - 12:15 AM · Altona",
-      "date": "2027-01-26",
-      "link": "https://altona.ca/upcoming-events",
-      "source": "Town of Altona",
-      "description": "",
-      "location": "Altona",
-      "town": "Altona",
-      "category": "sports"
-    },
-    {
       "id": "cityofwinkler-86817-2027-01-26 10:45:00",
       "title": "Community Connections skate",
       "time": "10:45 AM · Icon Arena, Winkler",
@@ -2548,6 +2733,18 @@
       "category": "sports"
     },
     {
+      "id": "altona-a7f3c107-e69b-461d-bdb6-68748d819ef9-2027-01-26",
+      "title": "Bunge Curling Championship",
+      "time": "9:00 AM - 10:00 AM · Altona",
+      "date": "2027-01-26",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
       "id": "carmandufferinrecreation-40019-2027-01-26 09:00:00",
       "title": "Public Skating",
       "time": "9:00 AM · B Side, Carman",
@@ -2610,11 +2807,14 @@
     {
       "id": "/events/240731",
       "title": "Paint Your Own Pottery and Sip!",
-      "time": "6:00 PM · Winkler Arts & Culture Come enjoy a relaxing evening of creativity, good food, and great company! Location Winkler Arts…",
+      "time": "6:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-01-27",
-      "link": "https://pembinavalley.gwevents.ca/events/240731",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/240731",
+      "source": "pembinavalleyonline.com",
+      "description": "Clay Owl is joining us at the gallery for a fun evening of pottery painting at Winkler Arts &amp; Culture! Choose your own pottery piece and make it your own with your choice of colours and designs. Whether you prefer something simple or want to get creative, you’ll have the chance to create a piece that’s uniquely yours! Your admission includes: One pottery piece (choose between a dessert dish or soy sauce dish) One glass of wine or beer Charcuterie Non-alcoholic drink options will also be available. Event Details: Date: Wednesday, January 27, 2027 Time: 6:00 PM Cost: $40 per person Location: Winkler Arts &amp; Culture Come enjoy a relaxing evening of creativity, good food, and great company!",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "arts"
     },
     {
       "id": "/events/243118",
@@ -2837,8 +3037,11 @@
       "title": "Puzzle for Cuba",
       "time": "7:00 PM · Morris Fellowship Chapel, 223 Mary Street S, Morris, Manitoba",
       "date": "2027-01-29",
-      "link": "https://pembinavalley.gwevents.ca/events/243924",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243924",
+      "source": "pembinavalleyonline.com",
+      "description": "Puzzle Competition! Jan 29th 7 pm at Morris Fellowship Chapel. $100 for team of 4! All proceeds going to Pastors for Cuba!",
+      "location": "Morris Fellowship Chapel, 223 Mary Street S, Morris, Manitoba",
+      "town": "Morris",
       "category": "community"
     },
     {
@@ -2884,7 +3087,7 @@
       "date": "2027-01-29",
       "link": "https://www.eventbrite.com/e/married-up-date-night-tickets-2007376758923",
       "source": "Eventbrite",
-      "description": "",
+      "description": "A Married Up Date Night is a breath of fresh air for your marriage - a fun mix of comedy, nostalgic love songs and marriage fuel",
       "location": "Morden Alliance Church, Morden",
       "town": "Morden",
       "category": "faith"
@@ -2894,9 +3097,12 @@
       "title": "FREE Fitness Class",
       "time": "10:30 AM · RISE Athletics, 245 Kimberly Road, Winkler, MB",
       "date": "2027-01-30",
-      "link": "https://pembinavalley.gwevents.ca/events/243405",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243405",
+      "source": "pembinavalleyonline.com",
+      "description": "Curious what our Strength &amp; Conditioning classes are all about? Join us for a FREE trial class and experience expert coaching, a supportive community, and a workout designed to make you stronger—no matter your starting point. Saturday January 30 @ 10:30 am This is a beginner friendly session with no experience needed! Grab a friend, get registered and come have some fun! Must pre-register at link below.",
+      "location": "RISE Athletics, 245 Kimberly Road, Winkler, MB",
+      "town": "Winkler",
+      "category": "education"
     },
     {
       "id": "/events/243791",
@@ -2974,7 +3180,7 @@
       "id": "morden-free-public-skating-2027-01-31",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -3103,6 +3309,18 @@
       "date": "2027-02-01"
     },
     {
+      "id": "altona-5d253c23-9e8f-45d2-95c9-27c9fa65b4e4-2027-02-02",
+      "title": "18+ Skating",
+      "time": "10:45 AM - 12:15 AM · Altona",
+      "date": "2027-02-02",
+      "link": "https://altona.ca/upcoming-events",
+      "source": "Town of Altona",
+      "description": "WINTER RECREATION • AGES 18+ 18+ Skating – Stick and Puck 10:45 AM – 11:30 AM Location Sunflower Gardens Arena Millennium Exhibition Centre 227 10th Ave. NW, Altona, MB Bring your skates, stick and puck and enjoy some time on the ice during this adult-only session. 204-324-9005",
+      "location": "Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
       "id": "cityofwinkler-86818-2027-02-02 10:45:00",
       "title": "Community Connections skate",
       "time": "10:45 AM · Icon Arena, Winkler",
@@ -3112,18 +3330,6 @@
       "description": "",
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
-      "category": "sports"
-    },
-    {
-      "id": "townofaltonarecreation-24025-2027-02-02 10:45:00",
-      "title": "18+ Skating - Stick and Puck",
-      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
-      "date": "2027-02-02",
-      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
-      "source": "Altona Recreation",
-      "description": "",
-      "location": "Sunflower Gardens Arena, Altona",
-      "town": "Altona",
       "category": "sports"
     },
     {
@@ -3179,9 +3385,12 @@
       "title": "After School Art Club | Ages 5-8",
       "time": "4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-02",
-      "link": "https://pembinavalley.gwevents.ca/events/242850",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/242850",
+      "source": "pembinavalleyonline.com",
+      "description": "A fun and creative after-school art program where kids ages 5-8 can explore different materials, projects and ways to create! Our new After School Art Club gives young artists the chance to explore, create, and build their art skills throughout the year! Each Tuesday from 4:00 PM – 5:30 PM will feature different projects and materials, giving kids plenty of opportunities to explore their creativity and make something of their own. Please note: There will be two Tuesdays with no class between the sessions (March 16, May 4). This season, we’re offering three 6-week sessions, or you can register for all and join us for the full 18 weeks! Tuesdays, February 2 – March 9 Session 1: Drawing &amp; Painting Adventures Learning to draw, paint and bring creative ideas to life. In this session, young artists will explore the exciting possibilities of drawing and painting! They will learn new ways to use lines, shapes, colours and patterns to create interesting pictures, while experimenting with different drawing and painting techniques. Through guided instruction, demonstrations and hands-on projects, students will build their artistic skills, develop confidence and discover new ways to bring their imagination to life. They will complete 6 unique artworks to take home. Tuesdays, March 23 – April 27 Session 2: Creative Techniques Discovering new materials, experimenting with artistic techniques and exploring different ways to create. Art isn’t just about pencils and paintbrushes! In this session, students will explore a variety of creative techniques and discover how different materials can be used to make interesting and unexpected works of art. From printmaking and resist techniques to collage and mixed media, each week introduces a new way of creating and a new opportunity to experiment. Students will learn new skills, explore different artistic processes and create 6 unique artworks to take home. Tuesdays, May 11 – June 15 Session 3: Imagine, Build &amp; Create Exploring construction, creative design and imaginative ways to make art. What happens when art meets imagination and a little bit of engineering? In this session, students will discover that art doesn’t have to stay on the page! Through hands-on projects, they will explore paper engineering, three-dimensional construction, and creative design. Students will learn how to turn simple materials into exciting creations while developing their problem-solving skills, spatial awareness and confidence as young artists. They will complete 6 imaginative creations to take home. Register for all Sessions &amp; Save 10%! Session 1: February 2 – March 9 No Class: March 16 Session 2: March 23 – April 27 No Class: May 4 Session 2: May 11 – June 15 18 Weeks of Classes | $162 All supplies are included. Space is limited! Registration is now open!",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243302",
@@ -3392,9 +3601,12 @@
       "title": "After School Art Club | Ages 9-12",
       "time": "4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-04",
-      "link": "https://pembinavalley.gwevents.ca/events/242851",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/242851",
+      "source": "pembinavalleyonline.com",
+      "description": "A fun and creative after-school art program where kids ages 9-12 can explore different materials, projects and ways to create! Our new After School Art Club gives young artists the chance to explore, create, and build their art skills throughout the year! Each Thursday from 4:00 PM – 5:30 PM will feature different projects and materials, giving kids plenty of opportunities to explore their creativity and make something of their own. Please note: There will be two Thursdays with no class between the sessions (March 18, May 6). This season, we’re offering three 6-week sessions, or you can register for all and join us for the full 18 weeks! Session 1: The Creative Art Studio Experimenting with a variety of artistic mediums and discovering new techniques. In this session, we will explore a variety of artistic mediums and creative techniques. Through guided instruction, experimentation, and multi-class projects, students will have the opportunity to explore their own artistic ideas and improve their skills in drawing, painting, and mixed media. They will end the session with 3 finished pieces to take home. Session 2: Beyond the Canvas Developing artistic skills and exploring more specialized ways of creating. In Session 2, students will take their creativity beyond the ordinary! We will explore more specialized artistic techniques, experiment with different materials, and discover how artists bring their ideas to life. Through drawing, painting, three-dimensional art, and creative design challenges, students will build confidence, develop their artistic abilities, and learn to take their time creating thoughtful, detailed, and original artwork. They will end the session with 3 finished pieces to take home. Session 3: Art Lab Experimenting with materials, exploring design and discovering new ways to make art. In Art Lab, students will explore some of the more unexpected and inventive ways of creating art! They will experiment with different materials, explore the relationship between art and design, and discover how creativity can involve building, constructing and problem-solving. Through hands-on projects and guided creative challenges, students will explore ideas such as printmaking, paper engineering, structure and form. They will have the opportunity to think outside the box, try something different and create 3 unique pieces to take home. Register for all Sessions &amp; Save 10%! Session 1: February 4 – March 11 No Class: March 18 Session 2: March 25 – April 29 No Class: May 6 Session 2: May 13 – June 17 18 Weeks of Classes | $162",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243484",
@@ -3485,8 +3697,11 @@
       "title": "Puzzle for Cuba",
       "time": "7:00 PM · Morris Fellowship Chapel, 223 Mary Street S, Morris, Manitoba",
       "date": "2027-02-05",
-      "link": "https://pembinavalley.gwevents.ca/events/243925",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243925",
+      "source": "pembinavalleyonline.com",
+      "description": "Puzzle Competition! Jan 29th 7 pm at Morris Fellowship Chapel. $100 for team of 4! All proceeds going to Pastors for Cuba!",
+      "location": "Morris Fellowship Chapel, 223 Mary Street S, Morris, Manitoba",
+      "town": "Morris",
       "category": "community"
     },
     {
@@ -3494,18 +3709,24 @@
       "title": "Home Routes Concerts at WAC: Nicolas Pellerin",
       "time": "7:00 PM · Winkler Arts and Culture, 547 Park St,, Winkler, Manitoba",
       "date": "2027-02-05",
-      "link": "https://pembinavalley.gwevents.ca/events/232866",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/232866",
+      "source": "pembinavalleyonline.com",
+      "description": "We’ll start the 2027 portion of our concert series with Québec singer, songwriter and multi-instrumentalist Nicolas Pellerin. Nicolas is well known as the frontman of acclaimed progressive-traditional folk group Les Grands Hurleurs, whose music brings traditional Québécois sounds together with influences from folk, rock, jazz and classical music. For this Home Routes performance, Nicolas joins us solo, giving us the opportunity to experience his musicianship in the intimate setting of our gallery. Buy your tickets for this concert, as well as others in the series at www.winklerarts.com/2026-27-concert-series/",
+      "location": "Winkler Arts and Culture, 547 Park St,, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "music"
     },
     {
       "id": "/events/232487",
       "title": "PD Day Art Camp at WAC!",
       "time": "8:30 AM · Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba",
       "date": "2027-02-05",
-      "link": "https://pembinavalley.gwevents.ca/events/232487",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/232487",
+      "source": "pembinavalleyonline.com",
+      "description": "Looking for something fun for the kids to do on their day off from school? Our PD Day Art Camps give kids ages 5–12 a full day of creativity at Winkler Arts + Culture! Throughout the day, kids will work on a variety of art projects, explore different materials and techniques, and have plenty of time to create and have fun. Drop off time: 8:30am / Pick up time: 4pm 2026/27 PD Day Camps: October 9 &amp; 23, 2026 November 20, 2026 February 5, 2027 April 19, 2027 May 21, 2027 Kids should bring a lunch, water bottle, and clothes that can handle a little paint getting on them! Snacks and all art supplies are provided. Space is limited and each PD Day requires separate registration, so you can simply choose the dates that work for your family. https://www.eventbrite.com/cc/202627-pd-day-art-camps-4867013",
+      "location": "Winkler Arts and Culture Centre Inc, 547 Park St,, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "carmandufferinrecreation-40027-2027-02-05 09:00:00",
@@ -3542,15 +3763,6 @@
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
       "category": "sports"
-    },
-    {
-      "id": "/events/244377",
-      "title": "NOT MY WILL",
-      "time": "7:00 PM · Winnipeg Evangelical Free Church, 500 Lagimodiere Boulevard, Winnipeg, MB",
-      "date": "2027-02-07",
-      "link": "https://pembinavalley.gwevents.ca/events/244377",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
     },
     {
       "id": "emmc-16234",
@@ -3592,7 +3804,7 @@
       "id": "morden-free-public-skating-2027-02-07",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -3781,13 +3993,16 @@
       "category": "sports"
     },
     {
-      "id": "/events/241412",
+      "id": "/events/242852",
       "title": "Watercolour Paint & Sip with Olga Krahn",
       "time": "7:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-09",
-      "link": "https://pembinavalley.gwevents.ca/events/241412",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/242852",
+      "source": "pembinavalleyonline.com",
+      "description": "Join us at Winkler Arts &amp; Culture for a relaxing evening of watercolour painting with Olga Krahn! Whether you’re new to watercolour or have painted before, Olga will guide you through a fun and relaxing painting session. Enjoy an evening of creativity, learn some new techniques, and create your own artwork to take home. Your ticket includes: Admission to the workshop All watercolour painting supplies One glass of wine per participant Ticket Pricing: $50 for one ticket $80 for two tickets Grab a friend, enjoy a glass of wine, and spend your evening getting creative with us! No previous painting experience is needed. We provide everything you need!",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "arts"
     },
     {
       "id": "/events/243303",
@@ -4106,9 +4321,12 @@
       "title": "Art Hive at WAC",
       "time": "1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
       "date": "2027-02-12",
-      "link": "https://pembinavalley.gwevents.ca/events/229778",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/229778",
+      "source": "pembinavalleyonline.com",
+      "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side.",
+      "location": "Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "arts"
     },
     {
       "id": "/events/243406",
@@ -4121,15 +4339,6 @@
       "location": "RISE Athletics, 245 Kimberly Road, Winkler, MB",
       "town": "Winkler",
       "category": "family"
-    },
-    {
-      "id": "/events/244378",
-      "title": "Paradyme Duo Live In Concert",
-      "time": "7:00 PM · Highway Pentecostal Church, 1680 Saskatchewan Ave W, Portage la prairie, MB",
-      "date": "2027-02-12",
-      "link": "https://pembinavalley.gwevents.ca/events/244378",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
     },
     {
       "id": "flyers-7594",
@@ -4148,9 +4357,12 @@
       "title": "Country Gospel Show",
       "time": "7:30 PM · Pw Enns Centennial Concert Hall, 8st and Mountain Ave, Winkler, Mb",
       "date": "2027-02-12",
-      "link": "https://pembinavalley.gwevents.ca/events/242767",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/242767",
+      "source": "pembinavalleyonline.com",
+      "description": "An evening of gospel music country style performed by very talented local musicians! This years performers are, Kayla Elias, Curt Penner, Jeff Wiebe, Presley (Shroeder) Peters and Rockford Penner. Plus all the talented musicians!!",
+      "location": "Pw Enns Centennial Concert Hall, 8st and Mountain Ave, Winkler, Mb",
+      "town": "Winkler",
+      "category": "music"
     },
     {
       "id": "carmandufferinrecreation-40032-2027-02-12 09:00:00",
@@ -4175,15 +4387,6 @@
       "location": "Icon Arena, Winkler",
       "town": "Winkler",
       "category": "sports"
-    },
-    {
-      "id": "/events/242768",
-      "title": "Country Gospel Show",
-      "time": "7:30 PM · Pw Enns Centennial Concert Hall, 8 street and mountain ave, Winkler, Mb",
-      "date": "2027-02-13",
-      "link": "https://pembinavalley.gwevents.ca/events/242768",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
     },
     {
       "id": "eventbrite-country-gospel-show-saturday-2027-02-13",
@@ -4237,7 +4440,7 @@
       "id": "morden-free-public-skating-2027-02-14",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -4764,19 +4967,25 @@
     {
       "id": "/events/243388",
       "title": "Writing Workshop With Dan St. Yves",
-      "time": "1:00 PM · Winkler Arts & Culture Centre Instructor: Dan St. Yves Cost: $30 per person or $50 for two Come out, get creative, and…",
+      "time": "1:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-20",
-      "link": "https://pembinavalley.gwevents.ca/events/243388",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/243388",
+      "source": "pembinavalleyonline.com",
+      "description": "Add Some Funny to Your Writing! Ever wanted to make your writing a little funnier? Join us for a fun and engaging writing workshop with Dan Add Some Funny to Your Writing! Ever wanted to make your writing a little funnier? Join us for a fun and engaging writing workshop with Dan St. Yves! Learn how to turn your words to life with jokes, humour, and techniques to help you get the perfect point across. Whether you’re a beginner or an aspiring writer, this workshop is a great opportunity to explore your creativity, learn some new skills, and have fun with words. What’s Included? Everyone who attends will get to take home: A brand-new hardcover notebook A fidget pen A highlighter in your choice of colour! Workshop Details Date: February 20, 2027 Time: 1 PM – 3 PM Location: Winkler Arts &amp; Culture Centre Instructor: Dan St. Yves Cost: $30 per person or $50 for two Come out, get creative, and add a little humor to your writing! Register on our website!",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "education"
     },
     {
       "id": "/events/243413",
       "title": "Light Up the Streets Walk",
       "time": "4:00 PM · Central Station Community Centre, 555 Main Street, Winkler, MB",
       "date": "2027-02-20",
-      "link": "https://pembinavalley.gwevents.ca/events/243413",
-      "source": "pembinavalley.gwevents.ca",
+      "link": "https://www.pembinavalleyonline.com/events/243413",
+      "source": "pembinavalleyonline.com",
+      "description": "WALK WITH US in Support of Reducing of Poverty &amp; Homelessness in Winkler FEBRUARY 20, 2027 Doors open at 4pm Walk begins at 5pm Hot meal after returning from your walk Prize draw to follow 555 Main St, Winkler, MB R6W 4A8 204-325-0257 www.winklercentralstation.ca",
+      "location": "Central Station Community Centre, 555 Main Street, Winkler, MB",
+      "town": "Winkler",
       "category": "community"
     },
     {
@@ -4796,9 +5005,12 @@
       "title": "Back 40 Seventies Show",
       "time": "7:00 PM · P.W Enns Centennial Concert Hall, 783 Mountain Avenue, Winkler, Manitoba",
       "date": "2027-02-20",
-      "link": "https://pembinavalley.gwevents.ca/events/241486",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/241486",
+      "source": "pembinavalleyonline.com",
+      "description": "The annual Back 40 Seventies Show returns with an entertaining evening of live music featuring excellent local musicians paying tribute to music icons of the 1970s! Confirmed tributes include Dolly Parton, Paul McCartney and many more to be soon announced. This event serves as a fundraiser for the free outdoor Back 40 Music Festival in June.",
+      "location": "P.W Enns Centennial Concert Hall, 783 Mountain Avenue, Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "music"
     },
     {
       "id": "flyers-7617",
@@ -4876,7 +5088,7 @@
       "id": "morden-free-public-skating-2027-02-21",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -5165,9 +5377,12 @@
       "title": "Sketch Class with Scott Bell",
       "time": "4:00 PM · Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
       "date": "2027-02-24",
-      "link": "https://pembinavalley.gwevents.ca/events/240730",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "community"
+      "link": "https://www.pembinavalleyonline.com/events/240730",
+      "source": "pembinavalleyonline.com",
+      "description": "Have an interest in drawing or want to improve your sketching skills? Join artist Scott Bell for a series of drawing classes at Winkler Arts &amp; Culture! In this class, students will learn how to draw portraits and figures while developing their drawing skills and exploring different techniques. This class is open to youth ages 13–17 and is a great opportunity to learn, practice, and grow as an artist! Class Details: Instructor: Scott Bell Ages: 13–17 Dates: February 24 – April 7, 2027 Time: 4:00 PM – 5:30 PM Cost: $75 per person Please Note: There will be no class on March 17. We look forward to seeing you there!",
+      "location": "Winkler Arts + Culture Centre, 547 Park St, winkler, Manitoba",
+      "town": "Winkler",
+      "category": "family"
     },
     {
       "id": "/events/243122",
@@ -5426,9 +5641,12 @@
       "title": "Art Hive at WAC",
       "time": "1:00 PM · Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
       "date": "2027-02-26",
-      "link": "https://pembinavalley.gwevents.ca/events/229779",
-      "source": "pembinavalley.gwevents.ca",
-      "category": "music_art"
+      "link": "https://www.pembinavalleyonline.com/events/229779",
+      "source": "pembinavalleyonline.com",
+      "description": "Art Hive is a welcoming, drop-in creative space where people of all backgrounds and abilities can come together to make art and connect. Led by Yael Fehr, each session offers a simple, guided activity - no experience needed. Every 2nd and 4th Fridays from 1pm - 2:30pm. This program is free - funding generously provided by Southern Health. Whether you come on your own or with a group, Art Hive is about building community, sharing space, and creating something side by side.",
+      "location": "Winkler Arts and Culture Centre, 547 Park St., Winkler, Manitoba",
+      "town": "Winkler",
+      "category": "arts"
     },
     {
       "id": "flyers-7628",
@@ -5506,7 +5724,7 @@
       "id": "morden-free-public-skating-2027-02-28",
       "title": "Free Public Skating",
       "time": "Sundays 12:15–1:45 PM · Access Event Centre, Morden",
-      "category": "family",
+      "category": "sports",
       "location": "Morden",
       "link": "https://morden.ca/public-skating",
       "description": "Free public skating — bring the family. Skate lending available in a limited range of sizes. Full schedule at morden.ca/public-skating.",
@@ -5633,6 +5851,138 @@
       "source": "local_curation",
       "town": "Morden",
       "date": "2027-03-01"
+    },
+    {
+      "id": "cityofwinkler-86822-2027-03-02 10:45:00",
+      "title": "Community Connections skate",
+      "time": "10:45 AM · Icon Arena, Winkler",
+      "date": "2027-03-02",
+      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
+      "source": "Winkler Recreation",
+      "description": "",
+      "location": "Icon Arena, Winkler",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "townofaltonarecreation-24033-2027-03-02 10:45:00",
+      "title": "18+ Skating - Stick and Puck",
+      "time": "10:45 AM · Sunflower Gardens Arena, Altona",
+      "date": "2027-03-02",
+      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
+      "source": "Altona Recreation",
+      "description": "",
+      "location": "Sunflower Gardens Arena, Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
+      "id": "townofaltonarecreation-23903-2027-03-02 11:30:00",
+      "title": "18+ Skating - Skating Only",
+      "time": "11:30 AM · Sunflower Gardens Arena, Altona",
+      "date": "2027-03-02",
+      "link": "https://anc.ca.apm.activecommunities.com/townofaltonarecreation/calendars",
+      "source": "Altona Recreation",
+      "description": "",
+      "location": "Sunflower Gardens Arena, Altona",
+      "town": "Altona",
+      "category": "sports"
+    },
+    {
+      "id": "cityofwinkler-85052-2027-03-02 13:00:00",
+      "title": "Home School Skate",
+      "time": "1:00 PM · Icon Arena, Winkler",
+      "date": "2027-03-02",
+      "link": "https://anc.ca.apm.activecommunities.com/cityofwinkler/calendars?onlineSiteId=0&defaultCalendarId=2",
+      "source": "Winkler Recreation",
+      "description": "",
+      "location": "Icon Arena, Winkler",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243257",
+      "title": "Homeschool Skate - Winkler",
+      "time": "1:00 PM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-03-02",
+      "link": "https://www.pembinavalleyonline.com/events/243257",
+      "source": "pembinavalleyonline.com",
+      "description": "$3/person Happening at the ICON Arena from 1pm - 3pm (skate only for the first hour, sticks and pucks for the second hour). No instruction, coaching, or organized training sessions are allowed. Helmets are strongly recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243755",
+      "title": "Floor Curling",
+      "time": "1:00 PM · Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "date": "2027-03-02",
+      "link": "https://www.pembinavalleyonline.com/events/243755",
+      "source": "pembinavalleyonline.com",
+      "description": "Members $4.00 Non-Members $7.00",
+      "location": "Morden Activity Centre, 306 N. Railway St., Morden, Manitoba",
+      "town": "Morden",
+      "category": "sports"
+    },
+    {
+      "id": "/events/243306",
+      "title": "Senior Skate - FREE - ICON Arena",
+      "time": "8:15 AM · Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "date": "2027-03-02",
+      "link": "https://www.pembinavalleyonline.com/events/243306",
+      "source": "pembinavalleyonline.com",
+      "description": "Happening at the ICON Arena from 8:15am - 10:30am. No instruction, coaching, or organized training sessions are allowed. Helmets are recommended. Participants are expected to be respectful and share the ice fairly. Come out, have fun, and make the most of your time on the ice!",
+      "location": "Meridian Exhibition Centre, 1045 Grandeur Ave, Winkler, MB",
+      "town": "Winkler",
+      "category": "sports"
+    },
+    {
+      "id": "carmandufferinrecreation-40044-2027-03-02 09:00:00",
+      "title": "Public Skating",
+      "time": "9:00 AM · B Side, Carman",
+      "date": "2027-03-02",
+      "link": "https://anc.ca.apm.activecommunities.com/carmandufferinrecreation/calendars",
+      "source": "Carman Dufferin Recreation",
+      "description": "",
+      "location": "B Side, Carman",
+      "town": "Carman",
+      "category": "sports"
+    },
+    {
+      "id": "morden-open-pickleball-2027-03-02",
+      "title": "Pickleball",
+      "time": "Sun 6:00–9:00 PM, Mon 8:30–11:30 AM, Tue 8:30–11:30 AM & 7:00–10:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Weekly drop-in pickleball, beginner to experienced. $3 per player per session or a reduced seasonal rate. Check the schedule — some sessions are cancelled for special events and facility bookings.",
+      "source": "local_curation",
+      "town": "Morden",
+      "date": "2027-03-02"
+    },
+    {
+      "id": "morden-youth-pickleball-2027-03-02",
+      "title": "Youth Pickleball",
+      "time": "Tuesdays 5:30–7:00 PM · Access Event Centre Community Hall, Morden",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Teens in Grades 7–12. Runs Oct 6 – Apr 13. All skill levels welcome, no experience necessary. Reduced season rate or $5 drop-in.",
+      "source": "local_curation",
+      "town": "Morden",
+      "date": "2027-03-02"
+    },
+    {
+      "id": "morden-16plus-volleyball-2027-03-02",
+      "title": "16+ Co-ed Volleyball",
+      "time": "Tuesdays 8:00–10:00 PM · École Morden Middle School",
+      "category": "sports",
+      "location": "Morden",
+      "link": "https://morden.ca/rec",
+      "description": "Co-ed volleyball, all skill levels welcome. Season runs October 2026 – May 2027. Reduced season rate or $3 drop-in.",
+      "source": "local_curation",
+      "town": "Morden",
+      "date": "2027-03-02"
     }
   ]
 }
