@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "fundraisers": [
     {
       "title": "Meal Train for The Janzen Family",
@@ -9,7 +9,7 @@
       "description": "Friends are organising meals for the Janzen family after the birth of their 4th baby girl. Mary is dealing with varicose veins, worse postpartum, and has been told to rest - a meal brings real relief.",
       "source": "MealTrain",
       "category": "charity",
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     },
     {
       "title": "Support Pembina Valley Events",
@@ -30,7 +30,7 @@
       "description": "Peter and Anna Wolfe from Winkler. Peter has lost 80% vision in one eye and needs surgery within two weeks to save his eyesight.",
       "source": "GoFundMe",
       "category": "medical",
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     },
     {
       "title": "Tragic Car Accident Takes Father, Leaves Children in Winkler",
@@ -40,7 +40,7 @@
       "description": "For Miriam & Samuel James-Decker family. Father Samuel died in a car accident March 7, 2026, leaving 5 children from teen to infant.",
       "source": "GoFundMe",
       "category": "emergency",
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     },
     {
       "title": "Big Brothers Big Sisters of the Pembina Valley — 50th Anniversary Campaign",
@@ -60,7 +60,7 @@
       "description": "Recovery fund for Darla after a traumatic brain injury sustained in a vehicle vs pedestrian accident.",
       "source": "GoFundMe",
       "category": "medical",
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     },
     {
       "title": "Cover Legal Fees for Henry Suderman",
@@ -70,19 +70,7 @@
       "description": "Legal fee fundraiser for an incident near Carman, Manitoba in August 2026.",
       "source": "GoFundMe",
       "category": "emergency",
-      "lastVerified": "2027-01-01"
-    },
-    {
-      "title": "Sing We Now of Christmas",
-      "date": "2027-01-01",
-      "time": "Morden, MB",
-      "link": "https://www.pembinavalleyonline.com/events/241147",
-      "description": "An evening of festive music by St Paul’s choir and friends, admission by goodwill donation",
-      "source": "pembinavalleyonline.com",
-      "category": "charity",
-      "valid_until": "2027-01-01",
-      "auto_from_events": true,
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     },
     {
       "title": "Back 40 Seventies Show",
@@ -94,18 +82,18 @@
       "category": "charity",
       "valid_until": "2027-02-20",
       "auto_from_events": true,
-      "lastVerified": "2027-01-01"
+      "lastVerified": "2027-01-02"
     }
   ],
   "refresh_status": {
-    "last_run": "2027-01-01T11:11:24.776047+00:00",
+    "last_run": "2027-01-02T11:00:33.731081+00:00",
     "verified_today": 5,
     "bot_walled": 2,
     "errors": 0,
     "removed_expired": 0,
     "removed_closed": 0,
-    "from_events": 2,
-    "total": 9,
+    "from_events": 1,
+    "total": 8,
     "ok": true
   }
 }

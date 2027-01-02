@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "deal_sources": [
     {
       "name": "Boston Pizza Morden — DoorDash",
@@ -31,7 +31,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Every Tuesday",
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "delivery": "Takeout and delivery available",
       "notes": "Official Boston Pizza promotion. Available in-restaurant, takeout, and delivery at participating locations. Confirm with the Morden restaurant."
     },
@@ -48,7 +48,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Monday to Friday, 11am to 3pm",
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "delivery": "Takeout and delivery available",
       "notes": "Official Boston Pizza lunch menu. Restaurant lunch hours may vary. 20-minute dine-in guarantee has conditions. Confirm with the Morden restaurant."
     },
@@ -65,7 +65,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": null,
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "delivery": "Takeout or delivery only",
       "notes": "Official Boston Pizza Pair It Up offer. Discount applies automatically when both pizzas are in the cart. Takeout or delivery only."
     },
@@ -201,7 +201,7 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Daily specials, every day of the week",
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "delivery": "No",
       "notes": "Official MR MIKES daily specials page lists Winkler as a participating location. Confirm availability with the restaurant. Must be legal drinking age."
     },
@@ -218,13 +218,13 @@
       "valid_from": null,
       "valid_until": null,
       "schedule": "Every Tuesday",
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "delivery": "Delivery service listed",
       "notes": "Official IGA Altona store page lists 10% Tuesday among store services. Confirm eligibility and exclusions with the store."
     }
   ],
   "refresh_status": {
-    "last_run": "2027-01-01T11:11:16.242553+00:00",
+    "last_run": "2027-01-02T11:00:28.580873+00:00",
     "verified_today": 5,
     "bot_walled": 8,
     "errors": 0,
